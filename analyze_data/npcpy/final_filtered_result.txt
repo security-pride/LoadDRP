@@ -1,0 +1,7 @@
+---npcpy.gen.image_gen.generate_image -> npcpy.gen.image_gen.generate_image_diffusers -> torch.load
+---npcpy.npc_compiler.Jinx.execute -> npcpy.npc_compiler.Jinx._execute_step -> jinja2.Template.render
+---npcpy.npc_compiler.Jinx.execute -> npcpy.npc_compiler.Jinx._execute_step -> exec
+---npcpy.gen.world_gen.diamond_step -> npcpy.gen.world_gen.world_step -> npcpy.gen.world_gen._step_diamond -> torch.load
+---npcpy.gen.world_gen.load_world_model -> npcpy.gen.world_gen.load_diamond_model -> torch.load
+---npcpy.ml_funcs._import_model_class -> importlib.import_module
+---npcpy.ml_funcs.deserialize_model -> pickle.loads

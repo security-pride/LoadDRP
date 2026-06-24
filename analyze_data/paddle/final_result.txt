@@ -1,0 +1,26 @@
+---_ops.import_module -> importlib.import_module
+---vision.datasets.flowers.Flowers.__init__ -> tarfile.TarFile.extractall
+---vision.datasets.flowers.Flowers.__init__ -> tarfile.open
+---api_tracer.api_tracer.start_api_tracer -> eval
+---distributed.auto_parallel.static.tuner.profiler.profiler -> pickle.load
+---distributed.metric.metrics.init_metric -> yaml.load
+---distributed.rpc.internal._deserialize -> pickle.loads
+---distributed.rpc.rpc._exchange_all_service_infos -> pickle.loads
+---framework.io.load -> pickle.load
+---framework.io.load -> framework.io._legacy_load -> pickle.load
+---framework.io.load -> framework.io._legacy_load -> framework.io._load_state_dict_from_save_inference_model -> pickle.load
+---framework.io.load -> framework.io_utils._pickle_loads_mac -> pickle.loads
+---framework.io_utils._pickle_loads_mac -> pickle.loads
+---jit.api.load -> jit.translated_layer.TranslatedLayer._construct -> jit.translated_layer._construct_params_and_buffers -> jit.translated_layer._load_persistable_vars -> pickle.load
+---jit.translated_layer.TranslatedLayer._construct -> jit.translated_layer._construct_params_and_buffers -> jit.translated_layer._load_persistable_vars -> pickle.load
+---profiler.profiler.get_profiler -> importlib.import_module
+---static.io.load -> static.io_utils._safe_load_pickle -> pickle.Unpickler.__init__
+---static.pir_io.load_pir -> static.io_utils._safe_load_pickle -> pickle.Unpickler.__init__
+---static.io.load_program_state -> static.io_utils._safe_load_pickle -> pickle.Unpickler.__init__
+---_classes.PaddleClassesModule.import_module -> _ops.import_module -> importlib.import_module
+---distributed.auto_parallel.static.auto_align_tool.AutoAlignTool.load -> pickle.load
+---distributed.auto_parallel.static.planner_v2.Planner.plan -> pickle.load
+---hapi.model.Model.load -> hapi.model.Model.load._load_state_from_path -> pickle.load
+---incubate.distributed.fleet.fleet_util.FleetUtil.get_online_pass_interval -> os.popen
+---vision.datasets.cifar.Cifar10.__init__ -> vision.datasets.cifar.Cifar10._load_data -> tarfile.open
+---vision.datasets.cifar.Cifar10.__init__ -> vision.datasets.cifar.Cifar10._load_data -> pickle.load

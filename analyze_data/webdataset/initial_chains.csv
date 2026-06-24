@@ -1,0 +1,12 @@
+File Path,Taint Chain Step
+dataset/webdataset/helpers/faq.py,genfaq -> os.system
+dataset/webdataset/src/webdataset/autodecode.py,unpickle_loads -> pickle.loads
+dataset/webdataset/src/webdataset/autodecode.py,torch_loads -> torch.load
+dataset/webdataset/src/webdataset/filters.py,decode_pickle -> pickle.load
+dataset/webdataset/src/webdataset/multi.py,MultiLoader.__iter__ -> pickle.loads
+dataset/webdataset/src/webdataset/utils.py,lookup_sym -> importlib.import_module
+dataset/webdataset/src/webdataset/utils.py,safe_eval -> eval
+
+There are 5 taint file out of 22 files in total
+Taint Chain Found in 22.73% of Files.
+Run-time: 0.3352 s

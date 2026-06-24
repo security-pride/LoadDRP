@@ -1,0 +1,21 @@
+{
+  "cve": "GHSA-r54c-2xmf-2cf3",
+  "records": [
+    {
+      "type": "T01: Loading External Models",
+      "loaded_file_type": "model file",
+      "repository": "modelscope/ms-swift",
+      "version": "v3.6.3",
+      "source": {
+        "func": "SwiftModel.load_state_file",
+        "param": "path"
+      },
+      "sink": {
+        "func": "torch.load"
+      },
+      "location": [
+        "ms-swift-3.6.3/ms-swift-3.6.3/swift/tuners/base.py"
+      ]
+    }
+  ]
+}

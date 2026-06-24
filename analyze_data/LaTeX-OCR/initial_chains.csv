@@ -1,0 +1,16 @@
+File Path,Taint Chain Step
+dataset/LaTeX-OCR/pix2tex/__main__.py,main -> (ex)cli.main -> LatexOCR.__init__ -> torch.load
+dataset/LaTeX-OCR/pix2tex/__main__.py,main -> (ex)cli.main -> LatexOCR.__init__ -> yaml.load
+dataset/LaTeX-OCR/pix2tex/train_resizer.py,main -> torch.load
+dataset/LaTeX-OCR/pix2tex/cli.py,main -> LatexOCR.__init__ -> torch.load
+dataset/LaTeX-OCR/pix2tex/cli.py,main -> LatexOCR.__init__ -> yaml.load
+dataset/LaTeX-OCR/pix2tex/train.py,train -> (ex)pix2tex.dataset.dataset.Im2LatexDataset.load -> pickle.load
+dataset/LaTeX-OCR/pix2tex/train.py,train -> torch.load
+dataset/LaTeX-OCR/pix2tex/dataset/dataset.py,Im2LatexDataset.load -> pickle.load
+dataset/LaTeX-OCR/pix2tex/dataset/preprocessing/preprocess_formulas.py,main -> subprocess.call
+dataset/LaTeX-OCR/pix2tex/api/run.py,start_frontend -> subprocess.call
+dataset/LaTeX-OCR/pix2tex/api/run.py,start_api -> subprocess.call
+
+There are 7 taint file out of 40 files in total
+Taint Chain Found in 17.50% of Files.
+Run-time: 0.3451 s

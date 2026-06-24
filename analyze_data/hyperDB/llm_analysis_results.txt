@@ -1,0 +1,12 @@
+dataset/hyperDB/hyperdb/hyperdb.pyFunction: HyperDB.load
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地路径参数 `storage_file`，并通过 `pickle.load` 加载数据。Pickle 反序列化操作可能导致 RCE（远程代码执行）漏洞，尤其是在加载不可信数据时。虽然该函数目前仅处理本地文件，但根据防御性设计原则，如果用户下载了不可信的数据后再调用此函数加载，仍然可能触发 RCE。因此，该函数应被视为潜在的 LoadRCE Source。"
+}
+```

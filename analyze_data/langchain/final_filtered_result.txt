@@ -1,0 +1,9 @@
+---libs.community.langchain_community.llms.self_hosted._send_pipeline_to_device -> pickle.load
+---libs.community.langchain_community.retrievers.tfidf.TFIDFRetriever.load_local -> pickle.load
+---libs.community.langchain_community.vectorstores.annoy.Annoy.load_local -> pickle.load
+---libs.community.langchain_community.vectorstores.faiss.FAISS.deserialize_from_bytes -> pickle.loads
+---libs.community.langchain_community.vectorstores.faiss.FAISS.load_local -> pickle.load
+---libs.community.langchain_community.vectorstores.scann.ScaNN.load_local -> pickle.load
+---libs.community.langchain_community.vectorstores.tiledb.TileDB.process_index_results -> pickle.loads
+---libs.community.langchain_community.llms.databrick.Databricks.__init__ -> libs.community.langchain_community.llms.databrick._load_pickled_fn_from_hex_string -> cloudpickle.loads
+---libs.core.langchain_core.load.load.Reviver.__call__ -> importlib.import_module

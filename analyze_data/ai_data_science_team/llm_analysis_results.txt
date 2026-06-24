@@ -1,0 +1,203 @@
+dataset/ai_data_science_team/ai_data_science_team/ml_agents/h2o_ml_agent.pyFunction: execute_h2o_code
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "execute_h2o_code",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是执行H2O代码并处理结果，并未涉及从本地路径或远程获取外部数据（如模型、数据集或配置文件）。函数的输入参数和操作主要集中在数据处理和结果提取上，没有直接或间接调用任何可能触发远程数据加载或反序列化的操作。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/ai_data_science_team/ai_data_science_team/templates/agent_templates.pyFunction: node_func_execute_agent_from_sql_connection
+Docstring:
+Execute a generic agent code defined in a code snippet retrieved from the state on a SQLAlchemy connection object 
+and return the result.
+
+Parameters
+----------
+state : Any
+    A state object that supports `get(key: str)` method to retrieve values.
+connection : str
+    The SQLAlchemy connection object to use for executing the agent function.
+code_snippet_key : str
+    The key in the state used to retrieve the Python code snippet defining the agent function.
+result_key : str
+    The key in the state used to store the result of the agent function.
+error_key : str
+    The key in the state used to store the error message if any.
+agent_function_name : str
+    The name of the function (e.g., 'sql_database_agent') expected to be defined in the code snippet.
+post_processing : Callable[[Any], Any], optional
+    A function to postprocess the output of the agent function before returning it.
+error_message_prefix : str, optional
+    A prefix or full message to use in the error output if an exception occurs.
+
+Returns
+-------
+Dict[str, Any]
+    A dictionary containing the result and/or error messages. Keys are arbitrary, 
+    but typically include something like "result" or "error".
+
+Response:
+```json
+{
+    "函数名": "node_func_execute_agent_from_sql_connection",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `state.get(code_snippet_key)` 获取并执行动态代码片段（`exec(agent_code, global_vars, local_vars)`），而代码片段可能来自不可信的远程或本地来源。这符合 LoadRCE 漏洞的定义，因为动态执行外部代码可能导致远程代码执行（RCE）。尽管函数本身不直接加载模型或数据集，但动态代码的执行行为使其成为潜在的危险源。"
+}
+```
+dataset/ai_data_science_team/ai_data_science_team/templates/agent_templates.pyFunction: node_func_execute_agent_code_on_data
+Docstring:
+Execute a generic agent code defined in a code snippet retrieved from the state on input data and return the result.
+
+Parameters
+----------
+state : Any
+    A state object that supports `get(key: str)` method to retrieve values.
+data_key : str
+    The key in the state used to retrieve the input data.
+code_snippet_key : str
+    The key in the state used to retrieve the Python code snippet defining the agent function.
+result_key : str
+    The key in the state used to store the result of the agent function.
+error_key : str
+    The key in the state used to store the error message if any.
+agent_function_name : str
+    The name of the function (e.g., 'data_cleaner') expected to be defined in the code snippet.
+pre_processing : Callable[[Any], Any], optional
+    A function to preprocess the data before passing it to the agent function.
+    This might be used to convert raw data into a DataFrame or otherwise transform it.
+    If not provided, a default approach will be used if data is a dict.
+post_processing : Callable[[Any], Any], optional
+    A function to postprocess the output of the agent function before returning it.
+error_message_prefix : str, optional
+    A prefix or full message to use in the error output if an exception occurs.
+
+Returns
+-------
+Dict[str, Any]
+    A dictionary containing the result and/or error messages. Keys are arbitrary, 
+    but typically include something like "result" or "error".
+
+Response:
+```json
+{
+    "函数名": "node_func_execute_agent_code_on_data",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `state.get(code_snippet_key)` 获取并执行外部提供的 Python 代码片段（`agent_code`），使用 `exec` 函数动态执行代码。这种行为可能导致远程代码执行（RCE），尤其是当 `code_snippet_key` 对应的值来自不可信的远程数据或用户输入时。即使数据是通过本地路径加载，也可能因为用户下载了恶意数据而触发 RCE。"
+}
+```
+dataset/ai_data_science_team/ai_data_science_team/tools/data_loader.pyFunction: load_directory
+Docstring:
+Tool: load_directory
+Description: Loads all recognized tabular files in a directory. 
+             If file_type is specified (e.g., 'csv'), only files 
+             with that extension are loaded.
+
+Parameters:
+----------
+directory_path : str
+    The path to the directory to load. Defaults to the current working directory.
+
+file_type : str, optional
+    The extension of the file type you want to load exclusively 
+    (e.g., 'csv', 'xlsx', 'parquet'). If None or not provided, 
+    attempts to load all recognized tabular files.
+
+Returns:
+-------
+Tuple[str, Dict]
+    A tuple containing a message and a dictionary of data frames.
+
+Response:
+```json
+{
+    "函数名": "load_directory",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受本地路径作为输入，并尝试加载目录中的文件（如CSV、XLSX等）。根据分类标准，加载本地路径的数据可能涉及不可信数据，尤其是在用户可能先下载不可信数据后再调用此函数的情况下。此外，如果加载的文件内容被后续操作（如反序列化）处理，可能会触发危险操作。因此，根据防御性设计原则，应将其视为潜在的Source。"
+}
+```
+dataset/ai_data_science_team/ai_data_science_team/tools/data_loader.pyFunction: load_file
+Docstring:
+Automatically loads a file based on its extension.
+
+Parameters:
+----------
+file_path : str
+    The path to the file to load.
+    
+Returns:
+-------
+Tuple[str, Dict]
+    A tuple containing a message and a dictionary of the data frame.
+
+Response:
+```json
+{
+    "函数名": "load_file",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地文件路径（file_path）并尝试自动加载文件内容。根据可疑Source分类标准中的local_path，函数涉及从本地路径加载数据，可能存在反序列化或其他危险操作的风险。即使不直接涉及远程数据交互，用户可能先下载不可信数据后再调用此函数加载，因此应视为潜在Source。"
+}
+```
+dataset/ai_data_science_team/ai_data_science_team/agents/feature_engineering_agent.pyFunction: execute_feature_engineering_code
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "execute_feature_engineering_code",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是执行特征工程代码，其输入是通过 `state` 传递的数据和代码片段，并未涉及从本地路径或远程加载模型、数据集或配置文件。函数的操作集中在数据处理和转换上，没有与外部数据源交互的行为。因此，不符合可疑 Source 分类标准中的任何一条。"
+}
+```
+dataset/ai_data_science_team/ai_data_science_team/agents/data_visualization_agent.pyFunction: execute_data_visualization_code
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "execute_data_visualization_code",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是执行数据可视化代码，并通过代理函数在数据上运行代码片段。它没有直接涉及从本地路径或远程源加载模型、数据集或配置文件的行为。虽然它接受输入数据（可能来自不可信源），但并未直接触发远程下载或加载外部数据的操作。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/ai_data_science_team/ai_data_science_team/agents/data_cleaning_agent.pyFunction: execute_data_cleaner_code
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "execute_data_cleaner_code",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是执行数据清理代码，并未涉及从本地路径或远程获取外部数据（如模型、数据集或配置文件）。它仅通过调用 `node_func_execute_agent_code_on_data` 对数据进行处理，且输入数据是通过 `state` 传递的。因此，根据定义和分类标准，该函数不符合任何可疑 Source 的条件。"
+}
+```
+dataset/ai_data_science_team/ai_data_science_team/agents/sql_database_agent.pyFunction: execute_sql_database_code
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "execute_sql_database_code",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是执行SQL数据库代码，并通过给定的连接对象（`connection`）与数据库交互。它并未涉及从本地或远程路径加载模型、数据集或配置文件，也未直接调用任何可能从Hub下载数据的第三方库函数。虽然它处理的数据可能来自外部（如数据库查询结果），但这并不符合LoadRCE漏洞的定义，因为它不涉及加载外部数据导致RCE的行为。"
+}
+```
+dataset/ai_data_science_team/ai_data_science_team/agents/data_wrangling_agent.pyFunction: execute_data_wrangler_code
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "execute_data_wrangler_code",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是执行数据整理代码，并未涉及从本地路径或远程获取外部数据（如模型、数据集或配置文件）。它接受一个状态对象并执行其中的代码片段，但不直接加载或下载任何外部资源。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```

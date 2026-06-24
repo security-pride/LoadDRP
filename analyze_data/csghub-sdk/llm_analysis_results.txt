@@ -1,0 +1,64 @@
+dataset/csghub-sdk/pycsghub/cache.pyFunction: ModelFileSystemCache.__init__
+Docstring:
+Put file to the cache
+Args:
+    cache_root(`str`): The csghub local cache root(default: ~/.cache/csghub/)
+    owner(`str`): The model owner.
+    name('str'): The name of the model
+Returns:
+Raises:
+    None
+<Tip>
+    model_id = {owner}/{name}
+</Tip>
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数涉及从本地缓存路径加载模型元数据（`load_model_meta`和`load_model_version`），并且可以通过参数指定本地路径（`local_dir`）。根据标准1（local_path），如果用户提供的路径或缓存中包含不可信数据，可能会导致RCE漏洞。此外，虽然函数本身不直接处理远程数据，但通过`owner`和`name`参数构造的路径可能间接涉及远程模型仓库的配置或依赖（如后续操作可能触发远程下载），因此需要谨慎对待。"
+}
+```
+dataset/csghub-sdk/pycsghub/cache.pyFunction: FileSystemCache.clear_cache
+Docstring:
+Remove all files and metadata from the cache
+In the case of multiple cache locations, this clears only the last one,
+which is assumed to be the read/write one.
+
+Response:
+```json
+{
+    "函数名": "clear_cache",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是清除缓存中的文件和元数据，并不涉及从本地路径或远程加载外部数据。它只是删除缓存目录并重新加载缓存，没有与外部数据交互的行为。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/csghub-sdk/pycsghub/cache.pyFunction: FileSystemCache.load_cache
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "load_cache",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载并反序列化（pickle.load）文件内容。根据分类标准中的第1条（local_path），加载本地路径的数据并反序列化可能触发危险操作（如反序列化漏洞），因此应视为潜在的Source。"
+}
+```
+dataset/csghub-sdk/pycsghub/cache.pyFunction: FileSystemCache.__init__
+Docstring:
+Base file system cache interface.
+
+Args:
+    cache_root_location (str): The root location to store files.
+    kwargs(dict): The keyword arguments.
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅用于初始化文件系统缓存接口，并创建本地目录。它没有直接或间接地从远程加载模型、数据集或配置文件的行为，也不涉及不可信的远程数据交互。因此，不符合LoadRCE漏洞的source定义。"
+}
+```

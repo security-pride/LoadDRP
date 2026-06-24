@@ -1,0 +1,15 @@
+---csrc.quantization.machete.generate.create_template -> jinja2.Template.__new__
+---vllm.v1.serial_utils.run_method -> cloudpickle.loads
+---vllm.assets.image.ImageAsset.image_embeds -> torch.load
+---vllm.compilation.caching.VllmSerializableFunction.deserialize_compile_artifacts -> pickle.loads
+---vllm.distributed.device_communicators.shm_object_storage.MsgpackSerde.deserialize -> pickle.loads
+---vllm.distributed.ec_transfer.ec_connector.factory.ECConnectorFactory.get_connector_class -> importlib.import_module
+---vllm.lora.lora_model.LoRAModel.from_local_checkpoint -> torch.load
+---vllm.multimodal.media.audio.AudioEmbeddingMediaIO.load_file -> torch.load
+---vllm.tokenizers.registry._TokenizerRegistry.load_tokenizer -> vllm.tokenizers.registry._TokenizerRegistry.load_tokenizer_cls -> vllm.utils.import_utils.resolve_obj_by_qualname -> importlib.import_module
+---vllm.v1.kv_offload.factory.OffloadingSpecFactory.create_spec -> importlib.import_module
+---vllm.v1.serial_utils.MsgpackDecoder.ext_hook -> pickle.loads
+---vllm.v1.serial_utils.MsgpackDecoder.ext_hook -> cloudpickle.loads
+---vllm.distributed.device_communicators.shm_broadcast.MessageQueue.dequeue -> vllm.distributed.device_communicators.shm_broadcast.MessageQueue.recv -> pickle.loads
+---vllm.transformers_utils.processor.cached_processor_from_config -> vllm.transformers_utils.processor.cached_get_processor_without_dynamic_kwargs -> vllm.transformers_utils.processor.get_processor_kwargs_from_processor -> importlib.import_module
+---vllm.transformers_utils.processor.cached_processor_from_config -> vllm.transformers_utils.processor.cached_get_processor_without_dynamic_kwargs -> vllm.transformers_utils.processor.get_processor_kwargs_from_processor -> vllm.utils.import_utils._PlaceholderBase.__call__ -> vllm.utils.import_utils.PlaceholderModule.__getattr__ -> importlib.import_module

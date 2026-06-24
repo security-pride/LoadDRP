@@ -1,0 +1,888 @@
+File Path,Taint Chain Step
+modelscope/__init__.py,try_import_from_hf -> importlib.import_module
+modelscope/tools/eval.py,main -> (ex)modelscope.trainers.build_trainer -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/tools/eval.py,main -> (ex)modelscope.trainers.build_trainer -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/tools/speech_tts_autolabel.py,run_auto_label -> _download_and_unzip_resource -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/tools/speech_tts_autolabel.py,run_auto_label -> _download_and_unzip_resource -> (ex)modelscope.hub.check_model.check_local_model_is_latest -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/tools/train.py,main -> (ex)modelscope.trainers.build_trainer -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/tools/train.py,main -> (ex)modelscope.trainers.build_trainer -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/metrics/token_classification_metric.py,TokenClassificationMetric.evaluate -> TokenClassificationMetric._compute -> importlib.import_module
+modelscope/metrics/builder.py,build_metric -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/utils/plugins.py,EnvsManager.__init__ -> (ex)modelscope.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/utils/plugins.py,register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/utils/plugins.py,import_all_plugins -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/utils/plugins.py,register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/utils/plugins.py,import_all_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/utils/plugins.py,import_all_plugins -> import_file_plugins -> importlib.import_module
+modelscope/utils/plugins.py,EnvsManager.run_process -> subprocess.getstatusoutput
+modelscope/utils/deploy_checker.py,DeployChecker.check_model -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/utils/deploy_checker.py,DeployChecker.check_model -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/deploy_checker.py,DeployChecker.check_model -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/utils/deploy_checker.py,DeployChecker.check_model -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/utils/hub.py,parse_label_mapping -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/hub.py,get_model_type -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/hub.py,read_config -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/hub.py,read_config -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/utils/hub.py,auto_load -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/utils/import_utils.py,LazyImportModule.__getattr__ -> LazyImportModule._get_module -> importlib.import_module
+modelscope/utils/import_utils.py,LazyImportModule.import_module -> importlib.import_module
+modelscope/utils/import_utils.py,import_modules_from_file -> importlib.import_module
+modelscope/utils/import_utils.py,import_modules -> importlib.import_module
+modelscope/utils/registry.py,build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/utils/input_output.py,call_pipeline_with_json -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/utils/input_output.py,create_pipeline -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/utils/input_output.py,call_pipeline_with_json -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/utils/input_output.py,create_pipeline -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/input_output.py,create_pipeline -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/utils/input_output.py,create_pipeline -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/utils/regress_test_utils.py,RegressTool.monitor_module_single_forward -> pickle.load
+modelscope/utils/regress_test_utils.py,RegressTool.monitor_module_train -> pickle.load
+modelscope/utils/checkpoint.py,load_task_model_checkpoint -> torch.load
+modelscope/utils/checkpoint.py,load_checkpoint -> torch.load
+modelscope/utils/megatron_utils.py,convert_megatron_checkpoint -> _merge_checkpoint -> _load_by_rank -> torch.load
+modelscope/utils/megatron_utils.py,convert_megatron_checkpoint -> _split_checkpoint -> _load_by_rank -> torch.load
+modelscope/utils/model_type_helper.py,ModelTypeHelper.get -> ModelTypeHelper._get_adapter -> ModelTypeHelper._get -> ModelTypeHelper._parse_and_get -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/model_type_helper.py,ModelTypeHelper.get -> ModelTypeHelper._get_adapter -> ModelTypeHelper._get -> ModelTypeHelper._get_file_name -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/utils/model_type_helper.py,ModelTypeHelper.get -> ModelTypeHelper._get_adapter -> ModelTypeHelper._parse_and_get -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/model_type_helper.py,ModelTypeHelper.get -> ModelTypeHelper._get -> ModelTypeHelper._parse_and_get -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/model_type_helper.py,ModelTypeHelper.get -> ModelTypeHelper._get_adapter -> ModelTypeHelper._get_file_name -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/utils/model_type_helper.py,ModelTypeHelper.get -> ModelTypeHelper._get -> ModelTypeHelper._get_file_name -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/utils/torch_utils.py,init_dist -> _init_dist_slurm -> subprocess.getoutput
+modelscope/utils/torch_utils.py,make_tmp_dir -> broadcast -> pickle.loads
+modelscope/utils/torch_utils.py,all_gather -> pickle.loads
+modelscope/utils/config.py,Config.from_string -> Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/config.py,check_config -> Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/utils/ast_utils.py,AstScanning.generate_ast -> AstScanning.parse_decorators -> AstScanning._registry_indexer -> AstScanning._get_registry_value -> eval
+modelscope/utils/test_utils.py,DistributedTestCase.start -> DistributedTestCase._start -> subprocess.call
+modelscope/utils/test_utils.py,DistributedTestCase.start -> DistributedTestCase._start -> pickle.load
+modelscope/utils/test_utils.py,get_case_model_info -> subprocess.getstatusoutput
+modelscope/utils/test_utils.py,download_and_untar -> tarfile.open
+modelscope/utils/hf_util/pipeline_builder.py,hf_pipeline -> (ex)modelscope.hub.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/utils/nlp/load_checkpoint.py,load_checkpoint -> _load_checkpoint -> torch.load
+modelscope/utils/nlp/load_checkpoint.py,pre_load -> torch.load
+modelscope/hub/check_model.py,check_local_model_is_latest -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/snapshot_download.py,dataset_snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/file_download.py,dataset_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/file_download.py,model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/git.py,GitCommandWrapper.config_auth_token -> GitCommandWrapper.get_repo_remote_url -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.get_remote_branches -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.config_auth_token -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.is_lfs_installed -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.git_lfs_install -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.list_lfs_files -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.add_user_info -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.new_branch -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.checkout -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.push_tag -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.commit -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.clone -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.pull -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.push -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.add -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/git.py,GitCommandWrapper.tag -> GitCommandWrapper._run_git_command -> subprocess.run
+modelscope/hub/deploy.py,ServiceDeployer.__init__ -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/repository.py,Repository.add_lfs_type -> os.system
+modelscope/hub/api.py,HubApi.get_valid_revision -> HubApi.get_valid_revision_detail -> HubApi.get_model_branches_and_tags_details -> HubApi._check_cookie -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_model_branches_and_tags -> HubApi.get_model_branches_and_tags_details -> HubApi._check_cookie -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.list_model_revisions -> HubApi.list_model_revisions_detail -> HubApi._check_cookie -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.delete_files -> HubApi.get_model_files -> HubApi._check_cookie -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.file_exists -> HubApi.get_model_files -> HubApi._check_cookie -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi._upload_items -> HubApi._upload_blob -> HubApi._validate_blob -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_folder -> HubApi.create_repo -> HubApi.create_dataset -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_file -> HubApi._upload_blob -> HubApi._validate_blob -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_file -> HubApi.create_repo -> HubApi.create_dataset -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_folder -> HubApi.create_repo -> HubApi.create_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_dataset_access_config_session -> HubApi._check_cookie -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_folder -> HubApi.create_repo -> HubApi.repo_exists -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_file -> HubApi.create_repo -> HubApi.create_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_dataset_access_config -> HubApi.datahub_remote_call -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_file -> HubApi.create_repo -> HubApi.repo_exists -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.list_repo_tree -> HubApi.get_dataset_id_and_type -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.delete_files -> HubApi.get_dataset_id_and_type -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_endpoint_for_read -> HubApi.repo_exists -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.delete_files -> HubApi.get_dataset_infos -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_dataset_access_config_for_unzipped -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_folder -> HubApi.create_commit -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.delete_repo -> HubApi.delete_dataset -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi._upload_items -> HubApi._upload_blob -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_file -> HubApi.create_commit -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.delete_repo -> HubApi.delete_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_dataset_meta_files_local_paths -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.upload_file -> HubApi._upload_blob -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.push_model -> HubApi.create_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_dataset_access_config_session -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.push_model -> HubApi.repo_exists -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.dataset_download_statistics -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_dataset_meta_file_list -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.fetch_meta_files_from_url -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.delete_oss_dataset_object -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.list_oss_dataset_objects -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.delete_oss_dataset_dir -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.list_repo_tree -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_virgo_meta -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.delete_files -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.list_models -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.push_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/api.py,HubApi.get_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/hub/utils/caching.py,ModelFileSystemCache.__init__ -> ModelFileSystemCache.load_model_meta -> pickle.load
+modelscope/hub/utils/caching.py,FileSystemCache.clear_cache -> FileSystemCache.load_cache -> pickle.load
+modelscope/hub/utils/caching.py,FileSystemCache.__init__ -> FileSystemCache.load_cache -> pickle.load
+modelscope/preprocessors/multi_modal.py,MPlugPreprocessor.__call__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/multi_modal.py,HiTeAPreprocessor.__call__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/multi_modal.py,OfaPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/multi_modal.py,CLIPPreprocessor.__init__ -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/preprocessors/multi_modal.py,OfaPreprocessor.__init__ -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/preprocessors/builder.py,build_preprocessor -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/preprocessors/science/uni_fold.py,UniFoldPreprocessor.__call__ -> UniFoldPreprocessor.get_msa_and_templates -> run_mmseqs2 -> tarfile.open
+modelscope/preprocessors/science/uni_fold.py,UniFoldPreprocessor.__call__ -> UniFoldPreprocessor.get_msa_and_templates -> run_mmseqs2 -> os.system
+modelscope/preprocessors/cv/action_detection_mapper.py,VideoDetMapper.__call__ -> VideoDetMapper._call -> eval
+modelscope/preprocessors/templates/loader.py,TemplateLoader.to_ollama -> TemplateLoader.load_by_model_id -> (ex)modelscope.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/preprocessors/nlp/canmt_translation.py,CanmtTranslationPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/nlp/machine_reading_comprehension_preprocessor.py,MachineReadingComprehensionForNERPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/nlp/document_grounded_dialog_retrieval_preprocessor.py,DocumentGroundedDialogRetrievalPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/nlp/document_grounded_dialog_rerank_preprocessor.py,DocumentGroundedDialogRerankPreprocessor.__call__ -> eval
+modelscope/preprocessors/nlp/fill_mask_preprocessor.py,FillMaskPoNetPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/nlp/document_grounded_dialog_generate_preprocessor.py,DocumentGroundedDialogGeneratePreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/nlp/space_T_en/conversational_text_to_sql_preprocessor.py,ConversationalTextToSqlPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/nlp/space_T_cn/table_question_answering_preprocessor.py,TableQuestionAnsweringPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/nlp/space/dialog_intent_prediction_preprocessor.py,DialogIntentPredictionPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/preprocessors/nlp/space/dialog_modeling_preprocessor.py,DialogModelingPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/trainers/nlp_trainer.py,NlpEpochBasedTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/nlp_trainer.py,NlpEpochBasedTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/builder.py,build_trainer -> (ex)modelscope.pipelines.util.is_official_hub_path -> is_official_hub_impl -> (ex)modelscope.hub.api.HubApi.get_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/trainers/builder.py,build_trainer -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/trainers/builder.py,build_trainer -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/builder.py,build_trainer -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/base.py,BaseTrainer.get_or_download_model_dir -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/trainers/base.py,BaseTrainer.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/trainers/base.py,BaseTrainer.get_or_download_model_dir -> (ex)modelscope.hub.check_model.check_local_model_is_latest -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/trainers/trainer.py,EpochBasedTrainer.train -> EpochBasedTrainer.register_optimizers_hook -> EpochBasedTrainer.register_hook_from_cfg -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/trainers/trainer.py,EpochBasedTrainer.__init__ -> EpochBasedTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/trainer.py,EpochBasedTrainer.__init__ -> EpochBasedTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/trainer.py,EpochBasedTrainer._fit_to_old_keys -> EpochBasedTrainer.register_hook_from_cfg -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/trainers/trainer.py,EpochBasedTrainer.__init__ -> EpochBasedTrainer.register_hook_from_cfg -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/trainers/trainer.py,EpochBasedTrainer.__init__ -> (ex)modelscope.hub.check_model.check_local_model_is_latest -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/trainers/trainer.py,EpochBasedTrainer.init_dist -> (ex)modelscope.utils.torch_utils.init_dist -> _init_dist_slurm -> subprocess.getoutput
+modelscope/trainers/audio/kws_nearfield_trainer.py,KWSNearfieldTrainer.evaluate -> KWSNearfieldTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/audio/kws_nearfield_trainer.py,KWSNearfieldTrainer.train -> KWSNearfieldTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/audio/kws_nearfield_trainer.py,KWSNearfieldTrainer.evaluate -> KWSNearfieldTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/audio/kws_nearfield_trainer.py,KWSNearfieldTrainer.train -> KWSNearfieldTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/audio/kws_nearfield_trainer.py,KWSNearfieldTrainer.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/trainers/audio/kws_nearfield_trainer.py,KWSNearfieldTrainer.evaluate -> (ex)modelscope.utils.checkpoint.load_checkpoint -> torch.load
+modelscope/trainers/audio/kws_nearfield_trainer.py,KWSNearfieldTrainer.train -> (ex)modelscope.utils.checkpoint.load_checkpoint -> torch.load
+modelscope/trainers/audio/kws_farfield_trainer.py,KWSFarfieldTrainer.__init__ -> KWSFarfieldTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/audio/kws_farfield_trainer.py,KWSFarfieldTrainer.__init__ -> KWSFarfieldTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/audio/kws_farfield_trainer.py,KWSFarfieldTrainer.__init__ -> (ex)modelscope.utils.torch_utils.init_dist -> _init_dist_slurm -> subprocess.getoutput
+modelscope/trainers/audio/kws_farfield_trainer.py,KWSFarfieldTrainer.train -> KWSFarfieldTrainer.gen_val -> pickle.load
+modelscope/trainers/audio/kws_farfield_trainer.py,KWSFarfieldTrainer.__init__ -> torch.load
+modelscope/trainers/audio/separation_trainer.py,SeparationTrainer.__init__ -> SeparationTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/audio/separation_trainer.py,SeparationTrainer.__init__ -> SeparationTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/audio/separation_trainer.py,SeparationTrainer.__init__ -> (ex)modelscope.utils.torch_utils.init_dist -> _init_dist_slurm -> subprocess.getoutput
+modelscope/trainers/audio/tts_trainer.py,KanttsTrainer.__init__ -> KanttsTrainer.get_model -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/trainers/audio/kws_utils/model_utils.py,convert_to_kaldi -> (ex)modelscope.utils.checkpoint.load_checkpoint -> torch.load
+modelscope/trainers/audio/kws_utils/model_utils.py,average_model -> torch.load
+modelscope/trainers/audio/kws_utils/runtime_utils.py,make_runtime_res -> os.system
+modelscope/trainers/multi_modal/ofa/ofa_trainer.py,OFATrainer.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/multi_modal/ofa/ofa_trainer.py,OFATrainer.__init__ -> OFATrainer.get_config_file -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/trainers/multi_modal/ofa/ofa_trainer.py,OFATrainer.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/multi_modal/ofa/ofa_trainer.py,OFATrainer.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/trainers/multi_modal/mplug/mplug_trainer.py,MPlugTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/multi_modal/mplug/mplug_trainer.py,MPlugTrainer.build_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/multi_modal/efficient_diffusion_tuning/efficient_diffusion_tuning_trainer.py,EfficientDiffusionTuningTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/multi_modal/efficient_diffusion_tuning/efficient_diffusion_tuning_trainer.py,EfficientDiffusionTuningTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/multi_modal/clip/clip_trainer.py,CLIPTrainer.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/multi_modal/clip/clip_trainer.py,CLIPTrainer.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/multi_modal/clip/clip_trainer.py,CLIPTrainer.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/trainers/multi_modal/team/team_trainer.py,TEAMImgClsTrainer.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/multi_modal/team/team_trainer.py,TEAMImgClsTrainer.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/multi_modal/team/team_trainer.py,TEAMImgClsTrainer.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/trainers/multi_modal/team/team_trainer.py,TEAMImgClsTrainer.train -> TEAMImgClsTrainer.evaluate -> torch.load
+modelscope/trainers/optimizer/builder.py,build_optimizer -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/trainers/cv/vision_efficient_tuning_trainer.py,VisionEfficientTuningTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/cv/vision_efficient_tuning_trainer.py,VisionEfficientTuningTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/cv/image_detection_damoyolo_trainer.py,DamoyoloTrainer.train -> DamoyoloTrainer.evaluate -> (ex)modelscope.models.cv.tinynas_detection.damo.apis.detector_inference.inference -> _accumulate_predictions_from_multiple_gpus -> (ex)modelscope.utils.torch_utils.all_gather -> pickle.loads
+modelscope/trainers/cv/image_detection_damoyolo_trainer.py,DamoyoloTrainer.train -> DamoyoloTrainer.resume_model -> torch.load
+modelscope/trainers/cv/image_detection_damoyolo_trainer.py,DamoyoloTrainer.train -> torch.load
+modelscope/trainers/cv/action_detection_trainer.py,ActionDetectionTrainer.__init__ -> ActionDetectionTrainer.get_or_download_model_dir -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/trainers/cv/action_detection_trainer.py,ActionDetectionTrainer.__init__ -> ActionDetectionTrainer.get_or_download_model_dir -> (ex)modelscope.hub.check_model.check_local_model_is_latest -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/trainers/cv/image_defrcn_fewshot_detection_trainer.py,ImageDefrcnFewshotTrainer.__init__ -> ImageDefrcnFewshotTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/cv/image_defrcn_fewshot_detection_trainer.py,ImageDefrcnFewshotTrainer.__init__ -> ImageDefrcnFewshotTrainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/cv/image_defrcn_fewshot_detection_trainer.py,ImageDefrcnFewshotTrainer.model_surgery -> (ex)modelscope.models.cv.image_defrcn_fewshot.utils.model_surgery_op.model_surgery -> torch.load
+modelscope/trainers/cv/ocr_detection_db_trainer.py,DBTrainer.train -> DBTrainer.convert_model_for_inference -> torch.load
+modelscope/trainers/cv/ocr_detection_db_trainer.py,DBTrainer.evaluate -> DBTrainer.restore_model -> torch.load
+modelscope/trainers/cv/ocr_detection_db_trainer.py,DBTrainer.train -> DBTrainer.restore_model -> torch.load
+modelscope/trainers/hooks/builder.py,build_hook -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/trainers/hooks/checkpoint/checkpoint_processor.py,CheckpointProcessor.load_checkpoints -> CheckpointProcessor.load_trainer_state -> (ex)modelscope.utils.checkpoint.load_checkpoint -> torch.load
+modelscope/trainers/hooks/checkpoint/checkpoint_processor.py,CheckpointProcessor.load_checkpoints -> CheckpointProcessor.load_model_state -> (ex)modelscope.utils.checkpoint.load_checkpoint -> torch.load
+modelscope/trainers/hooks/distributed/ddp_hook.py,DDPHook.after_init -> (ex)modelscope.utils.torch_utils.init_dist -> _init_dist_slurm -> subprocess.getoutput
+modelscope/trainers/hooks/distributed/megatron_hook.py,MpuProcessor.load_checkpoints -> (ex)modelscope.utils.checkpoint.load_checkpoint -> torch.load
+modelscope/trainers/hooks/distributed/deepspeed_hook.py,DeepspeedHook.after_init -> (ex)modelscope.utils.torch_utils.init_dist -> _init_dist_slurm -> subprocess.getoutput
+modelscope/trainers/hooks/distributed/deepspeed_hook.py,DeepspeedProcessor.load_checkpoints -> torch.load
+modelscope/trainers/parallel/builder.py,build_parallel -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/trainers/nlp/document_grounded_dialog_generate_trainer.py,DocumentGroundedDialogGenerateTrainer.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/nlp/document_grounded_dialog_generate_trainer.py,DocumentGroundedDialogGenerateTrainer.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/nlp/document_grounded_dialog_generate_trainer.py,DocumentGroundedDialogGenerateTrainer.train -> DocumentGroundedDialogGenerateTrainer.evaluate -> torch.load
+modelscope/trainers/nlp/document_grounded_dialog_retrieval_trainer.py,DocumentGroundedDialogRetrievalTrainer.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/nlp/document_grounded_dialog_retrieval_trainer.py,DocumentGroundedDialogRetrievalTrainer.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/nlp/document_grounded_dialog_retrieval_trainer.py,DocumentGroundedDialogRetrievalTrainer.train -> DocumentGroundedDialogRetrievalTrainer.evaluate -> torch.load
+modelscope/trainers/nlp/siamese_uie_trainer.py,SiameseUIETrainer.evaluate -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/nlp/siamese_uie_trainer.py,SiameseUIETrainer.evaluate -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/nlp/gpt3_trainer.py,GPT3Trainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/nlp/gpt3_trainer.py,GPT3Trainer.build_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/nlp/document_grounded_dialog_rerank_trainer.py,DocumentGroundedDialogRerankTrainer.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/nlp/document_grounded_dialog_rerank_trainer.py,DocumentGroundedDialogRerankTrainer.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/nlp/document_grounded_dialog_rerank_trainer.py,DocumentGroundedDialogRerankTrainer.__init__ -> TransformerOptimize.__init__ -> torch.load
+modelscope/trainers/nlp/document_grounded_dialog_rerank_trainer.py,DocumentGroundedDialogRerankTrainer.__init__ -> eval
+modelscope/trainers/nlp/document_grounded_dialog_rerank_trainer.py,DocumentGroundedDialogRerankTrainer.train -> eval
+modelscope/trainers/nlp/table_question_answering_trainer.py,TableQuestionAnsweringTrainer.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/trainers/nlp/table_question_answering_trainer.py,TableQuestionAnsweringTrainer.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/trainers/nlp/table_question_answering_trainer.py,TableQuestionAnsweringTrainer.evaluate -> torch.load
+modelscope/trainers/nlp/space/trainer/gen_trainer.py,Trainer._load_model_state -> torch.load
+modelscope/trainers/nlp/space/trainer/gen_trainer.py,Trainer._load_train_state -> torch.load
+modelscope/trainers/nlp/space/trainer/intent_trainer.py,Trainer._load_model_state -> torch.load
+modelscope/trainers/nlp/space/trainer/intent_trainer.py,Trainer._load_train_state -> torch.load
+modelscope/trainers/lrscheduler/builder.py,build_lr_scheduler -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/pipelines/builder.py,pipeline -> normalize_model_input -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/builder.py,pipeline -> (ex)modelscope.utils.config.check_config -> Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/builder.py,pipeline -> normalize_model_input -> (ex)util.is_official_hub_path -> is_official_hub_impl -> (ex)modelscope.hub.api.HubApi.get_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/builder.py,pipeline -> build_pipeline -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/pipelines/builder.py,pipeline -> (ex)util.is_official_hub_path -> is_official_hub_impl -> (ex)modelscope.hub.api.HubApi.get_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/builder.py,pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/builder.py,pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/util.py,is_model -> is_modelhub_path_impl -> is_config_has_model -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/util.py,is_model -> is_modelhub_path_impl -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/util.py,is_official_hub_path -> is_official_hub_impl -> (ex)modelscope.hub.api.HubApi.get_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/base.py,Pipeline.__init__ -> Pipeline.initiate_multiple_models -> Pipeline.initiate_single_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/base.py,Pipeline.__init__ -> Pipeline.initiate_multiple_models -> Pipeline.initiate_single_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/base.py,Pipeline.__init__ -> Pipeline.initiate_multiple_models -> Pipeline.initiate_single_model -> (ex)util.is_official_hub_path -> is_official_hub_impl -> (ex)modelscope.hub.api.HubApi.get_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/base.py,Pipeline.__init__ -> Pipeline.initiate_single_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/base.py,Pipeline.__init__ -> Pipeline.initiate_single_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/base.py,Pipeline.__init__ -> Pipeline._get_framework -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/base.py,Pipeline.__init__ -> Pipeline.initiate_single_model -> (ex)util.is_official_hub_path -> is_official_hub_impl -> (ex)modelscope.hub.api.HubApi.get_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/base.py,Pipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/accelerate/base.py,InferFramework.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/accelerate/base.py,InferFramework.__init__ -> (ex)modelscope.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/audio/linear_aec_pipeline.py,LinearAECPipeline.__init__ -> LinearAECPipeline._init_model -> initialize_config -> importlib.import_module
+modelscope/pipelines/audio/linear_aec_pipeline.py,LinearAECPipeline.__init__ -> LinearAECPipeline._init_model -> torch.load
+modelscope/pipelines/audio/ans_dfsmn_pipeline.py,ANSDFSMNPipeline.__init__ -> torch.load
+modelscope/pipelines/audio/segmentation_clustering_pipeline.py,SegmentationClusteringPipeline.__call__ -> SegmentationClusteringPipeline.postprocess -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/audio/segmentation_clustering_pipeline.py,SegmentationClusteringPipeline.__call__ -> SegmentationClusteringPipeline.preprocess -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/audio/segmentation_clustering_pipeline.py,SegmentationClusteringPipeline.__call__ -> SegmentationClusteringPipeline.postprocess -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/audio/segmentation_clustering_pipeline.py,SegmentationClusteringPipeline.__call__ -> SegmentationClusteringPipeline.preprocess -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/audio/segmentation_clustering_pipeline.py,SegmentationClusteringPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/audio/segmentation_clustering_pipeline.py,SegmentationClusteringPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/multi_modal/soonet_video_temporal_grounding_pipeline.py,SOONetVideoTemporalGroundingPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/multi_modal/soonet_video_temporal_grounding_pipeline.py,SOONetVideoTemporalGroundingPipeline.__init__ -> (ex)modelscope.models.multi_modal.soonet.load_clip -> torch.load
+modelscope/pipelines/multi_modal/video_to_video_pipeline.py,VideoToVideoPipeline.postprocess -> subprocess.getstatusoutput
+modelscope/pipelines/multi_modal/video_to_video_pipeline.py,VideoToVideoPipeline.postprocess -> os.system
+modelscope/pipelines/multi_modal/videocomposer_pipeline.py,VideoComposerPipeline.preprocess -> VideoComposerPipeline.video_data_preprocess -> VideoComposerPipeline.extract_motion_vectors -> subprocess.run
+modelscope/pipelines/multi_modal/image_to_video_pipeline.py,ImageToVideoPipeline.postprocess -> subprocess.getstatusoutput
+modelscope/pipelines/multi_modal/image_to_video_pipeline.py,ImageToVideoPipeline.postprocess -> os.system
+modelscope/pipelines/multi_modal/text_to_image_freeu_pipeline.py,FreeUTextToImagePipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/multi_modal/text_to_image_freeu_pipeline.py,FreeUTextToImagePipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/multi_modal/gridvlp_pipeline.py,GridVlpPipeline.__init__ -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/multi_modal/cone2_pipeline/cones2_inference_pipeline.py,Cones2InferencePipeline.forward -> Cones2InferencePipeline.layout_guidance_sampling -> torch.load
+modelscope/pipelines/multi_modal/disco_guided_diffusion_pipeline/disco_guided_diffusion.py,DiscoDiffusionPipeline.__init__ -> importlib.import_module
+modelscope/pipelines/multi_modal/disco_guided_diffusion_pipeline/disco_guided_diffusion.py,DiscoDiffusionPipeline.__init__ -> eval
+modelscope/pipelines/multi_modal/disco_guided_diffusion_pipeline/disco_guided_diffusion.py,DiscoDiffusionPipeline.forward -> eval
+modelscope/pipelines/cv/head_reconstruction_pipeline.py,HeadReconstructionPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/head_reconstruction_pipeline.py,HeadReconstructionPipeline.__init__ -> (ex)modelscope.models.cv.face_reconstruction.models.facelandmark.large_base_lmks_infer.LargeBaseLmkInfer.model_preload -> torch.load
+modelscope/pipelines/cv/head_reconstruction_pipeline.py,HeadReconstructionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/anydoor_pipeline.py,AnydoorPipeline.__init__ -> AnydoorPipeline._get_state_dict -> torch.load
+modelscope/pipelines/cv/face_image_generation_pipeline.py,FaceImageGenerationPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/controllable_image_generation_pipeline.py,ControllableImageGenerationPipeline.__init__ -> ControllableImageGenerationPipeline.initiate_single_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/cv/controllable_image_generation_pipeline.py,ControllableImageGenerationPipeline.__init__ -> ControllableImageGenerationPipeline.initiate_single_model -> (ex)modelscope.pipelines.util.is_official_hub_path -> is_official_hub_impl -> (ex)modelscope.hub.api.HubApi.get_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/cv/controllable_image_generation_pipeline.py,ControllableImageGenerationPipeline.__init__ -> ControllableImageGenerationPipeline.initiate_single_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/cv/tinynas_classification_pipeline.py,TinynasClassificationPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/tinynas_classification_pipeline.py,TinynasClassificationPipeline.postprocess -> eval
+modelscope/pipelines/cv/image_to_3d_pipeline.py,Image23DPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/image_to_3d_pipeline.py,Image23DPipeline.__init__ -> load_model -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/pipelines/cv/image_to_3d_pipeline.py,Image23DPipeline.__init__ -> load_model -> torch.load
+modelscope/pipelines/cv/video_deinterlace_pipeline.py,VideoDeinterlacePipeline.postprocess -> subprocess.call
+modelscope/pipelines/cv/video_deinterlace_pipeline.py,VideoDeinterlacePipeline.postprocess -> os.system
+modelscope/pipelines/cv/animal_recognition_pipeline.py,AnimalRecognitionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/image_defrcn_fewshot_pipeline.py,ImageDefrcnDetectionPipeline.__init__ -> ImageDefrcnDetectionPipeline._load_pretrained -> torch.load
+modelscope/pipelines/cv/action_recognition_pipeline.py,PSTActionRecognitionPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/action_recognition_pipeline.py,PSTActionRecognitionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/video_colorization_pipeline.py,VideoColorizationPipeline.postprocess -> subprocess.call
+modelscope/pipelines/cv/video_colorization_pipeline.py,VideoColorizationPipeline.postprocess -> os.system
+modelscope/pipelines/cv/video_colorization_pipeline.py,VideoColorizationPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/face_recognition_pipeline.py,FaceRecognitionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/ocr_detection_pipeline.py,OCRDetectionPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/human3d_animation_pipeline.py,Human3DAnimationPipeline.forward -> Human3DAnimationPipeline.animate -> Human3DAnimationPipeline.gen_skeleton -> (ex)modelscope.models.cv.human3d_animation.gen_skeleton_bvh -> load_smpl_params -> pickle.load
+modelscope/pipelines/cv/human3d_animation_pipeline.py,Human3DAnimationPipeline.forward -> Human3DAnimationPipeline.animate -> Human3DAnimationPipeline.gen_weights -> os.system
+modelscope/pipelines/cv/virtual_try_on_pipeline.py,VirtualTryonPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/object_detection_3d_pipeline.py,ObjectDetection3DPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/object_detection_3d_pipeline.py,ObjectDetection3DPipeline.postprocess -> (ex)modelscope.models.cv.object_detection_3d.depe.result_vis.plot_result -> pickle.load
+modelscope/pipelines/cv/object_detection_3d_pipeline.py,ObjectDetection3DPipeline.preprocess -> os.system
+modelscope/pipelines/cv/body_3d_keypoints_pipeline.py,Body3DKeypointsPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/cv/body_3d_keypoints_pipeline.py,Body3DKeypointsPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/cv/image_super_resolution_pasd_pipeline.py,ImageSuperResolutionPASDPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/image_super_resolution_pasd_pipeline.py,ImageSuperResolutionPASDPipeline.__init__ -> (ex)modelscope.models.cv.image_super_resolution_pasd.misc.load_dreambooth_lora -> torch.load
+modelscope/pipelines/cv/video_frame_interpolation_pipeline.py,VideoFrameInterpolationPipeline.postprocess -> subprocess.call
+modelscope/pipelines/cv/video_frame_interpolation_pipeline.py,VideoFrameInterpolationPipeline.postprocess -> os.system
+modelscope/pipelines/cv/face_processing_base_pipeline.py,FaceProcessingBasePipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/cv/face_processing_base_pipeline.py,FaceProcessingBasePipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/cv/face_detection_pipeline.py,FaceDetectionPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/video_summarization_pipeline.py,VideoSummarizationPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/video_summarization_pipeline.py,VideoSummarizationPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/tbs_detection_pipeline.py,TBSDetectionPipeline.forward -> torch.load
+modelscope/pipelines/cv/video_instance_segmentation_pipeline.py,VideoInstanceSegmentationPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/video_instance_segmentation_pipeline.py,VideoInstanceSegmentationPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/vop_retrieval_pipeline.py,VopRetrievalPipeline.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/cv/vop_retrieval_pipeline.py,VopRetrievalPipeline.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/cv/vop_retrieval_pipeline.py,VopRetrievalPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/vop_retrieval_pipeline.py,VopRetrievalPipeline.__init__ -> (ex)modelscope.models.cv.vop_retrieval.load_data -> torch.load
+modelscope/pipelines/cv/license_plate_detection_pipeline.py,LicensePlateDetection.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/license_plate_detection_pipeline.py,LicensePlateDetection.__init__ -> torch.load
+modelscope/pipelines/cv/motion_generation_pipeline.py,MDMMotionGeneration.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/motion_generation_pipeline.py,MDMMotionGeneration.__init__ -> torch.load
+modelscope/pipelines/cv/image_instance_segmentation_pipeline.py,ImageInstanceSegmentationPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/video_panoptic_segmentation_pipeline.py,VideoPanopticSegmentationPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/video_panoptic_segmentation_pipeline.py,VideoPanopticSegmentationPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/rife_video_frame_interpolation_pipeline.py,RIFEVideoFrameInterpolationPipeline.postprocess -> subprocess.call
+modelscope/pipelines/cv/rife_video_frame_interpolation_pipeline.py,RIFEVideoFrameInterpolationPipeline.postprocess -> os.system
+modelscope/pipelines/cv/video_category_pipeline.py,VideoCategoryPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/action_detection_pipeline.py,ActionDetectionPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/face_reconstruction_pipeline.py,FaceReconstructionPipeline.__init__ -> (ex)modelscope.models.cv.face_reconstruction.models.facelandmark.large_base_lmks_infer.LargeBaseLmkInfer.model_preload -> torch.load
+modelscope/pipelines/cv/face_reconstruction_pipeline.py,FaceReconstructionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/live_category_pipeline.py,LiveCategoryPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/live_category_pipeline.py,LiveCategoryPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/image_to_image_generate_pipeline.py,Image2ImageGenerationPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/image_to_image_generate_pipeline.py,Image2ImageGenerationPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/image_colorization_pipeline.py,ImageColorizationPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/image_reid_person_pipeline.py,ImageReidPersonPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/vop_retrieval_se_pipeline.py,VopRetrievalSEPipeline.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/cv/vop_retrieval_se_pipeline.py,VopRetrievalSEPipeline.__init__ -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/cv/vop_retrieval_se_pipeline.py,VopRetrievalSEPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/vop_retrieval_se_pipeline.py,VopRetrievalSEPipeline.__init__ -> (ex)modelscope.models.cv.vop_retrieval.load_data -> torch.load
+modelscope/pipelines/cv/mask_face_recognition_pipeline.py,MaskFaceRecognitionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/cmdssl_video_embedding_pipeline.py,CMDSSLVideoEmbeddingPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/cmdssl_video_embedding_pipeline.py,CMDSSLVideoEmbeddingPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/pedestrian_attribute_recognition_pipeline.py,PedestrainAttributeRecognitionPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/cv/pedestrian_attribute_recognition_pipeline.py,PedestrainAttributeRecognitionPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/cv/pedestrian_attribute_recognition_pipeline.py,PedestrainAttributeRecognitionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/text_to_head_pipeline.py,TextToHeadPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/cv/text_to_head_pipeline.py,TextToHeadPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/cv/table_recognition_pipeline.py,TableRecognitionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/image_super_resolution_pipeline.py,ImageSuperResolutionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/image_to_image_translation_pipeline.py,Image2ImageTranslationPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/image_to_image_translation_pipeline.py,Image2ImageTranslationPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/skin_retouching_pipeline.py,SkinRetouchingPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/cv/skin_retouching_pipeline.py,SkinRetouchingPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/cv/skin_retouching_pipeline.py,SkinRetouchingPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/general_recognition_pipeline.py,GeneralRecognitionPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/video_stabilization_pipeline.py,VideoStabilizationPipeline.postprocess -> subprocess.call
+modelscope/pipelines/cv/video_stabilization_pipeline.py,VideoStabilizationPipeline.postprocess -> os.system
+modelscope/pipelines/cv/hicossl_video_embedding_pipeline.py,HICOSSLVideoEmbeddingPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/hicossl_video_embedding_pipeline.py,HICOSSLVideoEmbeddingPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/image_portrait_enhancement_pipeline.py,ImagePortraitEnhancementPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/language_guided_video_summarization_pipeline.py,LanguageGuidedVideoSummarizationPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/card_detection_correction_pipeline.py,CardDetectionCorrection.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/cv/card_detection_correction_pipeline.py,CardDetectionCorrection.__init__ -> torch.load
+modelscope/pipelines/cv/image_structured_model_probing_pipeline.py,ImageStructuredModelProbingPipeline.__init__ -> torch.load
+modelscope/pipelines/cv/video_super_resolution_pipeline.py,VideoSuperResolutionPipeline.postprocess -> subprocess.call
+modelscope/pipelines/cv/video_super_resolution_pipeline.py,VideoSuperResolutionPipeline.postprocess -> os.system
+modelscope/pipelines/cv/body_2d_keypoints_pipeline.py,Body2DKeypointsPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/cv/body_2d_keypoints_pipeline.py,Body2DKeypointsPipeline.__init__ -> (ex)modelscope.pipelines.pipeline -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/cv/body_2d_keypoints_pipeline.py,Body2DKeypointsPipeline.__init__ -> KeypointsDetection.__init__ -> torch.load
+modelscope/pipelines/cv/arc_face_recognition_pipeline.py,ArcFaceRecognitionPipeline.__init__ -> torch.load
+modelscope/pipelines/nlp/automatic_post_editing_pipeline.py,AutomaticPostEditingPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/nlp/language_identification_pipline.py,LanguageIdentificationPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/nlp/translation_pipeline.py,TranslationPipeline.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/nlp/text_generation_pipeline.py,ChatGLM6bV2TextGenerationPipeline.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/nlp/text_generation_pipeline.py,Llama2chatTaskPipeline.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/nlp/text_generation_pipeline.py,Llama2TaskPipeline.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/nlp/text_generation_pipeline.py,ChatGLM6bV2TextGenerationPipeline.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/nlp/text_generation_pipeline.py,SeqGPTPipeline.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/nlp/text_generation_pipeline.py,Llama2chatTaskPipeline.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/nlp/text_generation_pipeline.py,Llama2TaskPipeline.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/nlp/text_generation_pipeline.py,SeqGPTPipeline.__init__ -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/nlp/text_generation_pipeline.py,ChatGLM6bV2TextGenerationPipeline.__init__ -> (ex)modelscope.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/nlp/text_generation_pipeline.py,ChatGLM6bTextGenerationPipeline.__init__ -> (ex)modelscope.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/nlp/text_generation_pipeline.py,SeqGPTPipeline.__init__ -> (ex)modelscope.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/nlp/llm_pipeline.py,LLMPipeline.__init__ -> LLMPipeline._temp_configuration_file -> LLMPipeline.initiate_single_model -> LLMPipeline._is_swift_model -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/pipelines/nlp/llm_pipeline.py,LLMPipeline.__init__ -> LLMPipeline._temp_configuration_file -> LLMPipeline.initiate_single_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/pipelines/nlp/llm_pipeline.py,LLMPipeline.__init__ -> LLMPipeline._temp_configuration_file -> LLMPipeline.initiate_single_model -> LLMPipeline._is_swift_model -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/nlp/llm_pipeline.py,LLMPipeline.__init__ -> LLMPipeline._temp_configuration_file -> LLMPipeline.initiate_single_model -> (ex)modelscope.pipelines.util.is_official_hub_path -> is_official_hub_impl -> (ex)modelscope.hub.api.HubApi.get_model -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/pipelines/nlp/llm_pipeline.py,LLMPipeline.__init__ -> LLMPipeline._temp_configuration_file -> LLMPipeline.initiate_single_model -> (ex)modelscope.models.base.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/pipelines/nlp/llm_pipeline.py,LLMPipeline.__init__ -> LLMPipeline._temp_configuration_file -> LLMPipeline.initiate_single_model -> (ex)modelscope.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/models/builder.py,build_backbone -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/models/builder.py,build_model -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/models/builder.py,build_head -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/models/science/unifold/model.py,UnifoldForProteinStructrue.build_model -> UnifoldForProteinStructrue.__init__ -> torch.load
+modelscope/models/science/unifold/data/utils.py,load_pickle_safe -> load -> pickle.load
+modelscope/models/science/unifold/data/utils.py,load_pickle -> load -> pickle.load
+modelscope/models/audio/ssr/ssr_infer.py,HifiSSR.__init__ -> torch.load
+modelscope/models/audio/aec/network/loss.py,modulation_loss_init -> torch.load
+modelscope/models/audio/vc/converter.py,UnetVC.__init__ -> torch.load
+modelscope/models/audio/vc/src/sv_models/DTDNN.py,SpeakerVerificationCamplus.__init__ -> SpeakerVerificationCamplus.__load_check_point -> torch.load
+modelscope/models/audio/ans/zipenhancer.py,ZipenhancerDecorator.__init__ -> torch.load
+modelscope/models/audio/ans/frcrn.py,FRCRNDecorator.__init__ -> torch.load
+modelscope/models/audio/tts/voice.py,Voice.forward -> Voice.load_vocoder -> torch.load
+modelscope/models/audio/tts/voice.py,Voice.forward -> Voice.load_am -> torch.load
+modelscope/models/audio/separation/mossformer.py,MossFormer.load_check_point -> torch.load
+modelscope/models/audio/separation/m2/mossformer.py,MossFormer2.load_check_point -> torch.load
+modelscope/models/audio/sv/Res2Net.py,SpeakerVerificationResNet.__init__ -> SpeakerVerificationResNet.__load_check_point -> torch.load
+modelscope/models/audio/sv/speaker_change_locator.py,SpeakerChangeLocatorTransformer.__init__ -> SpeakerChangeLocatorTransformer.__load_check_point -> torch.load
+modelscope/models/audio/sv/rdino.py,SpeakerVerification_RDINO.__init__ -> SpeakerVerification_RDINO.__load_check_point -> torch.load
+modelscope/models/audio/sv/ERes2Net_aug.py,SpeakerVerificationERes2Net.__init__ -> SpeakerVerificationERes2Net.__load_check_point -> torch.load
+modelscope/models/audio/sv/lanuage_recognition_eres2net.py,LanguageRecognitionERes2Net.__init__ -> LanguageRecognitionERes2Net._load_check_point -> torch.load
+modelscope/models/audio/sv/ResNet.py,SpeakerVerificationResNet.__init__ -> SpeakerVerificationResNet.__load_check_point -> torch.load
+modelscope/models/audio/sv/ecapa_tdnn.py,SpeakerVerificationECAPATDNN.__init__ -> SpeakerVerificationECAPATDNN.__load_check_point -> torch.load
+modelscope/models/audio/sv/xvector.py,SpeakerVerificationTDNN.__init__ -> SpeakerVerificationTDNN.__load_check_point -> torch.load
+modelscope/models/audio/sv/lanuage_recognition_model.py,LanguageRecognitionCAMPPlus.__init__ -> LanguageRecognitionCAMPPlus._load_check_point -> torch.load
+modelscope/models/audio/sv/ERes2Net.py,SpeakerVerificationERes2Net.__init__ -> SpeakerVerificationERes2Net.__load_check_point -> torch.load
+modelscope/models/audio/sv/ERes2NetV2.py,SpeakerVerificationERes2NetV2.__init__ -> SpeakerVerificationERes2NetV2.__load_check_point -> torch.load
+modelscope/models/audio/sv/speaker_change_locator_xvector.py,SpeakerChangeLocatorTransformer.__init__ -> SpeakerChangeLocatorTransformer.__load_check_point -> torch.load
+modelscope/models/audio/sv/DTDNN.py,SpeakerVerificationCAMPPlus.__init__ -> SpeakerVerificationCAMPPlus.__load_check_point -> torch.load
+modelscope/models/audio/sv/sdpn.py,SpeakerVerificationSDPN.__init__ -> SpeakerVerificationSDPN.__load_check_point -> torch.load
+modelscope/models/multi_modal/ofa_for_text_to_image_synthesis_model.py,OfaForTextToImageSynthesis.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/multi_modal/ofa_for_text_to_image_synthesis_model.py,OfaForTextToImageSynthesis.__init__ -> build_clip_model -> torch.load
+modelscope/models/multi_modal/ofa_for_text_to_image_synthesis_model.py,OfaForTextToImageSynthesis.__init__ -> load_vqgan -> torch.load
+modelscope/models/multi_modal/mplug_for_all_tasks.py,MPlugForAllTasks.forward -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/multi_modal/mplug_for_all_tasks.py,HiTeAForAllTasks.forward -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/multi_modal/mplug_for_all_tasks.py,MPlugForAllTasks.__init__ -> (ex)modelscope.models.multi_modal.mplug.MPlug.from_pretrained -> torch.load
+modelscope/models/multi_modal/mplug_for_all_tasks.py,HiTeAForAllTasks.__init__ -> (ex)modelscope.models.multi_modal.mplug.HiTeA.from_pretrained -> torch.load
+modelscope/models/multi_modal/ofa_for_all_tasks.py,OfaForAllTasks.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/multi_modal/rleg/rleg.py,RLEGForMultiModalEmbedding.__init__ -> torch.load
+modelscope/models/multi_modal/diffusion/model.py,DiffusionForTextToImageSynthesis.__init__ -> torch.load
+modelscope/models/multi_modal/image_to_video/image_to_video_model.py,ImageToVideo.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/multi_modal/image_to_video/image_to_video_model.py,ImageToVideo.__init__ -> torch.load
+modelscope/models/multi_modal/image_to_video/modules/autoencoder.py,AutoencoderKL.__init__ -> AutoencoderKL.init_from_ckpt -> torch.load
+modelscope/models/multi_modal/ofa/modeling_mmspeech.py,MMSpeechEncoder._get_feat_extract_output_lengths -> eval
+modelscope/models/multi_modal/ofa/modeling_ofa.py,OFAModel.__init__ -> OFAEncoder.__init__ -> torch.load
+modelscope/models/multi_modal/video_synthesis/autoencoder.py,AutoencoderKL.__init__ -> AutoencoderKL.init_from_ckpt -> torch.load
+modelscope/models/multi_modal/video_synthesis/text_to_video_synthesis_model.py,TextToVideoSynthesis.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/multi_modal/video_synthesis/text_to_video_synthesis_model.py,TextToVideoSynthesis.__init__ -> torch.load
+modelscope/models/multi_modal/multi_stage_diffusion/model.py,MultiStageDiffusionForTextToImageSynthesis.__init__ -> torch.load
+modelscope/models/multi_modal/video_to_video/video_to_video_model.py,VideoToVideo.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/multi_modal/video_to_video/video_to_video_model.py,VideoToVideo.__init__ -> torch.load
+modelscope/models/multi_modal/video_to_video/modules/autoencoder.py,AutoencoderKL.__init__ -> AutoencoderKL.init_from_ckpt -> torch.load
+modelscope/models/multi_modal/mplug/modeling_mplug.py,MPlug.from_pretrained -> torch.load
+modelscope/models/multi_modal/mplug/modeling_mplug.py,HiTeA.from_pretrained -> torch.load
+modelscope/models/multi_modal/videocomposer/autoencoder.py,AutoencoderKL.__init__ -> AutoencoderKL.init_from_ckpt -> torch.load
+modelscope/models/multi_modal/videocomposer/autoencoder.py,AutoencoderKL.init_from_ckpt2 -> torch.load
+modelscope/models/multi_modal/videocomposer/videocomposer_model.py,VideoComposer.forward -> (ex)modelscope.models.multi_modal.videocomposer.annotator.sketch.sketch_simplification_gan -> torch.load
+modelscope/models/multi_modal/videocomposer/videocomposer_model.py,VideoComposer.forward -> (ex)modelscope.models.multi_modal.videocomposer.annotator.sketch.pidinet_bsd -> torch.load
+modelscope/models/multi_modal/videocomposer/videocomposer_model.py,VideoComposer.__init__ -> torch.load
+modelscope/models/multi_modal/videocomposer/data/samplers.py,BatchSampler.__init__ -> (ex)modelscope.models.multi_modal.videocomposer.ops.distributed.shared_random_seed -> generalized_all_gather -> pickle.loads
+modelscope/models/multi_modal/videocomposer/utils/distributed.py,all_gather_unaligned -> pickle.loads
+modelscope/models/multi_modal/videocomposer/models/clip.py,clip_vit_l_14_336px -> _clip -> torch.load
+modelscope/models/multi_modal/videocomposer/models/clip.py,clip_vit_b_32 -> _clip -> torch.load
+modelscope/models/multi_modal/videocomposer/models/clip.py,clip_vit_b_16 -> _clip -> torch.load
+modelscope/models/multi_modal/videocomposer/models/clip.py,clip_vit_l_14 -> _clip -> torch.load
+modelscope/models/multi_modal/videocomposer/models/clip.py,clip_vit_h_16 -> _clip -> torch.load
+modelscope/models/multi_modal/videocomposer/models/midas.py,midas_v3 -> torch.load
+modelscope/models/multi_modal/videocomposer/annotator/sketch/sketch_simplification.py,sketch_simplification_gan -> torch.load
+modelscope/models/multi_modal/videocomposer/annotator/sketch/sketch_simplification.py,sketch_simplification_mse -> torch.load
+modelscope/models/multi_modal/videocomposer/annotator/sketch/sketch_simplification.py,sketch_to_pencil_v1 -> torch.load
+modelscope/models/multi_modal/videocomposer/annotator/sketch/sketch_simplification.py,sketch_to_pencil_v2 -> torch.load
+modelscope/models/multi_modal/videocomposer/annotator/sketch/pidinet.py,pidinet_bsd_small -> torch.load
+modelscope/models/multi_modal/videocomposer/annotator/sketch/pidinet.py,pidinet_bsd_tiny -> torch.load
+modelscope/models/multi_modal/videocomposer/annotator/sketch/pidinet.py,pidinet_multicue -> torch.load
+modelscope/models/multi_modal/videocomposer/annotator/sketch/pidinet.py,pidinet_nyud -> torch.load
+modelscope/models/multi_modal/videocomposer/annotator/sketch/pidinet.py,pidinet_bsd -> torch.load
+modelscope/models/multi_modal/videocomposer/ops/distributed.py,spherical_kmeans -> all_gather -> generalized_all_gather -> pickle.loads
+modelscope/models/multi_modal/videocomposer/ops/distributed.py,shared_random_seed -> generalized_all_gather -> pickle.loads
+modelscope/models/multi_modal/videocomposer/ops/distributed.py,generalized_gather -> pickle.loads
+modelscope/models/multi_modal/efficient_diffusion_tuning/control_sd_lora.py,ControlLoRATuner.tune -> torch.load
+modelscope/models/multi_modal/efficient_diffusion_tuning/sd_lora.py,LoRATuner.tune -> torch.load
+modelscope/models/multi_modal/efficient_diffusion_tuning/efficient_stable_diffusion.py,EfficientStableDiffusion._instantiate -> EfficientStableDiffusion.__init__ -> (ex)modelscope.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/models/multi_modal/efficient_diffusion_tuning/efficient_stable_diffusion.py,EfficientStableDiffusion._instantiate -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/multi_modal/clip/model.py,CLIPForMultiModalEmbedding.__init__ -> torch.load
+modelscope/models/multi_modal/team/utils.py,TEAM.__init__ -> torch.load
+modelscope/models/multi_modal/vldoc/model.py,GeoVLDocModel.from_pretrained -> torch.load
+modelscope/models/multi_modal/vldoc/model.py,init_pretrained_weight -> torch.load
+modelscope/models/multi_modal/prost/models/prost_model.py,ProSTForTVRetrieval.__init__ -> torch.load
+modelscope/models/multi_modal/prost/models/modeling.py,CLIP4ClipPreTrainedModel.from_pretrained -> (ex)modelscope.models.multi_modal.prost.models.module_clip.CLIP.get_config -> torch.load
+modelscope/models/multi_modal/prost/models/module_clip.py,CLIP.get_config -> torch.load
+modelscope/models/multi_modal/soonet/model.py,SOONet.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/multi_modal/soonet/model.py,SOONet.__init__ -> torch.load
+modelscope/models/multi_modal/soonet/clip.py,load_clip -> torch.load
+modelscope/models/multi_modal/gemm/gemm_model.py,GEMMForMultiModalEmbedding.__init__ -> torch.load
+modelscope/models/multi_modal/mmr/models/clip_for_mm_video_embedding.py,VideoCLIPForMultiModalEmbedding.__init__ -> torch.load
+modelscope/models/multi_modal/mmr/models/modeling.py,CLIP4Clip.__init__ -> torch.load
+modelscope/models/cv/vidt/model.py,VidtModel.__init__ -> torch.load
+modelscope/models/cv/image_denoise/nafnet_for_image_denoise.py,NAFNetForImageDenoise.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/object_detection_3d/depe/depe_detect.py,DepeDetect.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/object_detection_3d/depe/result_vis.py,plot_result -> pickle.load
+modelscope/models/cv/image_instance_segmentation/maskdino_model.py,MaskDINOSwinModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/image_instance_segmentation/model.py,CascadeMaskRCNNSwinModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/image_instance_segmentation/maskdino_swin.py,MaskDINOSwin.__init__ -> torch.load
+modelscope/models/cv/image_instance_segmentation/fastinst_model.py,FastInst.__init__ -> torch.load
+modelscope/models/cv/image_instance_segmentation/cascade_mask_rcnn_swin.py,CascadeMaskRCNNSwin.__init__ -> torch.load
+modelscope/models/cv/ocr_detection/model.py,OCRDetection.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/ocr_detection/model.py,OCRDetection.__init__ -> torch.load
+modelscope/models/cv/ocr_detection/preprocessor.py,OCRDetectionPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/referring_video_object_segmentation/model.py,ReferringVideoObjectSegmentation.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/referring_video_object_segmentation/model.py,ReferringVideoObjectSegmentation.__init__ -> torch.load
+modelscope/models/cv/referring_video_object_segmentation/utils/misc.py,all_gather -> pickle.loads
+modelscope/models/cv/referring_video_object_segmentation/utils/mttr.py,MTTR.__init__ -> (ex)backbone.init_backbone -> VideoSwinTransformerBackbone.__init__ -> torch.load
+modelscope/models/cv/referring_video_object_segmentation/utils/backbone.py,init_backbone -> VideoSwinTransformerBackbone.__init__ -> torch.load
+modelscope/models/cv/referring_video_object_segmentation/utils/swin_transformer.py,SwinTransformer3D.inflate_weights -> torch.load
+modelscope/models/cv/image_super_resolution_pasd_v2/unet_2d_condition.py,UNet2DConditionModel.from_pretrained_orig -> torch.load
+modelscope/models/cv/image_quality_assessment_man/image_quality_assessment_man.py,ImageQualityAssessmentMAN.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/image_restoration/image_restoration_model.py,ImageRestorationModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/image_restoration/image_restoration_model.py,ImageRestorationModel.__init__ -> torch.load
+modelscope/models/cv/action_recognition/temporal_patch_shift_transformer.py,SwinTransformer2D_TPS.init_weights -> SwinTransformer2D_TPS.inflate_weights -> torch.load
+modelscope/models/cv/video_stabilization/DUTRAFTStabilizer.py,DUTRAFTStabilizer.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/video_stabilization/DUT/DUT_raft.py,DUT.__init__ -> DUT.reload -> torch.load
+modelscope/models/cv/video_stabilization/DUT/DUT_raft.py,MotionEstimation.reload -> torch.load
+modelscope/models/cv/video_stabilization/DUT/DUT_raft.py,RFDetection.reload -> torch.load
+modelscope/models/cv/crowd_counting/hrnet_aspp_relu.py,HighResolutionNet.init_weights -> torch.load
+modelscope/models/cv/crowd_counting/cc_model.py,HRNetCrowdCounting.__init__ -> torch.load
+modelscope/models/cv/image_portrait_enhancement/image_portrait_enhancement.py,ImagePortraitEnhancement.__init__ -> ImagePortraitEnhancement.load_pretrained -> torch.load
+modelscope/models/cv/image_portrait_enhancement/eqface/fqa.py,FQA.__init__ -> FQA.load_model -> torch.load
+modelscope/models/cv/image_portrait_enhancement/losses/losses.py,IDLoss.__init__ -> torch.load
+modelscope/models/cv/image_portrait_enhancement/retinaface/detection.py,RetinaFaceDetection.__init__ -> RetinaFaceDetection.load_model -> torch.load
+modelscope/models/cv/action_detection/action_detection_onnx.py,ActionDetONNX.forward -> ActionDetONNX.forward_video -> subprocess.call
+modelscope/models/cv/action_detection/modules/action_detection_pytorch.py,ActionDetector.load_init_backbone -> torch.load
+modelscope/models/cv/ocr_recognition/model.py,OCRRecognition.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/ocr_recognition/model.py,OCRRecognition.__init__ -> torch.load
+modelscope/models/cv/ocr_recognition/preprocessor.py,OCRRecognitionPreprocessor.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/image_depth_estimation_bts/depth_estimation_bts_model.py,DepthEstimationBtsModel.__init__ -> torch.load
+modelscope/models/cv/image_depth_estimation/newcrfs_model.py,DepthEstimation.__init__ -> torch.load
+modelscope/models/cv/image_depth_estimation/networks/newcrf_utils.py,load_checkpoint -> _load_checkpoint -> get_torchvision_models -> importlib.import_module
+modelscope/models/cv/image_depth_estimation/networks/newcrf_utils.py,load_checkpoint -> _load_checkpoint -> torch.load
+modelscope/models/cv/image_depth_estimation/networks/swin_transformer.py,SwinTransformer.init_weights -> (ex)newcrf_utils.load_checkpoint -> _load_checkpoint -> get_torchvision_models -> importlib.import_module
+modelscope/models/cv/image_depth_estimation/networks/swin_transformer.py,SwinTransformer.init_weights -> (ex)newcrf_utils.load_checkpoint -> _load_checkpoint -> torch.load
+modelscope/models/cv/super_resolution/ecbsr_model.py,ECBSRModel._instantiate -> ECBSRModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/super_resolution/ecbsr_model.py,ECBSRModel._instantiate -> torch.load
+modelscope/models/cv/image_probing_model/model.py,StructuredProbingModel.__init__ -> torch.load
+modelscope/models/cv/face_reconstruction/models/de_retouching_module.py,DeRetouchingModule.__init__ -> torch.load
+modelscope/models/cv/face_reconstruction/models/facerecon_model.py,FaceReconModel.setup -> FaceReconModel.load_networks -> torch.load
+modelscope/models/cv/face_reconstruction/models/networks.py,define_net_recon2 -> ReconNetWrapper2.__init__ -> torch.load
+modelscope/models/cv/face_reconstruction/models/networks.py,define_net_recon -> ReconNetWrapper.__init__ -> torch.load
+modelscope/models/cv/face_reconstruction/models/facelandmark/large_base_lmks_infer.py,LargeBaseLmkInfer.model_preload -> torch.load
+modelscope/models/cv/s2net_panorama_depth_estimation/s2net_model.py,PanoramaDepthEstimation.__init__ -> torch.load
+modelscope/models/cv/s2net_panorama_depth_estimation/networks/util_helper.py,load_checkpoint -> _load_checkpoint -> get_torchvision_models -> importlib.import_module
+modelscope/models/cv/s2net_panorama_depth_estimation/networks/util_helper.py,load_checkpoint -> _load_checkpoint -> torch.load
+modelscope/models/cv/s2net_panorama_depth_estimation/networks/util_helper.py,load_checkpoint_file -> torch.load
+modelscope/models/cv/s2net_panorama_depth_estimation/networks/swin_transformer.py,SwinTransformer.init_weights -> (ex)util_helper.load_checkpoint -> _load_checkpoint -> get_torchvision_models -> importlib.import_module
+modelscope/models/cv/s2net_panorama_depth_estimation/networks/swin_transformer.py,SwinTransformer.init_weights -> (ex)util_helper.load_checkpoint -> _load_checkpoint -> torch.load
+modelscope/models/cv/video_object_segmentation/model.py,VideoObjectSegmentation.__init__ -> torch.load
+modelscope/models/cv/video_deinterlace/UNet_for_video_deinterlace.py,UNetForVideoDeinterlace.__init__ -> UNetForVideoDeinterlace._load_pretrained -> torch.load
+modelscope/models/cv/video_inpainting/inpainting_model.py,VideoInpainting.__init__ -> torch.load
+modelscope/models/cv/image_super_resolution_pasd/misc.py,load_dreambooth_lora -> torch.load
+modelscope/models/cv/image_super_resolution_pasd/unet_2d_condition.py,UNet2DConditionModel.from_pretrained_ -> torch.load
+modelscope/models/cv/image_super_resolution_pasd/controlnet.py,ControlNetModel.from_unet -> torch.load
+modelscope/models/cv/hand_static/hand_model.py,HandStatic.__init__ -> torch.load
+modelscope/models/cv/video_super_resolution/msrresnet_lite_model.py,MSRResNetLiteModel._instantiate -> MSRResNetLiteModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/video_super_resolution/msrresnet_lite_model.py,MSRResNetLiteModel._instantiate -> torch.load
+modelscope/models/cv/video_super_resolution/real_basicvsr_for_video_super_resolution.py,RealBasicVSRNetForVideoSR.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/video_super_resolution/basicvsr_net.py,BasicVSRNet.__init__ -> SPyNet.__init__ -> torch.load
+modelscope/models/cv/table_recognition/model_lore.py,LoreModel.__init__ -> torch.load
+modelscope/models/cv/image_semantic_segmentation/ddpm_segmentation_model.py,DDPMSegmentationModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/image_semantic_segmentation/ddpm_seg/pixel_classifier.py,load_ensemble -> torch.load
+modelscope/models/cv/image_semantic_segmentation/ddpm_seg/feature_extractors.py,FeatureExtractorDDPM._load_pretrained_model -> torch.load
+modelscope/models/cv/anydoor/ldm/util.py,instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/anydoor/ldm/models/autoencoder.py,AutoencoderKL.__init__ -> AutoencoderKL.init_from_ckpt -> torch.load
+modelscope/models/cv/anydoor/ldm/models/diffusion/ddpm.py,LatentFinetuneDiffusion.__init__ -> LatentFinetuneDiffusion.init_from_ckpt -> torch.load
+modelscope/models/cv/anydoor/ldm/models/diffusion/ddpm.py,DDPM.__init__ -> DDPM.init_from_ckpt -> torch.load
+modelscope/models/cv/anydoor/ldm/modules/encoders/modules.py,FrozenDinoV2Encoder.__init__ -> torch.load
+modelscope/models/cv/human_reconstruction/Reconstruction.py,HumanReconstruction.__init__ -> torch.load
+modelscope/models/cv/human_reconstruction/models/detectors.py,FasterRCNN.__init__ -> torch.load
+modelscope/models/cv/face_recognition/torchkit/rts_backbone.py,RTSBackbone._instantiate -> torch.load
+modelscope/models/cv/nerf_recon_vq_compression/nerf_recon_vq_compression.py,NeRFReconVQCompression.__init__ -> torch.load
+modelscope/models/cv/facial_expression_recognition/fer/vgg.py,VGG.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/facial_expression_recognition/fer/facial_expression_recognition.py,FacialExpressionRecognition.__init__ -> FacialExpressionRecognition.load_model -> torch.load
+modelscope/models/cv/image_local_feature_matching/loftr_model.py,LocalFeatureMatching.__init__ -> torch.load
+modelscope/models/cv/pointcloud_sceneflow_estimation/rcp_model.py,SceneFlowEstimation.__init__ -> torch.load
+modelscope/models/cv/bad_image_detecting/bad_image_detecting.py,BadImageDetecting.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/human_normal_estimation/human_nnet.py,HumanNormalEstimation.__init__ -> torch.load
+modelscope/models/cv/video_single_object_tracking/tracker/procontext.py,ProContEXT.__init__ -> torch.load
+modelscope/models/cv/video_single_object_tracking/tracker/ostrack.py,OSTrack.__init__ -> torch.load
+modelscope/models/cv/facial_68ldk_detection/infer.py,Alignment.__init__ -> torch.load
+modelscope/models/cv/movie_scene_segmentation/model.py,MovieSceneSegmentationModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/movie_scene_segmentation/model.py,MovieSceneSegmentationModel.__init__ -> torch.load
+modelscope/models/cv/movie_scene_segmentation/utils/save_op.py,scene2video -> subprocess.call
+modelscope/models/cv/image_body_reshaping/image_body_reshaping.py,ImageBodyReshaping.__init__ -> torch.load
+modelscope/models/cv/image_body_reshaping/pose_estimator/body.py,Body.__init__ -> torch.load
+modelscope/models/cv/dense_optical_flow_estimation/raft_model.py,DenseOpticalFlowEstimation.__init__ -> torch.load
+modelscope/models/cv/image_defrcn_fewshot/defrcn_for_fewshot.py,DeFRCNForFewShot.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/image_defrcn_fewshot/utils/model_surgery_op.py,model_surgery -> torch.load
+modelscope/models/cv/image_defrcn_fewshot/models/calibration_layer.py,PrototypicalCalibrationBlock.__init__ -> PrototypicalCalibrationBlock.build_model -> torch.load
+modelscope/models/cv/nerf_recon_4k/nerf_preprocess.py,NeRFReconPreprocessor.__call__ -> NeRFReconPreprocessor.split_frames -> os.system
+modelscope/models/cv/nerf_recon_4k/nerf_recon_4k.py,NeRFRecon4K.__init__ -> NeRFRecon4K.load_existed_model -> torch.load
+modelscope/models/cv/nerf_recon_4k/network/dvgo.py,DirectVoxGO.scale_volume_grid -> MaskGrid.__init__ -> torch.load
+modelscope/models/cv/nerf_recon_4k/network/dvgo.py,DirectMPIGO.scale_volume_grid -> MaskGrid.__init__ -> torch.load
+modelscope/models/cv/nerf_recon_4k/network/dvgo.py,DirectVoxGO.__init__ -> MaskGrid.__init__ -> torch.load
+modelscope/models/cv/nerf_recon_4k/network/dvgo.py,DirectMPIGO.__init__ -> MaskGrid.__init__ -> torch.load
+modelscope/models/cv/nerf_recon_4k/network/dvgo.py,SFTNet.load_network -> torch.load
+modelscope/models/cv/shop_segmentation/shop_seg_model.py,ShopSegmentation.__init__ -> torch.load
+modelscope/models/cv/image_inpainting/model.py,FFTInpainting.__init__ -> torch.load
+modelscope/models/cv/image_inpainting/modules/perceptual.py,ResNetPL.__init__ -> (ex)ade20k.ModelBuilder.get_encoder -> ModelBuilder.build_encoder -> torch.load
+modelscope/models/cv/image_inpainting/modules/ade20k/resnet.py,resnet50 -> torch.load
+modelscope/models/cv/image_inpainting/modules/ade20k/base.py,ModelBuilder.get_decoder -> ModelBuilder.build_decoder -> torch.load
+modelscope/models/cv/image_inpainting/modules/ade20k/base.py,ModelBuilder.get_encoder -> ModelBuilder.build_encoder -> torch.load
+modelscope/models/cv/self_supervised_depth_completion/self_supervised_depth_completion.py,SelfSupervisedDepthCompletion.__init__ -> torch.load
+modelscope/models/cv/image_skychange/skychange_model.py,ImageSkychange.__init__ -> ImageSkychange.load_model -> torch.load
+modelscope/models/cv/stream_yolo/realtime_video_detector.py,RealtimeVideoDetector.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/stream_yolo/realtime_video_detector.py,RealtimeVideoDetector.__init__ -> torch.load
+modelscope/models/cv/video_streaming_perception/longshortnet/longshortnet.py,LongShortNet.__init__ -> torch.load
+modelscope/models/cv/text_driven_segmentation/lseg_net.py,BaseModel.load -> torch.load
+modelscope/models/cv/text_driven_segmentation/lseg_model.py,TextDrivenSeg.__init__ -> torch.load
+modelscope/models/cv/image_paintbyexample/model.py,StablediffusionPaintbyexample.__init__ -> load_model_from_config -> torch.load
+modelscope/models/cv/image_mvs_depth_estimation_geomvsnet/geomvsnet_model.py,GeoMVSNetDepthEstimation.__init__ -> torch.load
+modelscope/models/cv/vision_efficient_tuning/vision_efficient_tuning.py,VisionEfficientTuning.__init__ -> torch.load
+modelscope/models/cv/image_control_3d_portrait/image_control_3d_portrait.py,ImageControl3dPortrait.__init__ -> torch.load
+modelscope/models/cv/face_detection/ulfd_slim/vision/ssd/ssd.py,SSD.load -> torch.load
+modelscope/models/cv/face_detection/mogface/models/detectors.py,MogFaceDetector.__init__ -> MogFaceDetector.load_model -> torch.load
+modelscope/models/cv/face_detection/retinaface/detection.py,RetinaFaceDetection.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/face_detection/retinaface/detection.py,RetinaFaceDetection.__init__ -> RetinaFaceDetection.load_model -> torch.load
+modelscope/models/cv/body_3d_keypoints/hdformer/hdformer_detector.py,HDFormerDetector.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/body_3d_keypoints/hdformer/hdformer_detector.py,HDFormerDetector.__init__ -> HDFormerDetector.load_model -> torch.load
+modelscope/models/cv/body_3d_keypoints/hdformer/block.py,HightOrderAttentionBlock.__init__ -> eval
+modelscope/models/cv/body_3d_keypoints/hdformer/block.py,HightOrderAttentionBlock.forward -> eval
+modelscope/models/cv/body_3d_keypoints/hdformer/block.py,import_class -> __import__
+modelscope/models/cv/body_3d_keypoints/canonical_pose/body_3d_pose.py,BodyKeypointsDetection3D.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/body_3d_keypoints/canonical_pose/body_3d_pose.py,BodyKeypointsDetection3D.__init__ -> torch.load
+modelscope/models/cv/image_view_transform/util.py,instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/image_view_transform_infer.py,ImageViewTransform.__init__ -> load_model_from_config -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/image_view_transform_infer.py,ImageViewTransform.forward -> _infer -> main_run -> preprocess_image -> torch.load
+modelscope/models/cv/image_view_transform/image_view_transform_infer.py,ImageViewTransform.__init__ -> load_model_from_config -> torch.load
+modelscope/models/cv/image_view_transform/ldm/ddpm.py,LatentUpscaleDiffusion.__init__ -> LatentUpscaleDiffusion.instantiate_low_stage -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/ddpm.py,LatentDiffusion.__init__ -> LatentDiffusion.instantiate_first_stage -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/ddpm.py,LatentDiffusion.__init__ -> LatentDiffusion.instantiate_cond_stage -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/ddpm.py,DDPM.__init__ -> DiffusionWrapper.__init__ -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/ddpm.py,LatentDiffusion.configure_optimizers -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/ddpm.py,LatentInpaintDiffusion.__init__ -> LatentInpaintDiffusion.init_from_ckpt -> torch.load
+modelscope/models/cv/image_view_transform/ldm/ddpm.py,DDPM.__init__ -> DDPM.init_from_ckpt -> torch.load
+modelscope/models/cv/image_view_transform/ldm/modules.py,LowScaleEncoder.__init__ -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/model.py,FirstStagePostProcessor.__init__ -> FirstStagePostProcessor.instantiate_pretrained -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/autoencoder.py,VQModel.configure_optimizers -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/autoencoder.py,AutoencoderKL.__init__ -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/autoencoder.py,VQModel.__init__ -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/autoencoder.py,AutoencoderKL.__init__ -> AutoencoderKL.init_from_ckpt -> torch.load
+modelscope/models/cv/image_view_transform/ldm/autoencoder.py,VQModel.__init__ -> VQModel.init_from_ckpt -> torch.load
+modelscope/models/cv/image_view_transform/ldm/util_diffusion.py,HybridConditioner.__init__ -> (ex)util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_view_transform/ldm/id_loss.py,IDFeatures.__init__ -> torch.load
+modelscope/models/cv/skin_retouching/retinaface/utils.py,load_checkpoint -> torch.load
+modelscope/models/cv/image_reid_person/pass_model.py,PASS.__init__ -> PASS.load_param -> torch.load
+modelscope/models/cv/image_mvs_depth_estimation/casmvs_model.py,ImageMultiViewDepthEstimation.__init__ -> torch.load
+modelscope/models/cv/image_matching_fast/lightglue/lightglue.py,LightGlue.__init__ -> torch.load
+modelscope/models/cv/image_matching_fast/lightglue/superpoint.py,SuperPoint.__init__ -> torch.load
+modelscope/models/cv/image_normal_estimation/omnidata_model.py,OmnidataNormalEstimation.__init__ -> torch.load
+modelscope/models/cv/image_normal_estimation/modules/midas/base_model.py,BaseModel.load -> torch.load
+modelscope/models/cv/vision_middleware/model.py,VisionMiddlewareModel.__init__ -> torch.load
+modelscope/models/cv/vision_middleware/model.py,VisionMiddlewareModel.__init__ -> eval
+modelscope/models/cv/product_retrieval_embedding/item_model.py,ProductRetrievalEmbedding.__init__ -> torch.load
+modelscope/models/cv/salient_detection/salient_model.py,SalientDetection.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/salient_detection/salient_model.py,SalientDetection.__init__ -> torch.load
+modelscope/models/cv/salient_detection/models/senet.py,SENet.__init__ -> (ex)backbone.res2net50_v1b_26w_4s -> torch.load
+modelscope/models/cv/salient_detection/models/backbone/Res2Net_v1b.py,res2net50_v1b_26w_4s -> torch.load
+modelscope/models/cv/face_attribute_recognition/fair_face/face_attribute_recognition.py,FaceAttributeRecognition.__init__ -> FaceAttributeRecognition.load_model -> torch.load
+modelscope/models/cv/face_emotion/emotion_model.py,EfficientNetForFaceEmotion.__init__ -> torch.load
+modelscope/models/cv/face_emotion/efficient/utils.py,load_pretrained_weights -> torch.load
+modelscope/models/cv/controllable_image_generation/controlnet.py,ControlNet.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/controllable_image_generation/annotator/annotator.py,HEDdetector.__init__ -> HEDNetwork.__init__ -> torch.load
+modelscope/models/cv/controllable_image_generation/annotator/annotator.py,MLSDdetector.__init__ -> torch.load
+modelscope/models/cv/controllable_image_generation/annotator/midas/midas/base_model.py,BaseModel.load -> torch.load
+modelscope/models/cv/controllable_image_generation/annotator/openpose/hand.py,Hand.__init__ -> torch.load
+modelscope/models/cv/controllable_image_generation/annotator/openpose/body.py,Body.__init__ -> torch.load
+modelscope/models/cv/video_depth_estimation/dro_model.py,DROEstimation.__init__ -> (ex)modelscope.models.cv.video_depth_estimation.utils.config.parse_test_file -> parse_test_config -> get_default_config -> (ex)modelscope.models.cv.video_depth_estimation.utils.load.load_class -> importlib.import_module
+modelscope/models/cv/video_depth_estimation/dro_model.py,DROEstimation.__init__ -> (ex)modelscope.models.cv.video_depth_estimation.utils.config.parse_test_file -> parse_test_config -> torch.load
+modelscope/models/cv/video_depth_estimation/utils/load.py,load_class_args_create -> load_class -> importlib.import_module
+modelscope/models/cv/video_depth_estimation/utils/load.py,load_network -> torch.load
+modelscope/models/cv/video_depth_estimation/utils/config.py,parse_test_file -> parse_test_config -> get_default_config -> (ex)modelscope.models.cv.video_depth_estimation.utils.load.load_class -> importlib.import_module
+modelscope/models/cv/video_depth_estimation/utils/config.py,parse_train_config -> get_default_config -> (ex)modelscope.models.cv.video_depth_estimation.utils.load.load_class -> importlib.import_module
+modelscope/models/cv/video_depth_estimation/utils/config.py,parse_test_file -> parse_test_config -> torch.load
+modelscope/models/cv/video_depth_estimation/models/model_checkpoint.py,save_code -> os.system
+modelscope/models/cv/video_depth_estimation/models/model_wrapper.py,ModelWrapper.__init__ -> ModelWrapper.prepare_model -> setup_model -> setup_percep_net -> (ex)modelscope.models.cv.video_depth_estimation.utils.load.load_class_args_create -> load_class -> importlib.import_module
+modelscope/models/cv/video_depth_estimation/models/model_wrapper.py,ModelWrapper.__init__ -> ModelWrapper.prepare_model -> setup_model -> setup_pose_net -> (ex)modelscope.models.cv.video_depth_estimation.utils.load.load_class_args_create -> load_class -> importlib.import_module
+modelscope/models/cv/video_depth_estimation/models/model_wrapper.py,ModelWrapper.__init__ -> ModelWrapper.prepare_model -> setup_model -> setup_depth_net -> (ex)modelscope.models.cv.video_depth_estimation.utils.load.load_network -> torch.load
+modelscope/models/cv/video_depth_estimation/models/model_wrapper.py,ModelWrapper.__init__ -> ModelWrapper.prepare_model -> setup_model -> setup_pose_net -> (ex)modelscope.models.cv.video_depth_estimation.utils.load.load_network -> torch.load
+modelscope/models/cv/video_depth_estimation/models/model_wrapper.py,ModelWrapper.__init__ -> ModelWrapper.prepare_model -> setup_model -> (ex)modelscope.models.cv.video_depth_estimation.utils.load.load_network -> torch.load
+modelscope/models/cv/video_depth_estimation/models/model_wrapper.py,ModelWrapper.__init__ -> ModelWrapper.prepare_model -> (ex)modelscope.models.cv.video_depth_estimation.utils.load.load_network -> torch.load
+modelscope/models/cv/video_depth_estimation/models/model_wrapper.py,ModelWrapper.__init__ -> ModelWrapper.prepare_model -> setup_model -> setup_depth_net -> importlib.import_module
+modelscope/models/cv/video_depth_estimation/models/model_wrapper.py,ModelWrapper.__init__ -> ModelWrapper.prepare_model -> setup_model -> importlib.import_module
+modelscope/models/cv/video_frame_interpolation/VFINet_for_video_frame_interpolation.py,VFINetForVideoFrameInterpolation.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/video_frame_interpolation/VFINet_for_video_frame_interpolation.py,VFINetForVideoFrameInterpolation.__init__ -> VFINetForVideoFrameInterpolation._load_pretrained -> torch.load
+modelscope/models/cv/video_frame_interpolation/rife/RIFE_HDv3.py,RIFEModel.__init__ -> RIFEModel.load_model -> torch.load
+modelscope/models/cv/robust_image_classification/easyrobust_model.py,EasyRobustModel.__init__ -> torch.load
+modelscope/models/cv/image_try_on/generator.py,VGGLoss.__init__ -> Vgg19.__init__ -> torch.load
+modelscope/models/cv/image_try_on/generator.py,load_checkpoint_parallel -> torch.load
+modelscope/models/cv/image_try_on/try_on_infer.py,SALForImageTryOn.__init__ -> load_checkpoint -> torch.load
+modelscope/models/cv/image_try_on/try_on_infer.py,infer -> load_checkpoint -> torch.load
+modelscope/models/cv/image_try_on/try_on_infer.py,infer -> torch.load
+modelscope/models/cv/image_try_on/landmark.py,VTONLandmark.init_weights -> torch.load
+modelscope/models/cv/image_try_on/landmark.py,LandmarkNet.init_weights -> torch.load
+modelscope/models/cv/image_face_fusion/image_face_fusion.py,ImageFaceFusion.__init__ -> torch.load
+modelscope/models/cv/image_face_fusion/facegan/face_gan.py,GPEN.__init__ -> GPEN.load_model -> torch.load
+modelscope/models/cv/image_face_fusion/network/facerecon_model.py,define_net_recon -> ReconNetWrapper.__init__ -> torch.load
+modelscope/models/cv/image_classification/resnet50_cc.py,ContentCheckBackbone._instantiate -> torch.load
+modelscope/models/cv/object_detection/mmdet_model.py,DetectionModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/object_detection/mmdet_ms/utils/checkpoint.py,load_checkpoint -> _load_checkpoint -> get_torchvision_models -> importlib.import_module
+modelscope/models/cv/object_detection/mmdet_ms/utils/checkpoint.py,load_checkpoint -> _load_checkpoint -> load_fileclient_dist -> torch.load
+modelscope/models/cv/object_detection/mmdet_ms/utils/checkpoint.py,load_checkpoint -> _load_checkpoint -> load_pavimodel_dist -> torch.load
+modelscope/models/cv/object_detection/mmdet_ms/utils/checkpoint.py,load_checkpoint -> _load_checkpoint -> torch.load
+modelscope/models/cv/object_detection/mmdet_ms/backbones/vit.py,ViT.init_weights -> (ex)utils.load_checkpoint -> _load_checkpoint -> get_torchvision_models -> importlib.import_module
+modelscope/models/cv/object_detection/mmdet_ms/backbones/vit.py,ViT.init_weights -> (ex)utils.load_checkpoint -> _load_checkpoint -> load_fileclient_dist -> torch.load
+modelscope/models/cv/object_detection/mmdet_ms/backbones/vit.py,ViT.init_weights -> (ex)utils.load_checkpoint -> _load_checkpoint -> load_pavimodel_dist -> torch.load
+modelscope/models/cv/object_detection/mmdet_ms/backbones/vit.py,ViT.init_weights -> (ex)utils.load_checkpoint -> _load_checkpoint -> torch.load
+modelscope/models/cv/image_to_3d/ldm/util.py,instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_to_3d/ldm/base_utils.py,read_pickle -> pickle.load
+modelscope/models/cv/image_to_3d/ldm/models/autoencoder.py,VQModel.configure_optimizers -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_to_3d/ldm/models/autoencoder.py,AutoencoderKL.__init__ -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_to_3d/ldm/models/autoencoder.py,VQModel.__init__ -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_to_3d/ldm/models/autoencoder.py,AutoencoderKL.__init__ -> AutoencoderKL.init_from_ckpt -> torch.load
+modelscope/models/cv/image_to_3d/ldm/models/autoencoder.py,VQModel.__init__ -> VQModel.init_from_ckpt -> torch.load
+modelscope/models/cv/image_to_3d/ldm/models/diffusion/sync_dreamer.py,SyncMultiviewDiffusion.__init__ -> SyncMultiviewDiffusion._init_first_stage -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_to_3d/ldm/models/diffusion/sync_dreamer.py,SyncMultiviewDiffusion.__init__ -> UNetWrapper.__init__ -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_to_3d/ldm/models/diffusion/sync_dreamer.py,SyncMultiviewDiffusion.configure_optimizers -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_to_3d/ldm/models/diffusion/sync_dreamer.py,SyncMultiviewDiffusion.__init__ -> SyncMultiviewDiffusion._init_multiview -> (ex)modelscope.models.cv.image_to_3d.ldm.base_utils.read_pickle -> pickle.load
+modelscope/models/cv/image_to_3d/ldm/thirdp/psp/id_loss.py,IDFeatures.__init__ -> torch.load
+modelscope/models/cv/image_to_3d/ldm/modules/encoders/modules.py,LowScaleEncoder.__init__ -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_to_3d/ldm/modules/encoders/clip/clip.py,load -> torch.load
+modelscope/models/cv/image_to_3d/ldm/modules/diffusionmodules/model.py,FirstStagePostProcessor.__init__ -> FirstStagePostProcessor.instantiate_pretrained -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/image_to_3d/ldm/modules/diffusionmodules/util.py,HybridConditioner.__init__ -> (ex)modelscope.models.cv.image_to_3d.ldm.util.instantiate_from_config -> get_obj_from_str -> importlib.import_module
+modelscope/models/cv/facial_landmark_confidence/flc/facial_landmark_confidence.py,FacialLandmarkConfidence.__init__ -> FacialLandmarkConfidence.load_model -> torch.load
+modelscope/models/cv/image_to_image_translation/ops/apps.py,taobao_feature_extractor -> FeatureExtractor.__init__ -> torch.load
+modelscope/models/cv/image_to_image_translation/ops/apps.py,fashion_text_image_match -> TextImageMatch.__init__ -> torch.load
+modelscope/models/cv/image_to_image_translation/ops/apps.py,orientation_classifier -> Classifier.__init__ -> torch.load
+modelscope/models/cv/image_to_image_translation/ops/apps.py,sod_foreground_parser -> ImageParser.__init__ -> torch.load
+modelscope/models/cv/image_to_image_translation/ops/apps.py,singleton_classifier -> Classifier.__init__ -> torch.load
+modelscope/models/cv/image_to_image_translation/ops/apps.py,mindalle_text2image -> Text2Image.__init__ -> torch.load
+modelscope/models/cv/image_to_image_translation/ops/apps.py,fashion_text2image -> Text2Image.__init__ -> torch.load
+modelscope/models/cv/image_to_image_translation/ops/apps.py,sole_parser -> ImageParser.__init__ -> torch.load
+modelscope/models/cv/image_to_image_translation/ops/apps.py,sole2shoe -> Sole2Shoe.__init__ -> torch.load
+modelscope/models/cv/tinynas_detection/utils.py,parse_config -> importlib.import_module
+modelscope/models/cv/tinynas_detection/detector.py,SingleStageDetector.__init__ -> (ex)utils.parse_config -> importlib.import_module
+modelscope/models/cv/tinynas_detection/detector.py,SingleStageDetector.__init__ -> SingleStageDetector.load_pretrain_model -> torch.load
+modelscope/models/cv/tinynas_detection/detector.py,SingleStageDetector.__init__ -> pickle.load
+modelscope/models/cv/tinynas_detection/damo/detectors/detector.py,Detector.load_pretrain_detector -> torch.load
+modelscope/models/cv/tinynas_detection/damo/apis/detector_evaluater.py,Evaluater.evaluate -> (ex)modelscope.models.cv.tinynas_detection.damo.apis.detector_inference.inference -> _accumulate_predictions_from_multiple_gpus -> (ex)modelscope.utils.torch_utils.all_gather -> pickle.loads
+modelscope/models/cv/tinynas_detection/damo/apis/detector_evaluater.py,Evaluater.__init__ -> torch.load
+modelscope/models/cv/tinynas_detection/damo/apis/detector_inference.py,inference -> _accumulate_predictions_from_multiple_gpus -> (ex)modelscope.utils.torch_utils.all_gather -> pickle.loads
+modelscope/models/cv/tinynas_detection/damo/base_models/backbones/darknet.py,CSPDarknet.init_weights -> torch.load
+modelscope/models/cv/human_image_generation/human_image_generation_infer.py,FreqHPTForHumanImageGeneration.__init__ -> load_checkpoint -> torch.load
+modelscope/models/cv/vop_retrieval/model.py,VoP.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/vop_retrieval/model.py,VoP.__init__ -> (ex)basic_utils.get_state_dict -> torch.load
+modelscope/models/cv/vop_retrieval/model.py,VoP.__init__ -> (ex)backbone.load_clip -> torch.load
+modelscope/models/cv/vop_retrieval/backbone.py,load_clip -> torch.load
+modelscope/models/cv/vop_retrieval/model_se.py,VideoTextRetrievalModelSeries.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/vop_retrieval/model_se.py,VideoTextRetrievalModelSeries.__init__ -> (ex)basic_utils.get_state_dict -> torch.load
+modelscope/models/cv/vop_retrieval/model_se.py,VideoTextRetrievalModelSeries.__init__ -> (ex)backbone.load_clip -> torch.load
+modelscope/models/cv/vop_retrieval/basic_utils.py,get_state_dict -> torch.load
+modelscope/models/cv/vop_retrieval/basic_utils.py,load_data -> torch.load
+modelscope/models/cv/head_reconstruction/models/headrecon_model.py,HeadReconModel.setup -> HeadReconModel.load_networks -> torch.load
+modelscope/models/cv/head_reconstruction/models/networks.py,define_net_recon2 -> ReconNetWrapper2.__init__ -> torch.load
+modelscope/models/cv/head_reconstruction/models/networks.py,define_net_recon -> ReconNetWrapper.__init__ -> torch.load
+modelscope/models/cv/image_quality_assessment_mos/image_quality_assessment_mos.py,ImageQualityAssessmentMos.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/image_quality_assessment_mos/backbones/resnet.py,resnext101_32x8d -> _resnet -> torch.load
+modelscope/models/cv/image_quality_assessment_mos/backbones/resnet.py,wide_resnet101_2 -> _resnet -> torch.load
+modelscope/models/cv/image_quality_assessment_mos/backbones/resnet.py,resnext50_32x4d -> _resnet -> torch.load
+modelscope/models/cv/image_quality_assessment_mos/backbones/resnet.py,wide_resnet50_2 -> _resnet -> torch.load
+modelscope/models/cv/image_quality_assessment_mos/backbones/resnet.py,resnet101 -> _resnet -> torch.load
+modelscope/models/cv/image_quality_assessment_mos/backbones/resnet.py,resnet152 -> _resnet -> torch.load
+modelscope/models/cv/image_quality_assessment_mos/backbones/resnet.py,resnet18 -> _resnet -> torch.load
+modelscope/models/cv/image_quality_assessment_mos/backbones/resnet.py,resnet34 -> _resnet -> torch.load
+modelscope/models/cv/image_quality_assessment_mos/backbones/resnet.py,resnet50 -> _resnet -> torch.load
+modelscope/models/cv/image_human_parsing/m2fp_net.py,M2FP.__init__ -> torch.load
+modelscope/models/cv/image_matching/quadtree_attention_model.py,QuadTreeAttentionForImageMatching.__init__ -> torch.load
+modelscope/models/cv/video_multi_object_tracking/tracker/multitracker.py,JDETracker.__init__ -> (ex)modelscope.models.cv.video_multi_object_tracking.models.model.load_model -> torch.load
+modelscope/models/cv/video_multi_object_tracking/models/model.py,load_model -> torch.load
+modelscope/models/cv/video_multi_object_tracking/models/yolo.py,get_pose_net -> PoseYOLO.__init__ -> Model.__init__ -> parse_model -> eval
+modelscope/models/cv/image_quality_assessment_degradation/image_quality_assessment_degradation.py,ImageQualityAssessmentDegradation.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/video_human_matting/model.py,VideoMattingNetwork.__init__ -> torch.load
+modelscope/models/cv/video_panoptic_segmentation/backbone/swin_checkpoint.py,get_torchvision_models -> importlib.import_module
+modelscope/models/cv/video_panoptic_segmentation/backbone/swin_checkpoint.py,load_checkpoint -> _load_checkpoint -> torch.load
+modelscope/models/cv/video_panoptic_segmentation/backbone/swin_transformer.py,SwinTransformerDIY.init_weights -> (ex)swin_checkpoint.load_checkpoint -> _load_checkpoint -> torch.load
+modelscope/models/cv/panorama_depth_estimation/unifuse_model.py,PanoramaDepthEstimation.__init__ -> torch.load
+modelscope/models/cv/image_deblur/nafnet_for_image_deblur.py,NAFNetForImageDeblur.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/cv/product_segmentation/seg_infer.py,F3NetForProductSegmentation.__init__ -> load_state_dict -> torch.load
+modelscope/models/cv/surface_recon_common/surface_recon_common.py,SurfaceReconCommon.__init__ -> SurfaceReconCommon.load_checkpoint -> torch.load
+modelscope/models/cv/human3d_animation/generate_skeleton.py,gen_skeleton_bvh -> load_smpl_params -> pickle.load
+modelscope/models/cv/nerf_recon_acc/nerf_preprocess.py,NeRFReconPreprocessor.__call__ -> NeRFReconPreprocessor.split_frames -> os.system
+modelscope/models/cv/nerf_recon_acc/nerf_recon_acc.py,NeRFReconAcc.__init__ -> torch.load
+modelscope/models/cv/image_colorization/ddcolor/ddcolor_for_image_colorization.py,DDColorForImageColorization.__init__ -> DDColorForImageColorization._load_pretrained -> torch.load
+modelscope/models/cv/image_colorization/ddcolor/utils/vgg.py,VGGFeatureExtractor.__init__ -> torch.load
+modelscope/models/cv/indoor_layout_estimation/panovit.py,LayoutEstimation.__init__ -> torch.load
+modelscope/models/cv/image_binary_quant_classification/binary_quant_model.py,BinaryQuantClassificationModel.__init__ -> BinaryQuantClassificationModel._load_pretrained_checkpoint -> torch.load
+modelscope/models/cv/abnormal_object_detection/mmdet_model.py,AbnormalDetectionModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/base/base_model.py,Model.from_pretrained -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/base/base_model.py,Model.from_pretrained -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/models/base/base_model.py,Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/models/base/base_model.py,Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/models/base/base_torch_model.py,TorchModel._load_pretrained -> torch.load
+modelscope/models/nlp/space_T_en/text_to_sql.py,StarForTextToSql.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/space_T_en/text_to_sql.py,StarForTextToSql.__init__ -> torch.load
+modelscope/models/nlp/gpt3/text_generation.py,GPT3ForTextGeneration.__init__ -> (ex)modelscope.models.nlp.gpt3.GPT3Model.from_pretrained -> torch.load
+modelscope/models/nlp/gpt3/distributed_gpt3.py,DistributedGPT3.__init__ -> (ex)modelscope.utils.nlp.load_checkpoint.pre_load -> torch.load
+modelscope/models/nlp/gpt3/backbone.py,GPT3Model.from_pretrained -> torch.load
+modelscope/models/nlp/glm_130b/text_generation.py,GLM130bForTextGeneration.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/space_T_cn/table_question_answering.py,TableQuestionAnswering.__init__ -> torch.load
+modelscope/models/nlp/space_T_cn/backbone.py,PreTrainedBertModel.from_pretrained -> tarfile.open
+modelscope/models/nlp/space_T_cn/backbone.py,PreTrainedBertModel.from_pretrained -> torch.load
+modelscope/models/nlp/llama/convert_llama_weights_to_hf.py,main -> write_model -> torch.load
+modelscope/models/nlp/mglm/train_utils.py,load_pretrained -> torch.load
+modelscope/models/nlp/mglm/utils.py,load_checkpoint -> torch.load
+modelscope/models/nlp/mglm/mglm_for_text_summarization.py,MGLMForTextSummarization.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/mglm/mglm_for_text_summarization.py,MGLMForTextSummarization.__init__ -> setup_model -> (ex)utils.load_checkpoint -> torch.load
+modelscope/models/nlp/mglm/model/modeling_bert.py,PreTrainedBertModel.from_pretrained -> tarfile.open
+modelscope/models/nlp/mglm/model/modeling_bert.py,PreTrainedBertModel.from_pretrained -> torch.load
+modelscope/models/nlp/mglm/data_utils/lazy_loader.py,LazyLoader.__init__ -> pickle.load
+modelscope/models/nlp/mglm/data_utils/tokenization.py,make_tokenizer -> eval
+modelscope/models/nlp/mglm/tasks/data_utils.py,InputExample.load_examples -> pickle.load
+modelscope/models/nlp/mglm/tasks/eval_utils.py,multichoice_evaluate -> eval
+modelscope/models/nlp/task_models/machine_reading_comprehension.py,ModelForMachineReadingComprehension.__init__ -> torch.load
+modelscope/models/nlp/task_models/task_model.py,EncoderModel._instantiate -> EncoderModel.__init__ -> EncoderModel.parse_encoder_cfg -> EncoderModel._get_transformer_config -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/task_models/task_model.py,EncoderModel._instantiate -> EncoderModel.__init__ -> EncoderModel.parse_head_cfg -> EncoderModel._get_transformer_config -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/task_models/task_model.py,EncoderModel._instantiate -> (ex)modelscope.utils.checkpoint.load_task_model_checkpoint -> torch.load
+modelscope/models/nlp/task_models/task_model.py,BaseTaskModel.load_checkpoint -> torch.load
+modelscope/models/nlp/unite/translation_evaluation.py,UniTEForTranslationEvaluation.load_checkpoint -> torch.load
+modelscope/models/nlp/space/dialog_modeling.py,SpaceForDialogModeling.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/space/dialog_intent_prediction.py,SpaceForDialogIntent.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/use/user_satisfaction_estimation.py,UserSatisfactionEstimation.__init__ -> torch.load
+modelscope/models/nlp/structbert/faq_question_answering.py,SbertForFaqQuestionAnswering._instantiate -> SbertForFaqQuestionAnswering.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/structbert/faq_question_answering.py,SbertForFaqQuestionAnswering.load_checkpoint -> torch.load
+modelscope/models/nlp/canmt/canmt_translation.py,CanmtForTranslation.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/canmt/canmt_translation.py,CanmtForTranslation.__init__ -> CanmtForTranslation.build_model -> CanmtForTranslation.load_checkpoint -> torch.load
+modelscope/models/nlp/palm_v2/text_generation.py,PalmPreTrainedModel._instantiate -> PalmPreTrainedModel._from_pretrained -> torch.load
+modelscope/models/nlp/palm_v2/text_generation.py,Translator.translate -> subprocess.getoutput
+modelscope/models/nlp/dgds/document_grounded_dialog_generate.py,DocumentGroundedDialogGenerateModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/dgds/document_grounded_dialog_generate.py,DocumentGroundedDialogGenerateModel.__init__ -> torch.load
+modelscope/models/nlp/dgds/document_grounded_dialog_retrieval.py,DocumentGroundedDialogRetrievalModel.__init__ -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/models/nlp/dgds/document_grounded_dialog_retrieval.py,DocumentGroundedDialogRetrievalModel.__init__ -> torch.load
+modelscope/models/nlp/gpt_moe/text_generation.py,GPTMoEForTextGeneration.__init__ -> (ex)modelscope.models.nlp.gpt_moe.GPTMoEModel.from_pretrained -> torch.load
+modelscope/models/nlp/gpt_moe/checkpointing.py,load_checkpoint -> _load_base_checkpoint -> torch.load
+modelscope/models/nlp/gpt_moe/checkpointing.py,load_checkpoint -> load_moe_checkpoint -> torch.load
+modelscope/models/nlp/gpt_moe/distributed_gpt_moe.py,DistributedGPTMoE.__init__ -> (ex)checkpointing.load_checkpoint -> _load_base_checkpoint -> torch.load
+modelscope/models/nlp/gpt_moe/distributed_gpt_moe.py,DistributedGPTMoE.__init__ -> (ex)checkpointing.load_checkpoint -> load_moe_checkpoint -> torch.load
+modelscope/models/nlp/gpt_moe/backbone.py,GPTMoEModel.from_pretrained -> torch.load
+modelscope/models/nlp/fid_plug/text_generation.py,PlugV2Chat.__init__ -> torch.load
+modelscope/models/nlp/fid_plug/backbone.py,PlugPreTrainedModel.from_pretrained -> torch.load
+modelscope/models/nlp/codegeex/codegeex_for_code_generation.py,CodeGeeXForCodeGeneration.__init__ -> torch.load
+modelscope/models/nlp/codegeex/codegeex_for_code_translation.py,CodeGeeXForCodeTranslation.__init__ -> torch.load
+modelscope/models/nlp/fid_T5/text_generation.py,T5Chat.__init__ -> torch.load
+modelscope/models/nlp/plug/distributed_plug.py,DistributedPlug.__init__ -> DistributedPlug.initialize_model -> (ex)modelscope.utils.nlp.load_checkpoint.pre_load -> torch.load
+modelscope/msdatasets/meta/data_meta_manager.py,DataMetaManager.parse_dataset_structure -> (ex)modelscope.msdatasets.utils.dataset_utils.get_dataset_files -> (ex)modelscope.hub.api.HubApi.fetch_meta_files_from_url -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/msdatasets/utils/dataset_utils.py,get_dataset_files -> (ex)modelscope.hub.api.HubApi.fetch_meta_files_from_url -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/msdatasets/utils/hf_file_utils.py,get_from_cache_ms -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/msdatasets/utils/hf_datasets_util.py,get_module_with_script -> _download_additional_modules -> importlib.import_module
+modelscope/msdatasets/dataset_cls/custom_datasets/builder.py,build_custom_dataset -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/msdatasets/data_loader/data_loader.py,VirgoDownloader.process -> VirgoDownloader._authorize -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/msdatasets/data_loader/data_loader.py,OssDownloader.process -> OssDownloader._authorize -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/msdatasets/download/dataset_builder.py,IterableDatasetBuilder._generate_tables -> IterableDatasetBuilder._get_meta_csv_df -> (ex)modelscope.hub.api.HubApi.fetch_meta_files_from_url -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/msdatasets/download/dataset_builder.py,CsvDatasetBuilder.download_and_prepare -> CsvDatasetBuilder._download_and_prepare -> (ex)modelscope.hub.api.HubApi.fetch_meta_files_from_url -> ModelScopeConfig.get_cookies -> pickle.load
+modelscope/cli/download.py,DownloadCMD.execute -> (ex)modelscope.hub.snapshot_download.dataset_snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/cli/download.py,DownloadCMD.execute -> (ex)modelscope.hub.file_download.dataset_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/cli/download.py,DownloadCMD.execute -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/cli/download.py,DownloadCMD.execute -> (ex)modelscope.hub.file_download.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/cli/upload.py,UploadCMD.execute -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/cli/llamafile.py,LlamafileCMD.execute -> (ex)modelscope.model_file_download -> _repo_file_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/cli/llamafile.py,LlamafileCMD.execute -> LlamafileCMD._execute_llamafile -> os.system
+modelscope/cli/modelcard.py,ModelCardCMD.execute -> (ex)modelscope.hub.snapshot_download.snapshot_download -> _snapshot_download -> (ex)modelscope.hub.api.ModelScopeConfig.get_cookies -> pickle.load
+modelscope/exporters/builder.py,build_exporter -> (ex)modelscope.utils.registry.build_from_cfg -> (ex)modelscope.utils.import_utils.LazyImportModule.import_module -> importlib.import_module
+modelscope/exporters/base.py,Exporter.from_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+modelscope/exporters/base.py,Exporter.from_model -> (ex)modelscope.models.Model.from_pretrained -> (ex)modelscope.utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module
+modelscope/exporters/base.py,Exporter.from_model -> (ex)modelscope.utils.config.Config.from_file -> Config._file2dict -> (ex)modelscope.utils.import_utils.import_modules_from_file -> importlib.import_module
+modelscope/exporters/audio/ans_dfsmn_exporter.py,ANSDFSMNExporter.export_onnx -> torch.load
+modelscope/ops/image_control_3d_portrait/torch_utils/persistence.py,_reconstruct_persistent_obj -> _src_to_module -> exec
+modelscope/ops/image_control_3d_portrait/torch_utils/custom_ops.py,get_plugin -> importlib.import_module
+modelscope/ops/image_control_3d_portrait/torch_utils/custom_ops.py,get_plugin -> os.system
+
+There are 477 taint file out of 2845 files in total
+Taint Chain Found in 16.77% of Files.
+Run-time: 96.8028 s

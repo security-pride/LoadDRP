@@ -1,0 +1,8 @@
+
+File Path: dataset/csghub-sdk/pycsghub/cache.py
+---ModelFileSystemCache.__init__ -> ModelFileSystemCache.load_model_meta -> pickle.load
+---FileSystemCache.clear_cache -> FileSystemCache.load_cache -> pickle.load
+---FileSystemCache.__init__ -> FileSystemCache.load_cache -> pickle.load
+There are 1 taint file out of 43 files in total
+Taint Chain Found in 2.33% of Files.
+run-time : 0.3884 s

@@ -1,0 +1,108 @@
+dataset/deepface/deepface/models/spoofing/FasNet.pyFunction: Fasnet.__init__
+Docstring:
+Mini Face Anti Spoofing Net Library from repo: github.com/minivision-ai/Silent-Face-Anti-Spoofing
+
+Minivision's Silent-Face-Anti-Spoofing Repo licensed under Apache License 2.0
+Ref: github.com/minivision-ai/Silent-Face-Anti-Spoofing/blob/master/src/model_lib/MiniFASNet.py
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过调用 `weight_utils.download_weights_if_necessary` 从远程 URL 下载模型权重文件（`.pth` 文件），并随后使用 `torch.load` 加载这些文件。根据可疑 Source 分类标准，这符合 `remote_model` 类型，因为函数从远程服务器加载模型权重。此外，加载的权重文件可能包含恶意代码，触发反序列化漏洞（RCE）。因此，该函数应被视为潜在的 LoadRCE Source。"
+}
+```
+dataset/deepface/deepface/modules/recognition.pyFunction: find
+Docstring:
+Identify individuals in a database
+
+Args:
+    img_path (str or np.ndarray): The exact path to the image, a numpy array in BGR format,
+        or a base64 encoded image. If the source image contains multiple faces, the result will
+        include information for each detected face.
+
+    db_path (string): Path to the folder containing image files. All detected faces
+        in the database will be considered in the decision-making process.
+
+    model_name (str): Model for face recognition. Options: VGG-Face, Facenet, Facenet512,
+        OpenFace, DeepFace, DeepID, Dlib, ArcFace, SFace and GhostFaceNet (default is VGG-Face).
+
+    distance_metric (string): Metric for measuring similarity. Options: 'cosine',
+        'euclidean', 'euclidean_l2', 'angular'.
+
+    enforce_detection (boolean): If no face is detected in an image, raise an exception.
+        Default is True. Set to False to avoid the exception for low-resolution images.
+
+    detector_backend (string): face detector backend. Options: 'opencv', 'retinaface',
+        'mtcnn', 'ssd', 'dlib', 'mediapipe', 'yolov8n', 'yolov8m', 'yolov8l', 'yolov11n',
+        'yolov11s', 'yolov11m', 'yolov11l', 'yolov12n', 'yolov12s', 'yolov12m', 'yolov12l',
+        'centerface' or 'skip'.
+
+    align (boolean): Perform alignment based on the eye positions.
+
+    similarity_search (boolean): If False, performs identity verification and returns images of
+        the same person. If True, performs similarity search and returns visually similar faces
+        (e.g., celebrity or parental look-alikes). Default is False.
+
+    k (int): Number of top similar faces to retrieve from the database for each detected face.
+        If not specified, all faces within the threshold will be returned (default is None).
+
+    expand_percentage (int): expand detected facial area with a percentage (default is 0).
+
+    threshold (float): Specify a threshold to determine whether a pair represents the same
+        person or different individuals. This threshold is used for comparing distances.
+        If left unset, default pre-tuned threshold values will be applied based on the specified
+        model name and distance metric (default is None).
+
+    normalization (string): Normalize the input image before feeding it to the model.
+        Default is base. Options: base, raw, Facenet, Facenet2018, VGGFace, VGGFace2, ArcFace
+
+    silent (boolean): Suppress or allow some log messages for a quieter analysis process.
+
+    refresh_database (boolean): Synchronizes the images representation (pkl) file with the
+        directory/db files, if set to false, it will ignore any file changes inside the db_path
+        directory (default is True).
+
+    anti_spoofing (boolean): Flag to enable anti spoofing (default is False).
+
+
+Returns:
+    results (List[pd.DataFrame] or List[List[Dict[str, Any]]]):
+        A list of pandas dataframes (if `batched=False`) or
+        a list of dicts (if `batched=True`).
+        Each dataframe or dict corresponds to the identity information for
+        an individual detected in the source image.
+
+        Note: If you have a large database and/or a source photo with many faces,
+        use `batched=True`, as it is optimized for large batch processing.
+        Please pay attention that when using `batched=True`, the function returns
+        a list of dicts (not a list of DataFrames),
+        but with the same keys as the columns in the DataFrame.
+
+        The DataFrame columns or dict keys include:
+
+        - 'identity': Identity label of the detected individual.
+
+        - 'target_x', 'target_y', 'target_w', 'target_h': Bounding box coordinates of the
+                target face in the database.
+
+        - 'source_x', 'source_y', 'source_w', 'source_h': Bounding box coordinates of the
+                detected face in the source image.
+
+        - 'threshold': threshold to determine a pair whether same person or different persons
+
+        - 'distance': Similarity score between the faces based on the
+                specified model and distance metric
+
+        - 'confidence': Confidence score indicating the likelihood that the faces belong to
+                the same individual. This is calculated based on the distance and the threshold.
+
+Response:
+```json
+{
+    "函数名": "find",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受本地路径（`db_path`）作为输入，并加载其中的数据文件（如`.pkl`文件）。根据可疑Source分类标准中的`local_path`，加载本地路径的数据可能包含不可信内容，尤其是在用户可能下载不可信数据后再调用该函数的情况下。此外，函数使用了`pickle.load`来反序列化数据，这可能导致RCE漏洞。因此，该函数应被视为潜在的LoadRCE漏洞的Source。"
+}
+```

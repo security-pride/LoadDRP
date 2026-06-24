@@ -1,0 +1,7 @@
+File Path,Taint Chain Step
+dataset/MiniChain/minichain/backend.py,Python.run -> exec
+dataset/MiniChain/minichain/base.py,Prompt.template_fill -> jinja2.Template
+
+There are 2 taint file out of 5 files in total
+Taint Chain Found in 40.00% of Files.
+Run-time: 0.0681 s

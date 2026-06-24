@@ -1,0 +1,30 @@
+
+File Path: dataset/openmind/openmind_hub/plugins/openmind/repocard.py
+---RepoCard.from_template -> jinja2.Template
+
+File Path: dataset/openmind/openmind/cli/run.py
+---Run._run_cmd -> Run._run_cmd_without_docker -> Run._init_pipeline -> (ex)openmind.pipeline -> (ex)builder.build_pipeline -> _load_pipeline_class -> importlib.import_module
+
+File Path: dataset/openmind/openmind/cli/export.py
+---Export._export_cmd -> lora_merge_and_unload -> importlib.import_module
+
+File Path: dataset/openmind/openmind/archived/pipelines/builder.py
+---build_pipeline -> _load_pipeline_class -> importlib.import_module
+
+File Path: dataset/openmind/openmind/archived/pipelines/interface.py
+---pipeline -> (ex)builder.build_pipeline -> _load_pipeline_class -> importlib.import_module
+
+File Path: dataset/openmind/openmind/archived/pipelines/common/hf_utils.py
+---create_diffusion_pipeline -> (ex)util.get_pipeline -> importlib.import_module
+
+File Path: dataset/openmind/openmind/archived/pipelines/common/ms_utils.py
+---create_mindone_pipeline -> (ex)util.get_pipeline -> importlib.import_module
+
+File Path: dataset/openmind/openmind/archived/pipelines/common/util.py
+---get_pipeline -> importlib.import_module
+
+File Path: dataset/openmind/openmind/utils/import_utils.py
+---_LazyModule.__getattr__ -> _LazyModule._get_module -> importlib.import_module
+There are 9 taint file out of 150 files in total
+Taint Chain Found in 6.00% of Files.
+run-time : 1.3180 s

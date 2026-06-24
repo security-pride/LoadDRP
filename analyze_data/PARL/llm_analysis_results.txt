@@ -1,0 +1,309 @@
+dataset/PARL/parl/core/torch/agent.pyFunction: Agent.restore
+Docstring:
+Restore previously saved parameters.
+This method requires a model that describes the network structure.
+The save_path argument is typically a value previously passed to ``save()``.
+
+Args:
+    save_path(str): path where parameters were previously saved.
+    model(parl.Model): model that describes the neural network structure. If None, will use self.alg.model.
+    map_location: a function, torch.device, string or a dict specifying how to remap storage locations
+
+Raises:
+    ValueError: if model is None and self.alg does not exist.
+
+Example:
+
+.. code-block:: python
+
+    agent = AtariAgent()
+    agent.save('./model.ckpt')
+    agent.restore('./model.ckpt')
+    
+    agent.restore('./model.ckpt', map_location=torch.device('cpu')) # load gpu-trained model in cpu machine
+
+Response:
+```json
+{
+    "函数名": "restore",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地路径 `save_path` 并调用 `torch.load` 加载模型参数。根据可疑 Source 分类标准中的 `local_path`，如果用户从不可信的远程数据源下载文件并传递给此函数，可能会导致反序列化漏洞（RCE）。因此，即使该函数本身不直接处理远程数据，但由于其加载本地路径的行为可能受到远程数据的影响，应视为潜在的 LoadRCE Source。"
+}
+```
+dataset/PARL/parl/utils/utils.pyFunction: kill_process
+Docstring:
+kill process whose execution commnad is matched by regex pattern
+
+Args:
+    regex_pattern(string): regex pattern used to filter the process to be killed
+
+NOTE:
+    In windows, we will replace sep `/` with `\\`
+
+Response:
+```json
+{
+    "函数名": "kill_process",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据正则表达式模式匹配并终止进程，不涉及从本地或远程加载模型、数据集、配置文件或其他外部数据。它仅处理进程管理，与LoadRCE漏洞的定义无关。"
+}
+```
+dataset/PARL/parl/remote/remote_class_serialization.pyFunction: load_remote_class
+Docstring:
+load a class given related info dumped in the client.
+
+Args:
+  remote_class_info: [in_notebook, dumped_class_info]
+                     - in_notebook: whether the remote class is implemented in the environments like notebook (e.g., ipython, notebook).
+                     - dumped_class_info: information of dumped remote class (decided by `in_notebook`).
+
+Return:
+  cls: the class to load
+
+Response:
+```json
+{
+    "函数名": "load_remote_class",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过`cloudpickle.loads`加载远程传递的序列化数据（`remote_class_info`），这可能导致反序列化漏洞。此外，函数还涉及从本地文件系统读取和动态加载Python代码（通过`__import__`），如果文件路径或内容来自不可信的远程源，可能触发RCE。根据防御性设计原则，即使不直接加载模型/数据集，但涉及不可信数据交互并可能影响后续行为（如动态代码执行），应视为潜在Source。"
+}
+```
+dataset/PARL/parl/remote/monitor.pyFunction: ClusterMonitor.run
+Docstring:
+A monitor which requests the cluster status every 10 seconds.
+    
+
+Response:
+```json
+{
+    "函数名": "run",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是通过socket请求集群状态，并处理接收到的消息。虽然使用了pickle.loads反序列化数据，但数据来源是内部的socket通信，而非用户直接提供的本地路径或远程数据。因此不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/PARL/parl/remote/job.pyFunction: Job.__init__
+Docstring:
+Args:
+    worker_address(str): worker_address for sending job information(e.g, pid)
+
+Attributes:
+    pid (int): Job process ID.
+    max_memory (float): Maximum memory (MB) can be used by each remote instance.
+    gpu (str): id list of GPUs can be used by each remote instance.
+    job_id (str): Unique ID for the job. 
+    instance_id (str): Unique instance ID to which the job connects.
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化作业信息，包括进程ID、内存限制、GPU使用等，并通过管道和线程进行通信。虽然函数涉及网络通信（如worker_address和log_server_address），但并未直接加载外部数据（如模型权重、数据集或配置文件），也没有从远程仓库或API获取数据的逻辑。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/PARL/parl/remote/job.pyFunction: Job.run
+Docstring:
+An infinite loop waiting for a new task.
+
+Args:
+    job_address_sender(sending end of multiprocessing.Pipe): send job address of reply_socket to main process.
+
+Response:
+```json
+{
+    "函数名": "run",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是通过ZMQ套接字接收任务并处理，不涉及从本地或远程加载模型、数据集或配置文件。函数的行为集中在任务调度和通信上，没有直接或间接的远程数据加载操作。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/PARL/parl/remote/job.pyFunction: Job.wait_for_connection
+Docstring:
+Wait for connection from the remote object.
+
+The remote object will send its class information and initialization
+arguments to the job, these parameters are then used to create a
+local instance in the job process.
+
+Args:
+    reply_socket (sockert): main socket to accept commands of remote object.
+
+Returns:
+    A local instance of the remote class object.
+
+Response:
+```json
+{
+    "函数名": "wait_for_connection",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过socket接收远程对象发送的类信息和初始化参数，并使用`cloudpickle.loads`反序列化数据来创建本地实例。反序列化不可信数据可能导致RCE漏洞。此外，函数还动态加载远程类（`load_remote_class`），进一步增加了潜在的安全风险。"
+}
+```
+dataset/PARL/parl/remote/scripts.pyFunction: start_master
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "start_master",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是启动一个主节点，并处理与端口、调试模式、CPU/GPU资源相关的配置。虽然它涉及子进程的启动和外部命令的执行，但这些操作都是基于本地配置和参数，并未涉及从远程或本地路径加载模型、数据集或配置文件。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/PARL/parl/remote/utils.pyFunction: get_version
+Docstring:
+Check if the python environment has installed the module or package.
+    return the version of the module if the module is installed,
+    return None otherwise.
+Args:
+    module_name (str): module to be checked
+Returns:
+    has_module: str (if the module is installed) or None
+
+Response:
+```json
+{
+    "函数名": "get_version",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅用于检查Python环境中是否安装了指定的模块或包，并返回其版本号。它不涉及从本地路径或远程加载外部数据（如模型、数据集或配置文件），也不涉及任何可能导致反序列化或其他危险操作的行为。因此，根据定义和分类标准，该函数不符合LoadRCE漏洞的Source条件。"
+}
+```
+dataset/PARL/parl/remote/master.pyFunction: Master.run
+Docstring:
+An infinite loop waiting for messages from the workers and
+clients.
+
+Master node will receive four types of messages:
+
+1. A new worker connects to the master node.
+2. A connected worker sending new job address after it kills an old
+   job.
+3. A new client connects to the master node.
+4. A connected client submits a job after a remote object is created.
+
+Response:
+```json
+{
+    "函数名": "run",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是监听来自workers和clients的消息，并进行相应的处理。它没有涉及从本地路径或远程加载模型、数据集、配置文件等外部数据的行为，也没有调用任何可能触发远程数据下载或加载的第三方库函数。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/PARL/parl/remote/master.pyFunction: Master._receive_message
+Docstring:
+Master node will receive various types of message: (1) worker
+connection; (2) worker update; (3) client connection; (4) job
+submittion; (5) reset job.
+
+Response:
+```json
+{
+    "函数名": "_receive_message",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `cloudpickle.loads` 反序列化从客户端接收的消息（如 `initialized_worker`、`job_info`、`client_status` 等），这些消息可能来自不可信的远程源。反序列化操作可能导致RCE漏洞，因此该函数符合LoadRCE漏洞的source定义（涉及不可信数据的反序列化）。"
+}
+```
+dataset/PARL/parl/remote/client.pyFunction: Client.submit_job
+Docstring:
+Send a job to the Master node.
+
+When a `@parl.remote_class` object is created, the global client
+sends a job to the master node. Then the master node will allocate
+a vacant job from its job pool to the remote object.
+
+Args:
+    max_memory (float): Maximum memory (MB) can be used by each remote
+                        instance, the unit is in MB and default value is
+                        none(unlimited).
+    n_gpu (int): Number of GPUs can used in this remote instance.
+Returns:
+    An ``InitializedJob`` that has information about available job address.
+
+Response:
+```json
+{
+    "函数名": "submit_job",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是向主节点提交作业并分配资源，不涉及从本地或远程加载模型、数据集或配置文件。函数参数和返回值均与数据加载无关，也未调用任何可能从外部源获取数据的第三方库函数。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/PARL/parl/remote/worker.pyFunction: Worker.__init__
+Docstring:
+Worker provides the cpu computation resources for the cluster.
+
+A worker node is connected to the master node and will send its
+computation resources information to the master node. When a worker
+node is created, it will start `cpu_num` empty jobs and these jobs'
+ip addresses will be send to the master node. Further, when an old
+job is killed, worker will start a new job and send the new job ip
+address to the master node.
+
+To start a worker, we use the following xparl command line api:
+
+.. code-block:: python
+
+    xparl connect --address localhost:1234 --cpu_num 8
+
+Attributes:
+    master_address (str): Master's ip address.
+    request_master_socket (zmq.Context.socket): A socket which sends job
+                                                address to the master node.
+    reply_job_socket (zmq.Context.socket): A socket which receives
+                                           job_address from the job.
+    remove_job_socket (zmq.Context.socket): A socket that receives commands to remove the job from jobs immediately.
+                                            Used to remove the dead job immediately and allocate a new job
+                                            instead of waiting for the heartbeat failure.
+    job_buffer (str): A buffer that stores initialized jobs for providing new jobs in a short time.
+
+Args:
+    master_address (str): IP address of the master node.
+    cpu_num (int): Number of cpu to be used on the worker.
+    gpu (str): Comma separated list of GPU(s) to use.
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化工作节点（Worker），并与主节点（Master）建立通信。它涉及的是进程管理、线程创建和网络通信（通过ZMQ），并未直接涉及从本地或远程加载模型、数据集或配置文件等外部数据。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/PARL/parl/remote/worker.pyFunction: Worker._create_jobs
+Docstring:
+Create jobs and send a instance of ``InitializedWorker`` that contains the worker information to the master.
+
+Response:
+```json
+{
+    "函数名": "_create_jobs",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是与主节点建立连接、发送工作信息并处理心跳检测，不涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。函数中虽然使用了`cloudpickle.dumps`序列化对象，但并未直接加载不可信的外部数据，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/PARL/parl/remote/worker.pyFunction: Worker._init_jobs
+Docstring:
+Create jobs.
+
+Args:
+    job_num(int): the number of jobs to create.
+
+Response:
+```json
+{
+    "函数名": "_init_jobs",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建和管理作业，虽然涉及进程间通信和序列化操作（如`cloudpickle.loads`），但并未直接加载外部数据（如模型权重、数据集或配置文件）。函数的输入参数仅为一个整数`job_num`，不涉及从本地或远程路径加载数据的行为。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/PARL/parl/remote/worker.pyFunction: Worker._fill_job_buffer
+Docstring:
+An endless loop that adds initialized job into the job buffer
+
+Response:
+```json
+{
+    "函数名": "_fill_job_buffer",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是一个无限循环，用于将初始化的任务添加到任务缓冲区中。它不涉及从本地路径或远程获取外部数据，也不调用任何第三方库函数进行下载操作或远程数据交互。因此，它不符合LoadRCE漏洞的任何可疑Source分类标准。"
+}
+```

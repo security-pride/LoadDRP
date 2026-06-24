@@ -1,0 +1,339 @@
+
+File Path: dataset/paddle/_classes.py
+---PaddleClassesModule.import_module -> (ex)_ops.import_module -> importlib.import_module
+
+File Path: dataset/paddle/_paddle_docs.py
+---add_doc_and_signature -> _parse_function_signature -> eval
+
+File Path: dataset/paddle/_ops.py
+---PaddleOpsModule.import_module -> import_module -> importlib.import_module
+
+File Path: dataset/paddle/quantization/factory.py
+---wrapper -> exec
+
+File Path: dataset/paddle/vision/image.py
+---image_load -> (ex)paddle.utils.try_import -> importlib.import_module
+
+File Path: dataset/paddle/vision/models/densenet.py
+---densenet121 -> _densenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---densenet161 -> _densenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---densenet169 -> _densenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---densenet201 -> _densenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---densenet264 -> _densenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---densenet121 -> _densenet -> (ex)paddle.load -> _import_module -> __import__
+---densenet161 -> _densenet -> (ex)paddle.load -> _import_module -> __import__
+---densenet169 -> _densenet -> (ex)paddle.load -> _import_module -> __import__
+---densenet201 -> _densenet -> (ex)paddle.load -> _import_module -> __import__
+---densenet264 -> _densenet -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/alexnet.py
+---alexnet -> _alexnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---alexnet -> _alexnet -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/inceptionv3.py
+---inception_v3 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---inception_v3 -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/shufflenetv2.py
+---shufflenet_v2_x0_25 -> _shufflenet_v2 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---shufflenet_v2_x0_33 -> _shufflenet_v2 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---shufflenet_v2_swish -> _shufflenet_v2 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---shufflenet_v2_x0_5 -> _shufflenet_v2 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---shufflenet_v2_x1_0 -> _shufflenet_v2 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---shufflenet_v2_x1_5 -> _shufflenet_v2 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---shufflenet_v2_x2_0 -> _shufflenet_v2 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---shufflenet_v2_x0_25 -> _shufflenet_v2 -> (ex)paddle.load -> _import_module -> __import__
+---shufflenet_v2_x0_33 -> _shufflenet_v2 -> (ex)paddle.load -> _import_module -> __import__
+---shufflenet_v2_swish -> _shufflenet_v2 -> (ex)paddle.load -> _import_module -> __import__
+---shufflenet_v2_x0_5 -> _shufflenet_v2 -> (ex)paddle.load -> _import_module -> __import__
+---shufflenet_v2_x1_0 -> _shufflenet_v2 -> (ex)paddle.load -> _import_module -> __import__
+---shufflenet_v2_x1_5 -> _shufflenet_v2 -> (ex)paddle.load -> _import_module -> __import__
+---shufflenet_v2_x2_0 -> _shufflenet_v2 -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/mobilenetv2.py
+---mobilenet_v2 -> _mobilenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---mobilenet_v2 -> _mobilenet -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/mobilenetv1.py
+---mobilenet_v1 -> _mobilenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---mobilenet_v1 -> _mobilenet -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/vgg.py
+---vgg11 -> _vgg -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---vgg13 -> _vgg -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---vgg16 -> _vgg -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---vgg19 -> _vgg -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---vgg11 -> _vgg -> (ex)paddle.load -> _import_module -> __import__
+---vgg13 -> _vgg -> (ex)paddle.load -> _import_module -> __import__
+---vgg16 -> _vgg -> (ex)paddle.load -> _import_module -> __import__
+---vgg19 -> _vgg -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/googlenet.py
+---googlenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---googlenet -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/squeezenet.py
+---squeezenet1_0 -> _squeezenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---squeezenet1_1 -> _squeezenet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---squeezenet1_0 -> _squeezenet -> (ex)paddle.load -> _import_module -> __import__
+---squeezenet1_1 -> _squeezenet -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/mobilenetv3.py
+---mobilenet_v3_small -> _mobilenet_v3 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---mobilenet_v3_large -> _mobilenet_v3 -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---mobilenet_v3_small -> _mobilenet_v3 -> (ex)paddle.load -> _import_module -> __import__
+---mobilenet_v3_large -> _mobilenet_v3 -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/models/resnet.py
+---resnext101_32x4d -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnext101_64x4d -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnext152_32x4d -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnext152_64x4d -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---wide_resnet101_2 -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnext50_32x4d -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnext50_64x4d -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---wide_resnet50_2 -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnet101 -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnet152 -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnet18 -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnet34 -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnet50 -> _resnet -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---resnext101_32x4d -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnext101_64x4d -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnext152_32x4d -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnext152_64x4d -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---wide_resnet101_2 -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnext50_32x4d -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnext50_64x4d -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---wide_resnet50_2 -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnet101 -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnet152 -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnet18 -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnet34 -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+---resnet50 -> _resnet -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/vision/datasets/folder.py
+---default_loader -> cv2_loader -> (ex)paddle.utils.try_import -> importlib.import_module
+
+File Path: dataset/paddle/vision/datasets/cifar.py
+---Cifar10.__init__ -> Cifar10._load_data -> pickle.load
+
+File Path: dataset/paddle/vision/datasets/flowers.py
+---Flowers.__init__ -> (ex)paddle.utils.try_import -> importlib.import_module
+
+File Path: dataset/paddle/vision/transforms/functional_cv2.py
+---adjust_brightness -> (ex)paddle.utils.try_import -> importlib.import_module
+---adjust_saturation -> (ex)paddle.utils.try_import -> importlib.import_module
+---adjust_contrast -> (ex)paddle.utils.try_import -> importlib.import_module
+---to_grayscale -> (ex)paddle.utils.try_import -> importlib.import_module
+---perspective -> (ex)paddle.utils.try_import -> importlib.import_module
+---adjust_hue -> (ex)paddle.utils.try_import -> importlib.import_module
+---resize -> (ex)paddle.utils.try_import -> importlib.import_module
+---affine -> (ex)paddle.utils.try_import -> importlib.import_module
+---rotate -> (ex)paddle.utils.try_import -> importlib.import_module
+---hflip -> (ex)paddle.utils.try_import -> importlib.import_module
+---vflip -> (ex)paddle.utils.try_import -> importlib.import_module
+---pad -> (ex)paddle.utils.try_import -> importlib.import_module
+
+File Path: dataset/paddle/framework/io.py
+---load -> _legacy_load -> _load_state_dict_from_save_inference_model -> (ex)paddle.jit.translated_layer._construct_params_and_buffers -> _load_persistable_vars -> pickle.load
+---load -> _legacy_load -> _load_state_dict_from_save_inference_model -> pickle.load
+---load -> (ex)io_utils._pickle_loads_mac -> pickle.loads
+---load -> _legacy_load -> pickle.load
+
+File Path: dataset/paddle/framework/io_utils.py
+---_pickle_loads_mac -> pickle.loads
+
+File Path: dataset/paddle/dataset/cifar.py
+---reader -> pickle.load
+
+File Path: dataset/paddle/dataset/common.py
+---fetch_all -> importlib.import_module
+
+File Path: dataset/paddle/dataset/flowers.py
+---reader -> (ex)paddle.utils.try_import -> importlib.import_module
+
+File Path: dataset/paddle/incubate/distributed/fleet/fleet_util.py
+---FleetUtil.write_xbox_donefile -> FleetUtil._get_xbox_str -> os.popen
+---FleetUtil.get_online_pass_interval -> os.popen
+
+File Path: dataset/paddle/incubate/distributed/fleet/role_maker.py
+---GeneralRoleMaker.__init__ -> GeneralRoleMaker.__get_default_iface -> GeneralRoleMaker.__get_default_iface_from_interfaces -> os.popen
+---GeneralRoleMaker.__init__ -> GeneralRoleMaker.__get_default_iface -> GeneralRoleMaker.__get_default_iface_from_gateway -> os.popen
+
+File Path: dataset/paddle/incubate/distributed/fleet/parameter_server/pslib/__init__.py
+---PSLib.load_one_table -> PSLib._load_one_table_from_paddle_model -> os.system
+
+File Path: dataset/paddle/jit/api.py
+---load -> (ex)translated_layer.TranslatedLayer._construct -> _construct_params_and_buffers -> _load_persistable_vars -> pickle.load
+
+File Path: dataset/paddle/jit/translated_layer.py
+---TranslatedLayer._construct -> _construct_params_and_buffers -> _load_persistable_vars -> pickle.load
+
+File Path: dataset/paddle/jit/dy2static/error.py
+---ErrorData.raise_new_exception -> ErrorData.create_exception -> ErrorData.create_message -> ErrorData.numpy_api_check -> eval
+
+File Path: dataset/paddle/jit/dy2static/convert_operators.py
+---convert_var_dtype -> eval
+
+File Path: dataset/paddle/jit/dy2static/transformers/call_transformer.py
+---CallTransformer.visit_Call -> CallTransformer._no_need_convert_call -> (ex)utils.is_paddle_api -> is_api_in_module -> eval
+---CallTransformer.visit_Call -> CallTransformer._no_need_convert_call -> eval
+
+File Path: dataset/paddle/jit/dy2static/transformers/utils.py
+---is_paddle_api -> is_api_in_module -> eval
+
+File Path: dataset/paddle/jit/sot/opcode_translator/skip_files.py
+---_extend_skip_modules_if_exists -> importlib.import_module
+
+File Path: dataset/paddle/jit/sot/opcode_translator/executor/function_graph.py
+---FunctionGraph.guard_fn -> (ex)guard.make_guard -> eval
+
+File Path: dataset/paddle/jit/sot/opcode_translator/executor/guard.py
+---make_guard -> eval
+
+File Path: dataset/paddle/jit/sot/opcode_translator/executor/executor_cache.py
+---OpcodeExecutorCache.inner -> eval
+
+File Path: dataset/paddle/jit/sot/opcode_translator/executor/pycode_generator.py
+---PyCodeGen.rot_n_fn -> eval
+
+File Path: dataset/paddle/jit/sot/opcode_translator/executor/opcode_executor.py
+---OpcodeExecutorBase.IMPORT_NAME -> __import__
+
+File Path: dataset/paddle/api_tracer/api_tracer.py
+---start_api_tracer -> eval
+
+File Path: dataset/paddle/optimizer/lr.py
+---CyclicLR.get_lr -> eval
+
+File Path: dataset/paddle/compat/__init__.py
+---__getattr__ -> (ex)proxy.paddle_triton_fun -> enable_torch_proxy -> _register_compat_override -> importlib.import_module
+
+File Path: dataset/paddle/compat/proxy.py
+---TorchProxyMetaFinder.find_spec -> TorchProxyMetaFinder._find_spec_for_torch_proxy_local_enabled_module -> TorchProxyMetaFinder._find_spec_for_specific_module -> use_torch_proxy_guard -> enable_torch_proxy -> _register_compat_override -> importlib.import_module
+---TorchProxyMetaFinder.find_spec -> TorchProxyMetaFinder._find_spec_for_torch_proxy_blocked_module -> TorchProxyMetaFinder._find_spec_for_specific_module -> use_torch_proxy_guard -> enable_torch_proxy -> _register_compat_override -> importlib.import_module
+---SpecificModuleLoader.exec_module -> use_torch_proxy_guard -> enable_torch_proxy -> _register_compat_override -> importlib.import_module
+---TorchProxyMetaFinder.find_spec -> TorchProxyMetaFinder._find_spec_for_torch_module -> importlib.import_module
+---paddle_triton_fun -> enable_torch_proxy -> _register_compat_override -> importlib.import_module
+---LazyImportOverriddenAttribute.get_value -> importlib.import_module
+
+File Path: dataset/paddle/distributed/rpc/rpc.py
+---init_rpc -> _exchange_all_service_infos -> pickle.loads
+
+File Path: dataset/paddle/distributed/rpc/internal.py
+---_deserialize -> pickle.loads
+
+File Path: dataset/paddle/distributed/launch/main.py
+---launch -> os.system
+---launch -> os.popen
+
+File Path: dataset/paddle/distributed/auto_parallel/static/dist_saver.py
+---DistributedSaver._load_state -> pickle.load
+---DistributedSaver.load -> pickle.load
+
+File Path: dataset/paddle/distributed/auto_parallel/static/planner_v2.py
+---Planner.plan -> pickle.load
+
+File Path: dataset/paddle/distributed/auto_parallel/static/auto_align_tool.py
+---AutoAlignTool.diff_information_from_dirs -> AutoAlignTool.load -> pickle.load
+---AutoAlignTool.diff_information -> AutoAlignTool.load -> pickle.load
+
+File Path: dataset/paddle/distributed/auto_parallel/static/parallelizer.py
+---AutoParallelizer.parallelize -> pickle.load
+
+File Path: dataset/paddle/distributed/auto_parallel/static/tuner/profiler.py
+---profiler -> pickle.load
+
+File Path: dataset/paddle/distributed/flex_checkpoint/dcp/load_state_dict.py
+---merge_sharded_state_dict -> load_state_dict -> _handle_aoa -> load_state_dict_impl -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---load_merged_state_dict -> load_state_dict -> _handle_aoa -> load_state_dict_impl -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---merge_sharded_state_dict -> load_state_dict -> local_load_state_dict -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---merge_sharded_state_dict -> load_state_dict -> load_state_dict_impl -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---load_merged_state_dict -> load_state_dict -> local_load_state_dict -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---load_merged_state_dict -> load_state_dict -> load_state_dict_impl -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---merge_sharded_state_dict -> load_state_dict -> _handle_aoa -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---load_merged_state_dict -> load_state_dict -> _handle_aoa -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---merge_sharded_state_dict -> load_state_dict -> _handle_aoa -> load_state_dict_impl -> (ex)paddle.load -> _import_module -> __import__
+---load_merged_state_dict -> load_state_dict -> _handle_aoa -> load_state_dict_impl -> (ex)paddle.load -> _import_module -> __import__
+---merge_sharded_state_dict -> load_state_dict -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---load_merged_state_dict -> load_state_dict -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---merge_sharded_state_dict -> load_state_dict -> local_load_state_dict -> (ex)paddle.load -> _import_module -> __import__
+---merge_sharded_state_dict -> load_state_dict -> load_state_dict_impl -> (ex)paddle.load -> _import_module -> __import__
+---load_merged_state_dict -> load_state_dict -> local_load_state_dict -> (ex)paddle.load -> _import_module -> __import__
+---load_merged_state_dict -> load_state_dict -> load_state_dict_impl -> (ex)paddle.load -> _import_module -> __import__
+---merge_sharded_state_dict -> load_state_dict -> _handle_aoa -> (ex)paddle.load -> _import_module -> __import__
+---load_merged_state_dict -> load_state_dict -> _handle_aoa -> (ex)paddle.load -> _import_module -> __import__
+---merge_sharded_state_dict -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---load_merged_state_dict -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---merge_sharded_state_dict -> load_state_dict -> (ex)paddle.load -> _import_module -> __import__
+---load_merged_state_dict -> load_state_dict -> (ex)paddle.load -> _import_module -> __import__
+---merge_sharded_state_dict -> (ex)paddle.load -> _import_module -> __import__
+---load_merged_state_dict -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/distributed/metric/metrics.py
+---init_metric -> yaml.load
+
+File Path: dataset/paddle/distributed/fleet/runtime/the_one_ps.py
+---TheOnePSRuntime.load_model -> TheOnePSRuntime._ps_inference_load_inference_model -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---TheOnePSRuntime.load_model -> TheOnePSRuntime._ps_inference_load_inference_model -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/distributed/fleet/utils/hybrid_parallel_util.py
+---broadcast_input_data -> eval
+---_process_element -> eval
+
+File Path: dataset/paddle/distributed/fleet/meta_parallel/parallel_layers/pp_layers.py
+---PipelineLayer._load_model -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---PipelineLayer._load_model -> (ex)paddle.load -> _import_module -> __import__
+
+File Path: dataset/paddle/distributed/fleet/base/role_maker.py
+---Gloo.__get_default_iface -> Gloo.__get_default_iface_from_interfaces -> os.popen
+---Gloo.__get_default_iface -> Gloo.__get_default_iface_from_gateway -> os.popen
+
+File Path: dataset/paddle/device/__init__.py
+---_DeviceModule.__getattr__ -> importlib.import_module
+
+File Path: dataset/paddle/static/io.py
+---load -> (ex)pir_io.load_pir -> (ex)paddle.framework.io_utils._pickle_loads_mac -> pickle.loads
+---load_program_state -> (ex)paddle.framework.io_utils._pickle_loads_mac -> pickle.loads
+---load -> (ex)paddle.framework.io_utils._pickle_loads_mac -> pickle.loads
+
+File Path: dataset/paddle/static/pir_io.py
+---load_pir -> (ex)paddle.framework.io_utils._pickle_loads_mac -> pickle.loads
+
+File Path: dataset/paddle/utils/lazy_import.py
+---try_import -> importlib.import_module
+
+File Path: dataset/paddle/utils/inplace_utils.py
+---__impl__ -> eval
+
+File Path: dataset/paddle/profiler/profiler.py
+---get_profiler -> importlib.import_module
+
+File Path: dataset/paddle/base/core.py
+---avx_supported -> os.popen
+
+File Path: dataset/paddle/base/framework.py
+---IrGraph._convert_to_pdf -> subprocess.call
+
+File Path: dataset/paddle/tensor/einsum.py
+---Plan.execute -> f -> eval
+
+File Path: dataset/paddle/hapi/hub.py
+---load -> _check_dependencies -> _check_module_exists -> __import__
+---list -> _import_module -> __import__
+---help -> _import_module -> __import__
+---load -> _import_module -> __import__
+
+File Path: dataset/paddle/hapi/model.py
+---Model.load -> (ex)paddle.load -> _check_dependencies -> _check_module_exists -> __import__
+---Model.load -> (ex)paddle.load -> _import_module -> __import__
+---Model._load_state_from_path -> pickle.load
+
+File Path: dataset/paddle/hapi/callbacks.py
+---VisualDL.on_train_batch_end -> VisualDL._updates -> (ex)paddle.utils.try_import -> importlib.import_module
+---VisualDL.on_eval_end -> VisualDL._updates -> (ex)paddle.utils.try_import -> importlib.import_module
+---WandbCallback.__init__ -> (ex)paddle.utils.try_import -> importlib.import_module
+There are 70 taint file out of 1192 files in total
+Taint Chain Found in 5.87% of Files.
+run-time : 29.3091 s

@@ -1,0 +1,4 @@
+---ai_data_science_team.tools.data_loader.load_directory -> ai_data_science_team.tools.data_loader.auto_load_file -> ai_data_science_team.tools.data_loader.load_pickle -> pandas.read_pickle
+---ai_data_science_team.templates.agent_templates.node_func_execute_agent_code_on_data -> exec
+---ai_data_science_team.tools.data_loader.load_file -> ai_data_science_team.tools.data_loader.auto_load_file -> ai_data_science_team.tools.data_loader.load_pickle -> pandas.read_pickle
+---ai_data_science_team.templates.agent_templates.node_func_execute_agent_from_sql_connection -> exec

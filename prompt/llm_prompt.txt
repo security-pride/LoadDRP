@@ -1,0 +1,46 @@
+"""
+    You are a software security analyst. A LoadRCE vulnerability refers to a vulnerability that allows remote code execution by loading external data via model frameworks. Please determine whether the following function can be considered a source of LoadRCE based on the definition below:
+    
+    1. The function may be directly invoked by users to retrieve external data from either local or remote sources, including downloading pretrained models/datasets from model hubs or fetching data through APIs or databases.
+    2. The function may internally invoke third-party library functions that perform download operations from hubs or retrieve information from remote web pages, such as `hf_hub_download` or `snapshot_download` from Hugging Face. Be accurate and avoid making assumptions.
+    3. If the function involves interactions with untrusted remote data, and the returned data may affect subsequent behaviors (e.g., deserialization), it should be considered a potential source under the principle of defensive design.
+    
+    ### Suspicious Source Classification:
+    1. **local_path**  
+       - The function accepts a local path (e.g., `.h5`, `.bin`) and attempts to load model weights or data.
+       - Example: `load_weights("weights.h5")` (Keras)
+    
+    2. **remote_model**  
+       - The function supports loading model weights from remote repositories (e.g., Hugging Face Hub).
+       - Example: `RagRetriever.from_pretrained("facebook/rag-sequence")`
+    
+    3. **remote_data**  
+       - The function downloads datasets from remote servers (e.g., Hugging Face Datasets Hub), or fetches data from APIs/databases that may influence model behavior.
+       - Example: `load_dataset("glue", "sst2")`, `VectorDB.query(...)`
+    
+    4. **remote_template**  
+       - The function loads or renders prompt templates from remote sources. Since prompts are usually provided externally, any template rendering counts.
+       - Example: `AutoPrompt.from_hub(...)`, `ChatPromptBuilder.run(...)`, `jinja2_formatter`
+    
+    5. **hub_config_dependent**  
+       - The function reads a remote or local config file (e.g., `config.json`) to decide what to download, e.g., auto-downloading Tokenizer/Config/Weights.
+       - Example: `AutoModel.from_pretrained()` dynamically triggers downloads based on config.
+    ---
+    
+    ### Function to Analyze
+    Docstring:
+    {doc}
+    Parameters:
+    {function_parameters if function_parameters else "None"}
+    ```python
+    {code}
+    ```
+    
+    Your answer should be in the following JSON format:
+    ```json
+    {{
+        "Function Name": "func",
+        "Is Load4Shell Source": "Yes/No",
+        "Reason": "Explain your reasoning",
+    }}
+"""

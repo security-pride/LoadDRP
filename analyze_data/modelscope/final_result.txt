@@ -1,0 +1,24 @@
+---hub.file_download.dataset_file_download -> hub.file_download._repo_file_download -> hub.file_download.create_temporary_directory_and_cache -> hub.utils.caching.ModelFileSystemCache.__init__ -> hub.utils.caching.ModelFileSystemCache.load_model_meta -> pickle.load
+---hub.file_download.dataset_file_download -> hub.file_download._repo_file_download -> hub.file_download.create_temporary_directory_and_cache -> hub.utils.caching.ModelFileSystemCache.__init__ -> hub.utils.caching.FileSystemCache.__init__ -> hub.utils.caching.FileSystemCache.load_cache -> pickle.load
+---models.nlp.mglm.tasks.data_utils.InputExample.load_examples -> pickle.load
+---models.nlp.space_T_cn.backbone.PreTrainedBertModel.from_pretrained -> tarfile.open
+---pipelines.audio.linear_aec_pipeline.LinearAECPipeline.__init__ -> pipelines.audio.linear_aec_pipeline.LinearAECPipeline._init_model -> pipelines.audio.linear_aec_pipeline.initialize_config -> importlib.import_module
+---pipelines.cv.human3d_animation_pipeline.Human3DAnimationPipeline.forward -> pipelines.cv.human3d_animation_pipeline.Human3DAnimationPipeline.animate -> pipelines.cv.human3d_animation_pipeline.Human3DAnimationPipeline.gen_weights -> os.system
+---hub.utils.caching.ModelFileSystemCache.load_model_meta -> pickle.load
+---hub.file_download.model_file_download -> hub.file_download._repo_file_download -> hub.file_download.create_temporary_directory_and_cache -> hub.utils.caching.ModelFileSystemCache.__init__ -> hub.utils.caching.ModelFileSystemCache.load_model_meta -> pickle.load
+---hub.file_download.model_file_download -> hub.file_download._repo_file_download -> hub.file_download.create_temporary_directory_and_cache -> hub.utils.caching.ModelFileSystemCache.__init__ -> hub.utils.caching.FileSystemCache.__init__ -> hub.utils.caching.FileSystemCache.load_cache -> pickle.load
+---pipelines.multi_modal.disco_guided_diffusion_pipeline.disco_guided_diffusion.DiscoDiffusionPipeline.__init__ -> importlib.import_module
+---models.cv.video_depth_estimation.utils.load.load_class -> importlib.import_module
+---ops.image_control_3d_portrait.torch_utils.persistence._reconstruct_persistent_obj -> ops.image_control_3d_portrait.torch_utils.persistence._src_to_module -> exec
+---utils.import_utils.import_modules_from_file -> importlib.import_module
+---utils.plugins.register_modelhub_repo -> utils.plugins.import_module_from_model_dir -> importlib.import_module
+---utils.torch_utils.broadcast -> pickle.loads
+---models.cv.anydoor.ldm.models.diffusion.ddpm.LatentFinetuneDiffusion.__init__ -> models.cv.anydoor.ldm.models.diffusion.ddpm.LatentDiffusion.__init__ -> models.cv.anydoor.ldm.models.diffusion.ddpm.LatentDiffusion.instantiate_cond_stage -> models.cv.anydoor.ldm.util.instantiate_from_config -> models.cv.anydoor.ldm.util.get_obj_from_str -> importlib.import_module
+---models.cv.image_view_transform.image_view_transform_infer.ImageViewTransform.__init__ -> models.cv.image_view_transform.image_view_transform_infer.load_model_from_config -> models.cv.image_view_transform.util.instantiate_from_config -> models.cv.image_view_transform.util.get_obj_from_str -> importlib.import_module
+---models.cv.image_view_transform.ldm.ddpm.LatentDiffusion.__init__ -> models.cv.image_view_transform.ldm.ddpm.DDPM.__init__ -> models.cv.image_view_transform.ldm.ddpm.DiffusionWrapper.__init__ -> models.cv.image_view_transform.util.instantiate_from_config -> models.cv.image_view_transform.util.get_obj_from_str -> importlib.import_module
+---models.cv.image_view_transform.ldm.ddpm.LatentInpaintDiffusion.__init__ -> models.cv.image_view_transform.ldm.ddpm.LatentDiffusion.__init__ -> models.cv.image_view_transform.ldm.ddpm.DDPM.__init__ -> models.cv.image_view_transform.ldm.ddpm.DiffusionWrapper.__init__ -> models.cv.image_view_transform.util.instantiate_from_config -> models.cv.image_view_transform.util.get_obj_from_str -> importlib.import_module
+---models.cv.tinynas_detection.detector.SingleStageDetector.__init__ -> pickle.load
+---models.nlp.mglm.mglm_for_text_summarization.MGLMForTextSummarization.__init__ -> models.nlp.mglm.configure_data.prepare_tokenizer -> models.nlp.mglm.data_utils.tokenization.make_tokenizer -> eval
+---models.nlp.mglm.model.modeling_bert.PreTrainedBertModel.from_pretrained -> tarfile.open
+---models.base.base_model.Model.from_pretrained -> utils.plugins.register_plugins_repo -> import_plugins -> import_module_and_submodules -> importlib.import_module
+---models.base.base_model.Model.from_pretrained -> utils.plugins.register_modelhub_repo -> import_module_from_model_dir -> importlib.import_module

@@ -1,0 +1,36 @@
+
+File Path: dataset/npcpy/npcpy/npc_compiler.py
+---Jinx.execute -> Jinx._execute_step -> exec
+---NPC.get_code_response -> exec
+
+File Path: dataset/npcpy/npcpy/llm_funcs.py
+---gen_image -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> (ex)npcpy.ft.diff.generate_image -> torch.load
+---gen_image -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> torch.load
+
+File Path: dataset/npcpy/npcpy/serve.py
+---generative_fill -> inpaint_gemini -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> (ex)npcpy.ft.diff.generate_image -> torch.load
+---generate_images -> (ex)npcpy.llm_funcs.gen_image -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> torch.load
+---generative_fill -> inpaint_gemini -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> torch.load
+---run_training_async -> (ex)npcpy.ft.diff.train_diffusion -> torch.load
+---ml_predict -> pickle.load
+
+File Path: dataset/npcpy/npcpy/ml_funcs.py
+---cross_validate -> _get_model_instance -> _import_model_class -> importlib.import_module
+---fit_model -> _get_model_instance -> _import_model_class -> importlib.import_module
+---deserialize_model -> pickle.loads
+
+File Path: dataset/npcpy/npcpy/gen/image_gen.py
+---edit_image -> generate_image -> generate_image_diffusers -> (ex)npcpy.ft.diff.generate_image -> torch.load
+---edit_image -> generate_image -> generate_image_diffusers -> torch.load
+
+File Path: dataset/npcpy/npcpy/gen/world_gen.py
+---world_rollout -> world_step -> _step_diamond -> torch.load
+---diamond_step -> world_step -> _step_diamond -> torch.load
+---load_world_model -> load_diamond_model -> torch.load
+
+File Path: dataset/npcpy/npcpy/ft/diff.py
+---train_diffusion -> torch.load
+---generate_image -> torch.load
+There are 7 taint file out of 60 files in total
+Taint Chain Found in 11.67% of Files.
+run-time : 1.9891 s

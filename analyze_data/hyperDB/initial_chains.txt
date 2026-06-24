@@ -1,0 +1,6 @@
+
+File Path: dataset/hyperDB/hyperdb/hyperdb.py
+---HyperDB.load -> pickle.load
+There are 1 taint file out of 4 files in total
+Taint Chain Found in 25.00% of Files.
+run-time : 0.0207 s

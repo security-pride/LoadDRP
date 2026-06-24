@@ -1,0 +1,29 @@
+
+File Path: dataset/ai_data_science_team/ai_data_science_team/ml_agents/h2o_ml_agent.py
+---execute_h2o_code -> (ex)ai_data_science_team.templates.node_func_execute_agent_code_on_data -> exec
+
+File Path: dataset/ai_data_science_team/ai_data_science_team/templates/agent_templates.py
+---node_func_execute_agent_from_sql_connection -> exec
+---node_func_execute_agent_code_on_data -> exec
+
+File Path: dataset/ai_data_science_team/ai_data_science_team/tools/data_loader.py
+---load_directory -> auto_load_file -> load_pickle -> pandas.read_pickle
+---load_file -> auto_load_file -> load_pickle -> pandas.read_pickle
+
+File Path: dataset/ai_data_science_team/ai_data_science_team/agents/feature_engineering_agent.py
+---execute_feature_engineering_code -> (ex)ai_data_science_team.templates.node_func_execute_agent_code_on_data -> exec
+
+File Path: dataset/ai_data_science_team/ai_data_science_team/agents/data_visualization_agent.py
+---execute_data_visualization_code -> (ex)ai_data_science_team.templates.node_func_execute_agent_code_on_data -> exec
+
+File Path: dataset/ai_data_science_team/ai_data_science_team/agents/data_cleaning_agent.py
+---execute_data_cleaner_code -> (ex)ai_data_science_team.templates.node_func_execute_agent_code_on_data -> exec
+
+File Path: dataset/ai_data_science_team/ai_data_science_team/agents/sql_database_agent.py
+---execute_sql_database_code -> (ex)ai_data_science_team.templates.node_func_execute_agent_from_sql_connection -> exec
+
+File Path: dataset/ai_data_science_team/ai_data_science_team/agents/data_wrangling_agent.py
+---execute_data_wrangler_code -> (ex)ai_data_science_team.templates.node_func_execute_agent_code_on_data -> exec
+There are 8 taint file out of 43 files in total
+Taint Chain Found in 18.60% of Files.
+run-time : 0.4067 s

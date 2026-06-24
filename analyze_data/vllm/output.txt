@@ -1,0 +1,1518 @@
+nohup: ignoring input
+[31mError analyzing vllm/docs/mkdocs/hooks/generate_argparse.py: list index out of range[0m
+[31mError analyzing vllm/vllm/engine/arg_utils.py: list index out of range[0m
+[31mError analyzing vllm/vllm/spec_decode/spec_decode_worker.py: list index out of range[0m
+[31mError analyzing vllm/vllm/compilation/decorators.py: list index out of range[0m
+[31mError analyzing vllm/docs/mkdocs/hooks/generate_argparse.py: list index out of range[0m
+[31mError analyzing vllm/vllm/engine/arg_utils.py: list index out of range[0m
+[31mError analyzing vllm/vllm/spec_decode/spec_decode_worker.py: list index out of range[0m
+[31mError analyzing vllm/vllm/compilation/decorators.py: list index out of range[0m
+Taint Chain for vllm/setup.py:
+---cmake_build_ext.build_extensions -> cmake_build_ext.configure -> cmake_build_ext.compute_num_jobs -> _is_cuda -> _is_hpu -> subprocess.run
+---cmake_build_ext.build_extensions -> cmake_build_ext.compute_num_jobs -> _is_cuda -> _is_hpu -> subprocess.run
+---cmake_build_ext.build_extensions -> cmake_build_ext.configure -> _is_cuda -> _is_hpu -> subprocess.run
+---repackage_wheel.run -> _is_cuda -> _is_hpu -> subprocess.run
+---_build_custom_ops -> _is_cuda -> _is_hpu -> subprocess.run
+---get_vllm_version -> get_gaudi_sw_version -> subprocess.run
+---get_vllm_version -> _is_cuda -> _is_hpu -> subprocess.run
+---get_requirements -> _is_cuda -> _is_hpu -> subprocess.run
+---get_vllm_version -> _is_hpu -> subprocess.run
+---get_requirements -> _is_hpu -> subprocess.run
+Taint Chain for vllm/tools/enforce_regex_import.py:
+---main -> get_staged_python_files -> subprocess.run
+Taint Chain for vllm/csrc/moe/marlin_moe_wna16/generate_kernels.py:
+---generate_new_kernels -> jinja2.Template
+---remove_old_kernels -> subprocess.call
+Taint Chain for vllm/csrc/quantization/machete/generate.py:
+---create_template -> jinja2.Template
+Taint Chain for vllm/csrc/quantization/gptq_marlin/generate_kernels.py:
+---generate_new_kernels -> jinja2.Template
+---remove_old_kernels -> subprocess.call
+[31mError analyzing vllm/docs/mkdocs/hooks/generate_argparse.py: list index out of range[0m
+Taint Chain for vllm/vllm/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for vllm/vllm/config.py:
+---CompilationConfig.init_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---CompilationConfig.__post_init__ -> __import__
+Taint Chain for vllm/vllm/model_executor/model_loader/neuron.py:
+---NeuronCausalLM.load_weights -> importlib.import_module
+Taint Chain for vllm/vllm/model_executor/model_loader/neuronx_distributed.py:
+---NeuronSpeculationCausalLM.load_weights -> importlib.import_module
+---NeuronMllamaForCausalLM.load_weights -> importlib.import_module
+---NeuronCausalLM.load_weights -> importlib.import_module
+Taint Chain for vllm/vllm/model_executor/layers/pooler.py:
+---ClassifierPooler.__init__ -> [36m(ex)[0mvllm.transformers_utils.config.get_cross_encoder_activation_function -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/model_executor/models/adapters.py:
+---load_weights_using_from_2_way_softmax -> [36m(ex)[0mvllm.transformers_utils.tokenizer.get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+---load_weights_no_post_processing -> [36m(ex)[0mvllm.transformers_utils.tokenizer.get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+Taint Chain for vllm/vllm/model_executor/models/registry.py:
+---_LazyRegisteredModel.inspect_model_cls -> _LazyRegisteredModel.load_model_cls -> importlib.import_module
+---_LazyRegisteredModel.inspect_model_cls -> _run_in_subprocess -> subprocess.run
+---_LazyRegisteredModel.inspect_model_cls -> _run_in_subprocess -> pickle.load
+---_run -> pickle.loads
+Taint Chain for vllm/vllm/entrypoints/openai/api_server.py:
+---build_app -> importlib.import_module
+Taint Chain for vllm/vllm/entrypoints/openai/protocol.py:
+---ChatCompletionRequest.to_sampling_params -> get_logits_processors -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+[31mError analyzing vllm/vllm/engine/arg_utils.py: list index out of range[0m
+Taint Chain for vllm/vllm/engine/llm_engine.py:
+---LLMEngine.from_vllm_config -> LLMEngine.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/engine/multiprocessing/engine.py:
+---MQLLMEngine.start -> MQLLMEngine.run_engine_loop -> MQLLMEngine.handle_new_input -> cloudpickle.loads
+---MQLLMEngine.start -> MQLLMEngine.run_engine_loop -> MQLLMEngine.handle_new_input -> pickle.loads
+---MQLLMEngine._async_socket_engine_callback -> MQLLMEngine.handle_new_input -> cloudpickle.loads
+---MQLLMEngine._async_socket_engine_callback -> MQLLMEngine.handle_new_input -> pickle.loads
+---MQLLMEngine.start -> MQLLMEngine.run_startup_loop -> pickle.loads
+Taint Chain for vllm/vllm/spec_decode/smaller_tp_proposer_worker.py:
+---SmallerTpProposerWorker.init_device -> [36m(ex)[0mvllm.distributed.parallel_state.init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+[31mError analyzing vllm/vllm/spec_decode/spec_decode_worker.py: list index out of range[0m
+Taint Chain for vllm/vllm/spec_decode/multi_step_worker.py:
+---MultiStepWorker.__init__ -> [36m(ex)[0mvllm.worker.worker_base.DelegateWorkerBase.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/spec_decode/medusa_worker.py:
+---MedusaWorker.__init__ -> [36m(ex)[0mvllm.worker.worker_base.DelegateWorkerBase.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/v1/serial_utils.py:
+---MsgpackDecoder.ext_hook -> cloudpickle.loads
+---MsgpackDecoder.ext_hook -> pickle.loads
+Taint Chain for vllm/vllm/v1/engine/core.py:
+---EngineCore.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/v1/worker/gpu_model_runner.py:
+---GPUModelRunner.initialize_kv_cache -> GPUModelRunner.initialize_attn_backend -> [36m(ex)[0mvllm.attention.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/v1/worker/gpu_worker.py:
+---Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.kv_transfer.ensure_kv_transfer_initialized -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+---Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/v1/worker/tpu_worker.py:
+---TPUWorker.init_device -> TPUWorker._init_tpu_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---TPUWorker.init_device -> TPUWorker._init_tpu_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/v1/core/sched/scheduler.py:
+---Scheduler.__init__ -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+Taint Chain for vllm/vllm/v1/executor/multiproc_executor.py:
+---WorkerProc.worker_busy_loop -> cloudpickle.loads
+Taint Chain for vllm/vllm/transformers_utils/tokenizer.py:
+---get_lora_tokenizer -> get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+Taint Chain for vllm/vllm/transformers_utils/tokenizer_base.py:
+---TokenizerRegistry.get_tokenizer -> importlib.import_module
+Taint Chain for vllm/vllm/transformers_utils/tokenizer_group.py:
+---TokenizerGroup.encode -> TokenizerGroup.get_lora_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer.get_lora_tokenizer -> get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+---init_tokenizer_from_configs -> TokenizerGroup.__init__ -> [36m(ex)[0mvllm.transformers_utils.tokenizer.get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+Taint Chain for vllm/vllm/transformers_utils/config.py:
+---get_cross_encoder_activation_function -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/platforms/cuda.py:
+---CudaPlatformBase.get_attn_backend_cls -> [36m(ex)[0mvllm.attention.selector.supports_head_size -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/platforms/__init__.py:
+---__getattr__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/utils/__init__.py:
+---LazyLoader.__getattr__ -> LazyLoader._load -> importlib.import_module
+---LazyLoader.__dir__ -> LazyLoader._load -> importlib.import_module
+---PlaceholderModule.__getattr__ -> importlib.import_module
+---resolve_obj_by_qualname -> importlib.import_module
+---run_method -> cloudpickle.loads
+Taint Chain for vllm/vllm/worker/hpu_worker.py:
+---HPUWorker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---HPUWorker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/worker/worker.py:
+---Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.kv_transfer.ensure_kv_transfer_initialized -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+---Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/worker/hpu_model_runner.py:
+---HPUModelRunnerBase.__init__ -> [36m(ex)[0mvllm.attention.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/worker/model_runner.py:
+---GPUModelRunnerBase.__init__ -> [36m(ex)[0mvllm.attention.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/worker/neuron_worker.py:
+---NeuronWorker.init_device -> NeuronWorker.init_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---NeuronWorker.init_device -> NeuronWorker.init_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/worker/cache_engine.py:
+---CacheEngine.__init__ -> [36m(ex)[0mvllm.attention.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/worker/worker_base.py:
+---WorkerWrapperBase.init_worker -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---DelegateWorkerBase.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---WorkerWrapperBase.execute_method -> [36m(ex)[0mvllm.utils.run_method -> cloudpickle.loads
+---WorkerWrapperBase.init_worker -> cloudpickle.loads
+Taint Chain for vllm/vllm/executor/uniproc_executor.py:
+---UniProcExecutor._init_executor -> UniProcExecutor.collective_rpc -> [36m(ex)[0mvllm.utils.run_method -> cloudpickle.loads
+Taint Chain for vllm/vllm/executor/mp_distributed_executor.py:
+---MultiprocessingDistributedExecutor._init_executor -> MultiprocessingDistributedExecutor._run_workers -> [36m(ex)[0mvllm.utils.run_method -> cloudpickle.loads
+Taint Chain for vllm/vllm/executor/multiproc_worker_utils.py:
+---_run_worker_process -> [36m(ex)[0mvllm.utils.run_method -> cloudpickle.loads
+Taint Chain for vllm/vllm/compilation/backends.py:
+---PiecewiseCompileInterpreter.call_module -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+[31mError analyzing vllm/vllm/compilation/decorators.py: list index out of range[0m
+Taint Chain for vllm/vllm/attention/layer.py:
+---MultiHeadAttention.__init__ -> [36m(ex)[0mvllm.attention.selector.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/attention/selector.py:
+---get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---supports_head_size -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/distributed/utils.py:
+---StatelessProcessGroup.all_gather_obj -> StatelessProcessGroup.broadcast_obj -> pickle.loads
+---StatelessProcessGroup.barrier -> StatelessProcessGroup.broadcast_obj -> pickle.loads
+---StatelessProcessGroup.recv_obj -> pickle.loads
+Taint Chain for vllm/vllm/distributed/parallel_state.py:
+---ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+---GroupCoordinator.recv_tensor_dict -> GroupCoordinator.recv_object -> pickle.loads
+Taint Chain for vllm/vllm/distributed/kv_transfer/kv_transfer_state.py:
+---ensure_kv_transfer_initialized -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+Taint Chain for vllm/vllm/distributed/kv_transfer/kv_connector/factory.py:
+---KVConnectorFactory.create_connector_v1 -> importlib.import_module
+---KVConnectorFactory.loader -> importlib.import_module
+Taint Chain for vllm/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py:
+---MultiConnector.__init__ -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+Taint Chain for vllm/vllm/distributed/kv_transfer/kv_connector/v1/nixl_connector.py:
+---NixlConnector.__init__ -> NixlConnectorWorker.__init__ -> [36m(ex)[0mvllm.attention.selector.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/distributed/device_communicators/custom_all_reduce.py:
+---CustomAllreduce.__init__ -> _can_p2p -> [36m(ex)[0mvllm.distributed.device_communicators.custom_all_reduce_utils.gpu_p2p_access_check -> subprocess.run
+---CustomAllreduce.__init__ -> _can_p2p -> [36m(ex)[0mvllm.distributed.device_communicators.custom_all_reduce_utils.gpu_p2p_access_check -> pickle.load
+Taint Chain for vllm/vllm/distributed/device_communicators/custom_all_reduce_utils.py:
+---gpu_p2p_access_check -> subprocess.run
+---gpu_p2p_access_check -> pickle.load
+Taint Chain for vllm/vllm/distributed/device_communicators/shm_broadcast.py:
+---MessageQueue.broadcast_object -> MessageQueue.dequeue -> MessageQueue.recv -> pickle.loads
+---MessageQueue.broadcast_object -> MessageQueue.dequeue -> pickle.loads
+Taint Chain for vllm/vllm/lora/models.py:
+---LoRAModelManager.__init__ -> [36m(ex)[0mvllm.lora.punica_wrapper.get_punica_wrapper -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Taint Chain for vllm/vllm/lora/punica_wrapper/punica_selector.py:
+---get_punica_wrapper -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+There are 57 taint file out of 861 files in total
+Taint Chain Found in 6.62% of Files.
+run-time : 50.2343 s
+Updated .pyre_configuration with source_directories: vllm
+--------------------------------------------------------------
+vllm/setup.py
+cmake_build_ext.build_extensions -> cmake_build_ext.configure -> cmake_build_ext.compute_num_jobs -> _is_cuda -> _is_hpu -> subprocess.run
+Analyzing function: cmake_build_ext.build_extensions
+--------------------------------------------------------------
+vllm/setup.py
+cmake_build_ext.build_extensions -> cmake_build_ext.compute_num_jobs -> _is_cuda -> _is_hpu -> subprocess.run
+Analyzing function: cmake_build_ext.build_extensions
+--------------------------------------------------------------
+vllm/setup.py
+cmake_build_ext.build_extensions -> cmake_build_ext.configure -> _is_cuda -> _is_hpu -> subprocess.run
+Analyzing function: cmake_build_ext.build_extensions
+--------------------------------------------------------------
+vllm/setup.py
+repackage_wheel.run -> _is_cuda -> _is_hpu -> subprocess.run
+Analyzing function: repackage_wheel.run
+Extracts libraries and other files from an existing wheel.
+Function parameters: ['self']
+```json
+{
+    "函数名": "run",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从远程URL（`wheel_location`）下载一个wheel文件，并解压其中的内容。由于wheel文件可能包含恶意代码（如`.so`或`.py`文件），且下载的URL可以来自不可信的来源（如环境变量或动态生成的URL），这可能导致远程代码执行（RCE）。因此，根据防御性设计原则，此函数应被视为潜在的LoadRCE漏洞的Source。"
+}
+```
+def setup.repackage_wheel.run(self: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/setup.py
+_build_custom_ops -> _is_cuda -> _is_hpu -> subprocess.run
+Analyzing function: _build_custom_ops
+--------------------------------------------------------------
+vllm/setup.py
+get_vllm_version -> get_gaudi_sw_version -> subprocess.run
+Analyzing function: get_vllm_version
+Returns the driver version.
+--------------------------------------------------------------
+vllm/setup.py
+get_vllm_version -> _is_cuda -> _is_hpu -> subprocess.run
+Analyzing function: get_vllm_version
+--------------------------------------------------------------
+vllm/setup.py
+get_requirements -> _is_cuda -> _is_hpu -> subprocess.run
+Analyzing function: get_requirements
+Get Python package dependencies from requirements.txt.
+--------------------------------------------------------------
+vllm/setup.py
+get_vllm_version -> _is_hpu -> subprocess.run
+Analyzing function: get_vllm_version
+--------------------------------------------------------------
+vllm/setup.py
+get_requirements -> _is_hpu -> subprocess.run
+Analyzing function: get_requirements
+Get Python package dependencies from requirements.txt.
+--------------------------------------------------------------
+vllm/tools/enforce_regex_import.py
+main -> get_staged_python_files -> subprocess.run
+Analyzing function: main
+--------------------------------------------------------------
+vllm/csrc/moe/marlin_moe_wna16/generate_kernels.py
+generate_new_kernels -> jinja2.Template
+Analyzing function: generate_new_kernels
+--------------------------------------------------------------
+vllm/csrc/moe/marlin_moe_wna16/generate_kernels.py
+remove_old_kernels -> subprocess.call
+Analyzing function: remove_old_kernels
+--------------------------------------------------------------
+vllm/csrc/quantization/machete/generate.py
+create_template -> jinja2.Template
+Analyzing function: create_template
+--------------------------------------------------------------
+vllm/csrc/quantization/gptq_marlin/generate_kernels.py
+generate_new_kernels -> jinja2.Template
+Analyzing function: generate_new_kernels
+--------------------------------------------------------------
+vllm/csrc/quantization/gptq_marlin/generate_kernels.py
+remove_old_kernels -> subprocess.call
+Analyzing function: remove_old_kernels
+--------------------------------------------------------------
+vllm/vllm/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+vllm/vllm/config.py
+CompilationConfig.init_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: CompilationConfig.init_backend
+Configuration for compilation. It has three parts:
+
+- Top-level Compilation control:
+    - [`level`][vllm.config.CompilationConfig.level]
+    - [`debug_dump_path`][vllm.config.CompilationConfig.debug_dump_path]
+    - [`cache_dir`][vllm.config.CompilationConfig.cache_dir]
+    - [`backend`][vllm.config.CompilationConfig.backend]
+    - [`custom_ops`][vllm.config.CompilationConfig.custom_ops]
+    - [`splitting_ops`][vllm.config.CompilationConfig.splitting_ops]
+- CudaGraph capture:
+    - [`use_cudagraph`][vllm.config.CompilationConfig.use_cudagraph]
+    - [`cudagraph_capture_sizes`]
+    [vllm.config.CompilationConfig.cudagraph_capture_sizes]
+    - [`cudagraph_num_of_warmups`]
+    [vllm.config.CompilationConfig.cudagraph_num_of_warmups]
+    - [`cudagraph_copy_inputs`]
+    [vllm.config.CompilationConfig.cudagraph_copy_inputs]
+    - [`full_cuda_graph`][vllm.config.CompilationConfig.full_cuda_graph]
+- Inductor compilation:
+    - [`use_inductor`][vllm.config.CompilationConfig.use_inductor]
+    - [`compile_sizes`][vllm.config.CompilationConfig.compile_sizes]
+    - [`inductor_compile_config`]
+    [vllm.config.CompilationConfig.inductor_compile_config]
+    - [`inductor_passes`][vllm.config.CompilationConfig.inductor_passes]
+    - custom inductor passes
+
+Why we have different sizes for cudagraph and inductor:
+- cudagraph: a cudagraph captured for a specific size can only be used
+    for the same size. We need to capture all the sizes we want to use.
+- inductor: a graph compiled by inductor for a general shape can be used
+    for different sizes. Inductor can also compile for specific sizes,
+    where it can have more information to optimize the graph with fully
+    static shapes. However, we find the general shape compilation is
+    sufficient for most cases. It might be beneficial to compile for
+    certain small batchsizes, where inductor is good at optimizing.
+Function parameters: ['self', 'vllm_config']
+```json
+{
+    "函数名": "init_backend",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化后端配置，涉及动态编译级别的判断和后端选择，但并未直接或间接从本地或远程加载外部数据（如模型、数据集或配置文件）。其行为完全基于输入的配置参数，不涉及不可信的远程数据交互或触发后续危险操作（如反序列化）。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/config.py
+CompilationConfig.__post_init__ -> __import__
+Analyzing function: CompilationConfig.__post_init__
+Configuration for compilation. It has three parts:
+
+- Top-level Compilation control:
+    - [`level`][vllm.config.CompilationConfig.level]
+    - [`debug_dump_path`][vllm.config.CompilationConfig.debug_dump_path]
+    - [`cache_dir`][vllm.config.CompilationConfig.cache_dir]
+    - [`backend`][vllm.config.CompilationConfig.backend]
+    - [`custom_ops`][vllm.config.CompilationConfig.custom_ops]
+    - [`splitting_ops`][vllm.config.CompilationConfig.splitting_ops]
+- CudaGraph capture:
+    - [`use_cudagraph`][vllm.config.CompilationConfig.use_cudagraph]
+    - [`cudagraph_capture_sizes`]
+    [vllm.config.CompilationConfig.cudagraph_capture_sizes]
+    - [`cudagraph_num_of_warmups`]
+    [vllm.config.CompilationConfig.cudagraph_num_of_warmups]
+    - [`cudagraph_copy_inputs`]
+    [vllm.config.CompilationConfig.cudagraph_copy_inputs]
+    - [`full_cuda_graph`][vllm.config.CompilationConfig.full_cuda_graph]
+- Inductor compilation:
+    - [`use_inductor`][vllm.config.CompilationConfig.use_inductor]
+    - [`compile_sizes`][vllm.config.CompilationConfig.compile_sizes]
+    - [`inductor_compile_config`]
+    [vllm.config.CompilationConfig.inductor_compile_config]
+    - [`inductor_passes`][vllm.config.CompilationConfig.inductor_passes]
+    - custom inductor passes
+
+Why we have different sizes for cudagraph and inductor:
+- cudagraph: a cudagraph captured for a specific size can only be used
+    for the same size. We need to capture all the sizes we want to use.
+- inductor: a graph compiled by inductor for a general shape can be used
+    for different sizes. Inductor can also compile for specific sizes,
+    where it can have more information to optimize the graph with fully
+    static shapes. However, we find the general shape compilation is
+    sufficient for most cases. It might be beneficial to compile for
+    certain small batchsizes, where inductor is good at optimizing.
+Function parameters: ['self']
+```json
+{
+    "函数名": "__post_init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于配置编译过程中的参数验证和初始化，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。函数的行为集中在参数检查和动态导入模块的功能上，但并未直接与不可信的远程数据交互或触发后续危险操作（如反序列化）。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/model_executor/model_loader/neuron.py
+NeuronCausalLM.load_weights -> importlib.import_module
+Analyzing function: NeuronCausalLM.load_weights
+--------------------------------------------------------------
+vllm/vllm/model_executor/model_loader/neuronx_distributed.py
+NeuronSpeculationCausalLM.load_weights -> importlib.import_module
+Analyzing function: NeuronSpeculationCausalLM.load_weights
+A Neuron-optimized causal language model with speculative decoding.
+Function parameters: ['self', 'model_name_or_path', 'draft_model_name_or_path', '**kwargs']
+```json
+{
+    "函数名": "load_weights",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受 `model_name_or_path` 和 `draft_model_name_or_path` 作为输入参数，这些参数可以是本地路径或远程模型名称（如 Hugging Face Hub 中的模型名称）。函数内部调用了 `AutoModelForCausalLM.from_pretrained` 方法，该方法会从远程仓库下载模型权重。此外，函数还涉及对本地路径的处理和动态加载模型的行为，符合 `remote_model` 和 `local_path` 分类标准。因此，该函数可能成为 LoadRCE 漏洞的潜在 Source。"
+}
+```
+def vllm.model_executor.model_loader.neuronx_distributed.NeuronSpeculationCausalLM.load_weights(self: TaintSource[UserControlled], model_name_or_path: TaintSource[UserControlled], draft_model_name_or_path: TaintSource[UserControlled], **kwargs: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/model_executor/model_loader/neuronx_distributed.py
+NeuronMllamaForCausalLM.load_weights -> importlib.import_module
+Analyzing function: NeuronMllamaForCausalLM.load_weights
+--------------------------------------------------------------
+vllm/vllm/model_executor/model_loader/neuronx_distributed.py
+NeuronCausalLM.load_weights -> importlib.import_module
+Analyzing function: NeuronCausalLM.load_weights
+--------------------------------------------------------------
+vllm/vllm/model_executor/layers/pooler.py
+ClassifierPooler.__init__ -> [36m(ex)[0mvllm.transformers_utils.config.get_cross_encoder_activation_function -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: ClassifierPooler.__init__
+A pooling layer for classification tasks.
+
+This layer does the following:
+1. Applies a classification layer to the hidden states.
+2. Optionally applies a pooler layer.
+3. Applies an activation function to the output. In the case of
+   classification models it is either sigmoid or softmax. In the
+   case of scoring models, the same behavior is configuration
+   dependent, as in the sentence-transformers library.
+Function parameters: ['self', 'config', 'classifier', 'pooler']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是一个初始化函数，主要用于配置分类任务中的池化层和激活函数。它接受一个 `ModelConfig` 对象和一个分类器模块作为输入，但没有涉及从本地或远程加载外部数据的行为。虽然 `config.hf_config` 可能与远程配置相关，但函数本身并未直接触发任何数据加载或远程交互操作。因此，不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/model_executor/models/adapters.py
+load_weights_using_from_2_way_softmax -> [36m(ex)[0mvllm.transformers_utils.tokenizer.get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+Analyzing function: load_weights_using_from_2_way_softmax
+--------------------------------------------------------------
+vllm/vllm/model_executor/models/adapters.py
+load_weights_no_post_processing -> [36m(ex)[0mvllm.transformers_utils.tokenizer.get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+Analyzing function: load_weights_no_post_processing
+--------------------------------------------------------------
+vllm/vllm/model_executor/models/registry.py
+_LazyRegisteredModel.inspect_model_cls -> _LazyRegisteredModel.load_model_cls -> importlib.import_module
+Analyzing function: _LazyRegisteredModel.inspect_model_cls
+Represents a model that has not been imported in the main process.
+Function parameters: ['self']
+```json
+{
+    "函数名": "inspect_model_cls",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是在子进程中加载模型类并返回模型信息，但并未直接涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。它调用的`load_model_cls`方法可能是一个关键点，但根据提供的代码片段，无法确认`load_model_cls`是否涉及外部数据加载。因此，在当前信息下，不能将其归类为LoadRCE的Source。"
+}
+```
+Represents a model that has not been imported in the main process.
+Function parameters: ['self']
+```json
+{
+    "函数名": "load_model_cls",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅通过 `importlib.import_module` 动态导入模块，并通过 `getattr` 获取模块中的类。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也不与任何远程服务交互。因此，不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/model_executor/models/registry.py
+_LazyRegisteredModel.inspect_model_cls -> _run_in_subprocess -> subprocess.run
+Analyzing function: _LazyRegisteredModel.inspect_model_cls
+--------------------------------------------------------------
+vllm/vllm/model_executor/models/registry.py
+_LazyRegisteredModel.inspect_model_cls -> _run_in_subprocess -> pickle.load
+Analyzing function: _LazyRegisteredModel.inspect_model_cls
+--------------------------------------------------------------
+vllm/vllm/model_executor/models/registry.py
+_run -> pickle.loads
+Analyzing function: _run
+--------------------------------------------------------------
+vllm/vllm/entrypoints/openai/api_server.py
+build_app -> importlib.import_module
+Analyzing function: build_app
+--------------------------------------------------------------
+vllm/vllm/entrypoints/openai/protocol.py
+ChatCompletionRequest.to_sampling_params -> get_logits_processors -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: ChatCompletionRequest.to_sampling_params
+--------------------------------------------------------------
+vllm/vllm/engine/llm_engine.py
+LLMEngine.from_vllm_config -> LLMEngine.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: LLMEngine.from_vllm_config
+An LLM engine that receives requests and generates texts.
+
+This is the main class for the vLLM engine. It receives requests
+from clients and generates texts from the LLM. It includes a tokenizer, a
+language model (possibly distributed across multiple GPUs), and GPU memory
+space allocated for intermediate states (aka KV cache). This class utilizes
+iteration-level scheduling and efficient memory management to maximize the
+serving throughput.
+
+The [`LLM`][vllm.LLM] class wraps this class for offline batched inference
+and the [`AsyncLLMEngine`][vllm.engine.async_llm_engine.AsyncLLMEngine]
+class wraps this class for online serving.
+
+The config arguments are derived from [`EngineArgs`][vllm.EngineArgs].
+
+Args:
+    vllm_config: The configuration for initializing and running vLLM.
+    executor_class: The model executor class for managing distributed
+        execution.
+    log_stats: Whether to log statistics.
+    usage_context: Specified entry point, used for usage info collection.
+Function parameters: ['cls', 'vllm_config', 'usage_context', 'stat_loggers', 'disable_log_stats']
+```json
+{
+    "函数名": "from_vllm_config",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据给定的配置初始化vLLM引擎，并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。函数的参数和逻辑表明它仅用于内部配置和初始化，不直接与外部数据交互。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+An LLM engine that receives requests and generates texts.
+
+This is the main class for the vLLM engine. It receives requests
+from clients and generates texts from the LLM. It includes a tokenizer, a
+language model (possibly distributed across multiple GPUs), and GPU memory
+space allocated for intermediate states (aka KV cache). This class utilizes
+iteration-level scheduling and efficient memory management to maximize the
+serving throughput.
+
+The [`LLM`][vllm.LLM] class wraps this class for offline batched inference
+and the [`AsyncLLMEngine`][vllm.engine.async_llm_engine.AsyncLLMEngine]
+class wraps this class for online serving.
+
+The config arguments are derived from [`EngineArgs`][vllm.EngineArgs].
+
+Args:
+    vllm_config: The configuration for initializing and running vLLM.
+    executor_class: The model executor class for managing distributed
+        execution.
+    log_stats: Whether to log statistics.
+    usage_context: Specified entry point, used for usage info collection.
+Function parameters: ['self', 'vllm_config', 'executor_class', 'log_stats', 'usage_context', 'stat_loggers', 'mm_registry', 'use_cached_outputs']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是vLLM引擎的初始化函数，主要职责是配置引擎参数和初始化内部组件（如tokenizer、模型执行器等）。虽然它接收一个`vllm_config`参数，但该参数主要用于配置引擎行为，而不是直接加载外部数据或模型。函数内部没有涉及从远程或本地加载模型权重、数据集或配置文件的操作，也没有调用任何可能导致RCE的第三方库函数。因此，根据提供的分类标准，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/engine/multiprocessing/engine.py
+MQLLMEngine.start -> MQLLMEngine.run_engine_loop -> MQLLMEngine.handle_new_input -> cloudpickle.loads
+Analyzing function: MQLLMEngine.start
+A multiprocessing wrapper for
+[`LLMEngine`][vllm.engine.llm_engine.LLMEngine].
+
+This class is used to wrap the
+[`LLMEngine`][vllm.engine.llm_engine.LLMEngine] class to enable use
+in concurrnet manner. It runs a background loop and uses zeromq to
+receive new requests and stream outputs incrementally via ipc.
+
+The [`LLMEngine`][vllm.engine.llm_engine.LLMEngine] generate or encode
+process is kicked off when a new RPCProcessRequest is received by the
+input_socket.
+
+The self.engine_loop checks the input_socket for new requests,
+adds them to the LLMEngine if there are any, calls the internal
+[`LLMEngine.step()`][vllm.engine.llm_engine.LLMEngine.step], and sends
+the RequestOutputs back over the output_socket.
+
+If use_async_sockets is set, the logic associated with reading new
+requests from the socket and sending data to the socket is passed
+as a callback to the llm_engine, which calls the logic asynchronously
+such that the IPC can be overlapped with the GPU.
+
+Args:
+    ipc_path: Base path for zeromq interprocess messaging
+    use_async_sockets: Whether to make send/recv async with GPU
+    log_requests: Whether to log the requests.
+    *args: Arguments for [`LLMEngine`][vllm.engine.llm_engine.LLMEngine].
+    **kwargs: Arguments for [`LLMEngine`][vllm.engine.llm_engine.LLMEngine].
+Function parameters: ['self']
+```json
+{
+    "函数名": "start",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是一个多进程包装器，用于在并发环境中运行LLMEngine。它主要处理通过zeromq接收请求和流式输出，不涉及从本地或远程加载模型、数据集或配置文件的行为。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+Core busy loop of the LLMEngine.
+Function parameters: ['self']
+```json
+{
+    "函数名": "run_engine_loop",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是LLMEngine的核心循环逻辑，主要负责处理请求和输出结果，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。函数的行为集中在请求处理和日志记录，不符合可疑Source分类标准中的任何一条。"
+}
+```
+Handle new input from the socket
+Function parameters: ['self']
+```json
+{
+    "函数名": "handle_new_input",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过套接字接收外部数据，并使用`pickle.loads`和`cloudpickle.loads`反序列化数据。反序列化操作可能导致远程代码执行（RCE），尤其是在处理不可信数据时。因此，该函数符合LoadRCE漏洞的source定义。"
+}
+```
+def vllm.engine.multiprocessing.engine.MQLLMEngine.handle_new_input(self: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/engine/multiprocessing/engine.py
+MQLLMEngine.start -> MQLLMEngine.run_engine_loop -> MQLLMEngine.handle_new_input -> pickle.loads
+Analyzing function: MQLLMEngine.start
+--------------------------------------------------------------
+vllm/vllm/engine/multiprocessing/engine.py
+MQLLMEngine._async_socket_engine_callback -> MQLLMEngine.handle_new_input -> cloudpickle.loads
+Analyzing function: MQLLMEngine._async_socket_engine_callback
+Callback used by engine to make socket handling async with GPU.
+Function parameters: ['self', 'request_outputs']
+```json
+{
+    "函数名": "_async_socket_engine_callback",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的用途是处理异步GPU操作的socket回调，不涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也不涉及任何可能导致反序列化或其他危险操作的数据交互。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/engine/multiprocessing/engine.py
+MQLLMEngine._async_socket_engine_callback -> MQLLMEngine.handle_new_input -> pickle.loads
+Analyzing function: MQLLMEngine._async_socket_engine_callback
+--------------------------------------------------------------
+vllm/vllm/engine/multiprocessing/engine.py
+MQLLMEngine.start -> MQLLMEngine.run_startup_loop -> pickle.loads
+Analyzing function: MQLLMEngine.start
+--------------------------------------------------------------
+vllm/vllm/spec_decode/smaller_tp_proposer_worker.py
+SmallerTpProposerWorker.init_device -> [36m(ex)[0mvllm.distributed.parallel_state.init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: SmallerTpProposerWorker.init_device
+Class which allows a speculative draft model to run with smaller tensor
+parallel degree than target model.
+This reduces the communication overhead of small draft models.
+
+To implement this feature, this class differs behavior based on is_dummy
+flag, where dummy means worker that does not participate draft generation.
+Participating workers use a smaller tp group by patching vLLM's tensor
+parallel group temporarily during forward passes of draft models.
+Function parameters: ['self']
+```json
+{
+    "函数名": "init_device",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据工作节点的状态（是否为dummy节点）来初始化设备，并调整tensor并行组。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也不涉及与远程服务器或API的交互。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/spec_decode/multi_step_worker.py
+MultiStepWorker.__init__ -> [36m(ex)[0mvllm.worker.worker_base.DelegateWorkerBase.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: MultiStepWorker.__init__
+The MultiStepWorker is equivalent to a Worker except that it allows
+multiple forward passes in a single call, assuming the scheduler has
+allocated enough space to store the additional KV. This reduces overhead
+by invoking the scheduler less.
+
+The MultiStepWorker does not support cache swap operations, or beam search.
+Cache swap operations do not require large modifications. On the other hand,
+beam search requires memory allocations during sequence forks and thus
+requires more thought for MultiStepWorker support.
+Function parameters: ['self', '*args', '**kwargs']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是初始化函数，仅调用了父类的初始化方法并设置了一个内部属性，没有涉及从本地或远程加载数据的行为，也不涉及任何外部数据交互。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/spec_decode/medusa_worker.py
+MedusaWorker.__init__ -> [36m(ex)[0mvllm.worker.worker_base.DelegateWorkerBase.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: MedusaWorker.__init__
+Worker for Medusa.
+    
+Function parameters: ['self', '*args', '**kwargs']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅初始化了一个 Worker 实例，并设置了 `_proposer` 属性为 `Top1Proposer`。从代码中看不出任何与加载外部数据（本地或远程）相关的操作，也没有调用任何可能涉及远程数据交互的第三方库函数。因此，它不符合 LoadRCE 漏洞的 Source 分类标准。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/v1/serial_utils.py
+MsgpackDecoder.ext_hook -> cloudpickle.loads
+Analyzing function: MsgpackDecoder.ext_hook
+Decoder with custom torch tensor and numpy array serialization.
+
+Note that unlike vanilla `msgspec` Decoders, this interface is generally
+not thread-safe when encoding tensors / numpy arrays.
+Function parameters: ['self', 'code', 'data']
+```json
+{
+    "函数名": "ext_hook",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pickle.loads` 和 `cloudpickle.loads` 反序列化外部传入的数据 (`memoryview`)。如果 `envs.VLLM_ALLOW_INSECURE_SERIALIZATION` 为真，且数据来自不可信的远程或本地源，可能触发反序列化漏洞（RCE）。根据防御性设计原则，即使需要环境变量允许，也应视为潜在 Source。"
+}
+```
+def vllm.v1.serial_utils.MsgpackDecoder.ext_hook(self: TaintSource[UserControlled], code: TaintSource[UserControlled], data: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/v1/serial_utils.py
+MsgpackDecoder.ext_hook -> pickle.loads
+Analyzing function: MsgpackDecoder.ext_hook
+--------------------------------------------------------------
+vllm/vllm/v1/engine/core.py
+EngineCore.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: EngineCore.__init__
+Inner loop of vLLM's Engine.
+Function parameters: ['self', 'vllm_config', 'executor_class', 'log_stats', 'executor_fail_callback']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是vLLM引擎的初始化函数，主要职责是配置和初始化内部组件（如调度器、缓存等），并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/v1/worker/gpu_model_runner.py
+GPUModelRunner.initialize_kv_cache -> GPUModelRunner.initialize_attn_backend -> [36m(ex)[0mvllm.attention.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: GPUModelRunner.initialize_kv_cache
+Initialize KV cache based on `kv_cache_config`.
+Args:
+    kv_cache_config: Configuration for the KV cache, including the KV
+    cache size of each layer
+Function parameters: ['self', 'kv_cache_config']
+```json
+{
+    "函数名": "initialize_kv_cache",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅用于初始化KV缓存，其参数`kv_cache_config`是配置信息，并未涉及从本地或远程加载外部数据（如模型、数据集、模板或配置文件）。函数的行为仅限于内部操作，不涉及与不可信数据的交互或触发后续危险操作（如反序列化）。"
+}
+```
+Initialize the attention backends and attention metadata builders.
+Function parameters: ['self', 'kv_cache_config']
+```json
+{
+    "函数名": "initialize_attn_backend",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化注意力后端和注意力元数据构建器，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。函数的输入参数 `kv_cache_config` 是一个配置对象，用于定义缓存的行为，但不涉及外部数据的获取或加载。因此，该函数不符合 LoadRCE 漏洞的 Source 分类标准。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/v1/worker/gpu_worker.py
+Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: Worker.init_device
+Initialize the distributed environment.
+Function parameters: ['vllm_config', 'rank', 'distributed_init_method', 'local_rank', 'backend']
+```json
+{
+    "函数名": "init_worker_distributed_environment",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化分布式环境，涉及设置并行配置、初始化分布式环境以及确保模型并行和KV传输的初始化。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也没有调用任何第三方库函数来下载或获取远程数据。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/v1/worker/gpu_worker.py
+Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.kv_transfer.ensure_kv_transfer_initialized -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+Analyzing function: Worker.init_device
+--------------------------------------------------------------
+vllm/vllm/v1/worker/gpu_worker.py
+Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: Worker.init_device
+--------------------------------------------------------------
+vllm/vllm/v1/worker/tpu_worker.py
+TPUWorker.init_device -> TPUWorker._init_tpu_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: TPUWorker.init_device
+Initialize the distributed environment.
+Function parameters: ['self', 'parallel_config', 'rank', 'distributed_init_method', 'local_rank']
+```json
+{
+    "函数名": "_init_tpu_worker_distributed_environment",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化分布式环境，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。它仅处理分布式环境的配置和初始化，不满足LoadRCE漏洞的Source定义中的任何一条标准。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/v1/worker/tpu_worker.py
+TPUWorker.init_device -> TPUWorker._init_tpu_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: TPUWorker.init_device
+--------------------------------------------------------------
+vllm/vllm/v1/core/sched/scheduler.py
+Scheduler.__init__ -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+Analyzing function: Scheduler.__init__
+--------------------------------------------------------------
+vllm/vllm/v1/executor/multiproc_executor.py
+WorkerProc.worker_busy_loop -> cloudpickle.loads
+Analyzing function: WorkerProc.worker_busy_loop
+Main busy loop for Multiprocessing Workers
+Function parameters: ['self']
+```json
+{
+    "函数名": "worker_busy_loop",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于多进程工作线程的繁忙循环，处理来自消息队列的任务。虽然它使用了`cloudpickle.loads`来反序列化方法，但并未直接涉及从本地或远程加载模型、数据集或配置文件等外部数据。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/transformers_utils/tokenizer.py
+get_lora_tokenizer -> get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+Analyzing function: get_lora_tokenizer
+Gets a tokenizer for the given model name via HuggingFace or ModelScope.
+    
+Function parameters: ['tokenizer_name', '*args', 'tokenizer_mode', 'trust_remote_code', 'revision', 'download_dir', '**kwargs']
+```json
+{
+    "函数名": "get_tokenizer",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持从HuggingFace或ModelScope获取tokenizer，涉及远程数据交互（如通过snapshot_download下载模型或tokenizer）。此外，函数参数中明确包含trust_remote_code选项，允许执行远程代码，这可能导致RCE漏洞。因此，根据防御性设计原则和可疑Source分类标准中的remote_model和hub_config_dependent类别，该函数应被视为潜在的LoadRCE漏洞的Source。"
+}
+```
+def vllm.transformers_utils.tokenizer.get_tokenizer(tokenizer_name: TaintSource[UserControlled], *args: TaintSource[UserControlled], tokenizer_mode: TaintSource[UserControlled], trust_remote_code: TaintSource[UserControlled], revision: TaintSource[UserControlled], download_dir: TaintSource[UserControlled], **kwargs: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/transformers_utils/tokenizer_base.py
+TokenizerRegistry.get_tokenizer -> importlib.import_module
+Analyzing function: TokenizerRegistry.get_tokenizer
+--------------------------------------------------------------
+vllm/vllm/transformers_utils/tokenizer_group.py
+TokenizerGroup.encode -> TokenizerGroup.get_lora_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer.get_lora_tokenizer -> get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+Analyzing function: TokenizerGroup.encode
+A group of tokenizers that can be used for LoRA adapters.
+Function parameters: ['self', 'prompt', 'max_length', 'truncation', 'lora_request', 'add_special_tokens']
+```json
+{
+    "函数名": "encode",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是对输入的提示词进行编码，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。虽然函数内部调用了 `get_lora_tokenizer` 方法，但文档中并未提及该方法会从远程或本地加载数据。因此，根据提供的分类标准，该函数不符合任何可疑 Source 分类。"
+}
+```
+A group of tokenizers that can be used for LoRA adapters.
+Function parameters: ['self', 'lora_request']
+```json
+{
+    "函数名": "get_lora_tokenizer",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据输入的LoRA请求返回对应的tokenizer。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也不直接调用任何第三方库函数从Hub下载数据。函数的输入是一个LoRARequest对象，而输出是基于该请求的tokenizer，没有明显的远程数据交互行为。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/transformers_utils/tokenizer_group.py
+init_tokenizer_from_configs -> TokenizerGroup.__init__ -> [36m(ex)[0mvllm.transformers_utils.tokenizer.get_tokenizer -> [36m(ex)[0mvllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+Analyzing function: init_tokenizer_from_configs
+A group of tokenizers that can be used for LoRA adapters.
+Function parameters: ['self', 'tokenizer_id', 'enable_lora', 'max_num_seqs', 'max_input_length', '**tokenizer_config']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过调用 `get_tokenizer` 方法加载一个 tokenizer，而 `tokenizer_id` 参数可能指向远程模型仓库（如 Hugging Face Hub）的标识符。根据标准2（remote_model），如果 `get_tokenizer` 内部涉及从远程仓库下载模型或配置，则此函数应视为潜在的 LoadRCE Source。此外，`tokenizer_config` 参数可能包含动态配置，进一步影响加载行为。"
+}
+```
+def vllm.transformers_utils.tokenizer_group.TokenizerGroup.__init__(self: TaintSource[UserControlled], tokenizer_id: TaintSource[UserControlled], enable_lora: TaintSource[UserControlled], max_num_seqs: TaintSource[UserControlled], max_input_length: TaintSource[UserControlled], **tokenizer_config: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/transformers_utils/config.py
+get_cross_encoder_activation_function -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: get_cross_encoder_activation_function
+--------------------------------------------------------------
+vllm/vllm/platforms/cuda.py
+CudaPlatformBase.get_attn_backend_cls -> [36m(ex)[0mvllm.attention.selector.supports_head_size -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: CudaPlatformBase.get_attn_backend_cls
+--------------------------------------------------------------
+vllm/vllm/platforms/__init__.py
+__getattr__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+vllm/vllm/utils/__init__.py
+LazyLoader.__getattr__ -> LazyLoader._load -> importlib.import_module
+Analyzing function: LazyLoader.__getattr__
+LazyLoader module borrowed from Tensorflow
+https://github.com/tensorflow/tensorflow/blob/main/tensorflow/python/util/lazy_loader.py
+with a addition of "module caching".
+
+Lazily import a module, mainly to avoid pulling in large dependencies.
+Modules such as `xgrammar` might do additional side effects, so we
+only want to use this when it is needed, delaying all eager effects
+Function parameters: ['self', 'item']
+```json
+{
+    "函数名": "__getattr__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是延迟加载模块，以避免引入大型依赖项。它并不直接涉及从本地或远程加载模型、数据集或配置文件，也不涉及远程数据交互或模板渲染。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+LazyLoader module borrowed from Tensorflow
+https://github.com/tensorflow/tensorflow/blob/main/tensorflow/python/util/lazy_loader.py
+with a addition of "module caching".
+
+Lazily import a module, mainly to avoid pulling in large dependencies.
+Modules such as `xgrammar` might do additional side effects, so we
+only want to use this when it is needed, delaying all eager effects
+Function parameters: ['self']
+```json
+{
+    "函数名": "_load",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是延迟加载模块，以避免引入大型依赖项。它通过 `importlib.import_module` 动态导入模块，但并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。因此，它不符合 LoadRCE 漏洞的 Source 分类标准。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/utils/__init__.py
+LazyLoader.__dir__ -> LazyLoader._load -> importlib.import_module
+Analyzing function: LazyLoader.__dir__
+LazyLoader module borrowed from Tensorflow
+https://github.com/tensorflow/tensorflow/blob/main/tensorflow/python/util/lazy_loader.py
+with a addition of "module caching".
+
+Lazily import a module, mainly to avoid pulling in large dependencies.
+Modules such as `xgrammar` might do additional side effects, so we
+only want to use this when it is needed, delaying all eager effects
+Function parameters: ['self']
+```json
+{
+    "函数名": "__dir__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是延迟加载模块以避免引入大型依赖项，并不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。它仅通过 `self._load()` 加载模块并返回其属性列表，没有与外部数据交互的行为，因此不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/utils/__init__.py
+PlaceholderModule.__getattr__ -> importlib.import_module
+Analyzing function: PlaceholderModule.__getattr__
+A placeholder object to use when a module does not exist.
+
+This enables more informative errors when trying to access attributes
+of a module that does not exists.
+Function parameters: ['self', 'key']
+```json
+{
+    "函数名": "__getattr__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是动态加载模块，并在模块不存在时提供更友好的错误提示。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也不直接与远程服务器交互。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/utils/__init__.py
+resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: resolve_obj_by_qualname
+Resolve an object by its fully qualified name.
+Function parameters: ['qualname']
+```json
+{
+    "函数名": "resolve_obj_by_qualname",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是根据完全限定名称解析对象，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。它仅通过Python的`importlib`模块动态导入模块并获取对象，不直接与外部不可信数据交互，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/utils/__init__.py
+run_method -> cloudpickle.loads
+Analyzing function: run_method
+Run a method of an object with the given arguments and keyword arguments.
+If the method is string, it will be converted to a method using getattr.
+If the method is serialized bytes and will be deserialized using
+cloudpickle.
+If the method is a callable, it will be called directly.
+Function parameters: ['obj', 'method', 'args', 'kwargs']
+```json
+{
+    "函数名": "run_method",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个可能为序列化字节（bytes）的 `method` 参数，并使用 `cloudpickle.loads` 进行反序列化。如果用户可以通过某种方式（如远程数据交互）控制 `method` 的内容，可能导致反序列化漏洞（RCE）。尽管函数本身不直接涉及远程数据加载，但其行为可能受到外部输入的影响，因此根据防御性设计原则，应视为潜在的 Source。"
+}
+```
+def vllm.utils.__init__.run_method(obj: TaintSource[UserControlled], method: TaintSource[UserControlled], args: TaintSource[UserControlled], kwargs: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/worker/hpu_worker.py
+HPUWorker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: HPUWorker.init_device
+A worker class that executes (a partition of) the model on a HPU.
+
+Each worker is associated with a single HPU. The worker is responsible for
+maintaining the KV cache and executing the model on the HPU. In case of
+distributed inference, each worker is assigned a partition of the model.
+Function parameters: ['self']
+```json
+{
+    "函数名": "init_device",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要负责初始化设备（如HPU）和设置分布式环境，不涉及从本地或远程加载外部数据（如模型、数据集或配置文件），也不涉及与不可信的远程数据交互。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+Initialize the distributed environment.
+Function parameters: ['parallel_config', 'rank', 'distributed_init_method', 'local_rank']
+```json
+{
+    "函数名": "init_worker_distributed_environment",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化分布式环境，并未涉及从本地或远程加载模型、数据集或其他外部数据。函数的参数和逻辑集中在分布式通信和并行配置上，不包含任何与数据加载或远程交互相关的操作。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/worker/hpu_worker.py
+HPUWorker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: HPUWorker.init_device
+--------------------------------------------------------------
+vllm/vllm/worker/worker.py
+Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: Worker.init_device
+A worker class that executes (a partition of) the model on a GPU.
+
+Each worker is associated with a single GPU. The worker is responsible for
+maintaining the KV cache and executing the model on the GPU. In case of
+distributed inference, each worker is assigned a partition of the model.
+Function parameters: ['self']
+```json
+{
+    "函数名": "init_device",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化GPU设备并设置相关环境变量，不涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。它仅处理设备配置和内存管理，没有与不可信的远程数据交互的行为。"
+}
+```
+Initialize the distributed environment.
+Function parameters: ['vllm_config', 'rank', 'distributed_init_method', 'local_rank']
+```json
+{
+    "函数名": "init_worker_distributed_environment",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化分布式环境，包括设置自定义的all_reduce操作、初始化分布式环境、确保模型并行初始化和KV传输初始化。它并不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也没有调用任何可能从远程Hub或网页获取数据的第三方库函数。因此，根据定义和可疑Source分类标准，该函数不符合LoadRCE漏洞的Source条件。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/worker/worker.py
+Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.kv_transfer.ensure_kv_transfer_initialized -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+Analyzing function: Worker.init_device
+--------------------------------------------------------------
+vllm/vllm/worker/worker.py
+Worker.init_device -> init_worker_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: Worker.init_device
+--------------------------------------------------------------
+vllm/vllm/worker/hpu_model_runner.py
+HPUModelRunnerBase.__init__ -> [36m(ex)[0mvllm.attention.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: HPUModelRunnerBase.__init__
+Helper class for shared methods between GPU model runners.
+Function parameters: ['self', 'vllm_config', 'is_driver_worker', 'return_hidden_states']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是一个初始化函数，主要用于设置GPU模型运行器的配置和参数。它没有涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也没有调用任何第三方库函数进行下载操作或远程数据交互。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/worker/model_runner.py
+GPUModelRunnerBase.__init__ -> [36m(ex)[0mvllm.attention.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: GPUModelRunnerBase.__init__
+Helper class for shared methods between GPU model runners.
+Function parameters: ['self', 'vllm_config', 'kv_cache_dtype', 'is_driver_worker', 'return_hidden_states', 'input_registry', 'mm_registry']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是GPU模型运行器的初始化函数，主要用于配置模型运行时的参数和状态。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也没有调用任何可能从远程Hub下载数据的第三方库函数。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/worker/neuron_worker.py
+NeuronWorker.init_device -> NeuronWorker.init_distributed_environment -> [36m(ex)[0mvllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: NeuronWorker.init_device
+A worker class that executes the model on a group of neuron cores.
+    
+Function parameters: ['self']
+```json
+{
+    "函数名": "init_device",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是初始化设备并设置分布式环境和随机种子，不涉及从本地或远程加载外部数据（如模型、数据集或配置文件），也不涉及与不可信远程数据的交互。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+Neuron uses transformers-neuronx for tensor parallelism.
+
+vLLM still needs the environment initialized when TP/PP > 1
+Function parameters: ['self']
+```json
+{
+    "函数名": "init_distributed_environment",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化分布式环境，不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也不涉及与不可信的远程数据交互。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/worker/neuron_worker.py
+NeuronWorker.init_device -> NeuronWorker.init_distributed_environment -> [36m(ex)[0mvllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: NeuronWorker.init_device
+--------------------------------------------------------------
+vllm/vllm/worker/cache_engine.py
+CacheEngine.__init__ -> [36m(ex)[0mvllm.attention.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: CacheEngine.__init__
+Manages the KV cache.
+
+This class is responsible for initializing and managing the GPU and CPU KV
+caches. It also provides methods for performing KV cache operations, such
+as swapping and copying.
+Function parameters: ['self', 'cache_config', 'model_config', 'parallel_config', 'device_config']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化和管理GPU和CPU的KV缓存，并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。函数的输入参数是配置对象（CacheConfig、ModelConfig等），不包含直接或间接的远程数据交互行为。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/worker/worker_base.py
+WorkerWrapperBase.init_worker -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: WorkerWrapperBase.init_worker
+Here we inject some common logic before initializing the worker.
+Arguments are passed to the worker class constructor.
+Function parameters: ['self', 'all_kwargs']
+```json
+{
+    "函数名": "init_worker",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化工作线程，并未涉及从本地或远程加载模型、数据集或配置文件。虽然函数中使用了`cloudpickle.loads`反序列化数据，但这依赖于传入的`vllm_config`配置，而函数本身并未直接处理不可信的远程数据交互。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/worker/worker_base.py
+DelegateWorkerBase.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: DelegateWorkerBase.__init__
+A class that delegates all methods to another WorkerBase instance. This is
+useful for creating a WorkerBase that wraps another WorkerBase instance,
+e.g. speculative decoding.
+Function parameters: ['self', '*args', '**kwargs']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是委托所有方法到另一个 WorkerBase 实例，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。它只是通过解析类名来实例化另一个 WorkerBase 实例，不直接或间接触发任何数据加载行为。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/worker/worker_base.py
+WorkerWrapperBase.execute_method -> [36m(ex)[0mvllm.utils.run_method -> cloudpickle.loads
+Analyzing function: WorkerWrapperBase.execute_method
+This class represents one process in an executor/engine. It is responsible
+for lazily initializing the worker and handling the worker's lifecycle.
+We first instantiate the WorkerWrapper, which remembers the worker module
+and class name. Then, when we call `update_environment_variables`, and the
+real initialization happens in `init_worker`.
+Function parameters: ['self', 'method', '*args', '**kwargs']
+```json
+{
+    "函数名": "execute_method",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是执行一个方法，并处理可能的异常。它没有涉及从本地或远程加载数据、模型或配置文件的行为，也没有与外部数据交互的逻辑。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/worker/worker_base.py
+WorkerWrapperBase.init_worker -> cloudpickle.loads
+Analyzing function: WorkerWrapperBase.init_worker
+--------------------------------------------------------------
+vllm/vllm/executor/uniproc_executor.py
+UniProcExecutor._init_executor -> UniProcExecutor.collective_rpc -> [36m(ex)[0mvllm.utils.run_method -> cloudpickle.loads
+Analyzing function: UniProcExecutor._init_executor
+Initialize the worker and load the model.
+        
+Function parameters: ['self']
+```json
+{
+    "函数名": "_init_executor",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化工作进程和加载模型，但代码中没有直接涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）的操作。函数的参数和调用逻辑主要围绕分布式初始化和设备配置，未发现与可疑Source分类标准中的任何一类相关行为。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/executor/mp_distributed_executor.py
+MultiprocessingDistributedExecutor._init_executor -> MultiprocessingDistributedExecutor._run_workers -> [36m(ex)[0mvllm.utils.run_method -> cloudpickle.loads
+Analyzing function: MultiprocessingDistributedExecutor._init_executor
+Python multiprocessing-based distributed executor
+Function parameters: ['self']
+```json
+{
+    "函数名": "_init_executor",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要负责初始化分布式执行器，设置多进程工作环境，以及加载模型。虽然函数中涉及模型加载（`load_model`），但并未直接与外部数据源（如本地路径、远程模型仓库、远程数据集或配置文件）交互。所有操作均基于内部配置和参数，不涉及不可信的远程数据输入或动态加载外部资源。"
+}
+```
+Runs the given method on all workers.
+
+Args:
+    async_run_tensor_parallel_workers_only: If True the method will be
+        run only in the remote TP workers, not the driver worker.
+        It will also be run asynchronously and return a list of futures
+        rather than blocking on the results.
+Function parameters: ['self', 'method', '*args', 'async_run_tensor_parallel_workers_only', 'max_concurrent_workers', '**kwargs']
+```json
+{
+    "函数名": "_run_workers",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是在所有工作节点上运行给定的方法，并不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。函数的输入参数和方法调用主要集中在执行任务而非数据加载。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/executor/multiproc_worker_utils.py
+_run_worker_process -> [36m(ex)[0mvllm.utils.run_method -> cloudpickle.loads
+Analyzing function: _run_worker_process
+Worker process event loop
+Function parameters: ['worker_factory', 'task_queue', 'result_queue', 'vllm_config', 'rank']
+```json
+{
+    "函数名": "_run_worker_process",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是一个工作进程的事件循环，主要用于处理任务队列中的任务并返回结果。它不涉及从本地或远程加载模型、数据集或其他外部数据的行为，也没有调用任何第三方库函数来下载或获取远程数据。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/compilation/backends.py
+PiecewiseCompileInterpreter.call_module -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: PiecewiseCompileInterpreter.call_module
+Code adapted from `torch.fx.passes.shape_prop.ShapeProp`.
+It runs the given graph with fake inputs, and compile some
+submodules specified by `compile_submod_names` with the given
+compilation configs.
+
+NOTE: the order in `compile_submod_names` matters, because
+it will be used to determine the order of the compiled piecewise
+graphs. The first graph will handle logging, and the last graph
+has some special cudagraph output handling.
+Function parameters: ['self', 'target', 'args', 'kwargs']
+```json
+{
+    "函数名": "call_module",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于在给定的图中运行虚假输入，并根据配置编译指定的子模块。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也不涉及与不可信的远程数据交互。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/attention/layer.py
+MultiHeadAttention.__init__ -> [36m(ex)[0mvllm.attention.selector.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: MultiHeadAttention.__init__
+Multi-headed attention without any cache, used for ViT.
+Function parameters: ['self', 'num_heads', 'head_size', 'scale', 'num_kv_heads']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是一个初始化函数，主要用于设置多头注意力的参数和选择注意力后端实现。它没有涉及从本地或远程加载数据、模型或配置文件的逻辑，也没有与外部数据交互的行为。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/attention/selector.py
+get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: get_attn_backend
+Selects which attention backend to use and lazily imports it.
+Function parameters: ['head_size', 'dtype', 'kv_cache_dtype', 'block_size', 'is_attention_free', 'is_blocksparse', 'use_mla']
+```json
+{
+    "函数名": "get_attn_backend",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是根据输入的参数选择并导入适当的注意力后端实现，不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。它仅依赖于传入的参数和内部逻辑来决定后端实现，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/attention/selector.py
+supports_head_size -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: supports_head_size
+--------------------------------------------------------------
+vllm/vllm/distributed/utils.py
+StatelessProcessGroup.all_gather_obj -> StatelessProcessGroup.broadcast_obj -> pickle.loads
+Analyzing function: StatelessProcessGroup.all_gather_obj
+All gather an object from all ranks.
+Function parameters: ['self', 'obj']
+```json
+{
+    "函数名": "all_gather_obj",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是从所有进程（ranks）中收集一个对象，并通过广播机制进行通信。它不涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也不涉及与第三方库的交互或远程数据下载行为。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+Broadcast an object from a source rank to all other ranks.
+It does not clean up after all ranks have received the object.
+Use it for limited times, e.g., for initialization.
+Function parameters: ['self', 'obj', 'src']
+```json
+{
+    "函数名": "broadcast_obj",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pickle.loads` 反序列化从共享存储中获取的数据，而 `pickle` 模块的反序列化操作可能导致远程代码执行（RCE）。尽管函数本身不直接加载外部数据，但它处理的数据可能来自不可信的远程源（如其他进程或节点），因此根据防御性设计原则，应视为潜在的 LoadRCE 漏洞 Source。"
+}
+```
+def vllm.distributed.utils.StatelessProcessGroup.broadcast_obj(self: TaintSource[UserControlled], obj: TaintSource[UserControlled], src: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/distributed/utils.py
+StatelessProcessGroup.barrier -> StatelessProcessGroup.broadcast_obj -> pickle.loads
+Analyzing function: StatelessProcessGroup.barrier
+A robust barrier to synchronize all ranks.
+
+
+Uses a multi-phase approach to ensure all processes reach the barrier
+before proceeding:
+
+1. Each process signals it has reached the barrier
+
+2. Each process signals that it has confirmed the arrival of all other
+ranks.
+
+3. Rank 0 waits for all other ranks to signal their departure to ensure
+that all ranks have departed the barrier first.
+
+Args:
+    timeout: Maximum time in seconds to wait for each phase (in seconds)
+
+
+Raises:
+    RuntimeError: If coordination fails or times out
+Function parameters: ['self', 'timeout']
+```json
+{
+    "函数名": "barrier",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是一个用于同步多个进程的屏障（barrier）实现，不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。其功能仅限于进程间的协调和同步，没有与外部数据交互的行为，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/distributed/utils.py
+StatelessProcessGroup.recv_obj -> pickle.loads
+Analyzing function: StatelessProcessGroup.recv_obj
+Receive an object from a source rank.
+Function parameters: ['self', 'src']
+```json
+{
+    "函数名": "recv_obj",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pickle.loads` 反序列化从 `self.store` 中获取的数据，而 `self.store` 可能包含来自远程或不可信源的数据。Pickle 反序列化可能导致远程代码执行（RCE），因此该函数符合 LoadRCE 漏洞的潜在 Source 标准。"
+}
+```
+def vllm.distributed.utils.StatelessProcessGroup.recv_obj(self: TaintSource[UserControlled], src: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/distributed/parallel_state.py
+ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: ensure_model_parallel_initialized
+Helper to initialize model parallel groups if they are not initialized,
+or ensure tensor-parallel and pipeline-parallel sizes are equal to expected
+values if the model parallel groups are initialized.
+Function parameters: ['tensor_model_parallel_size', 'pipeline_model_parallel_size', 'backend']
+```json
+{
+    "函数名": "ensure_model_parallel_initialized",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化或验证模型并行组的配置，并不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。它仅操作内部的并行组状态，与LoadRCE漏洞的定义无关。"
+}
+```
+Initialize model parallel groups.
+
+Arguments:
+    tensor_model_parallel_size: number of GPUs used for tensor model
+        parallelism.
+    pipeline_model_parallel_size: number of GPUs used for pipeline model
+        parallelism.
+
+Let's say we have a total of 8 GPUs denoted by g0 ... g7 and we
+use 2 GPUs to parallelize the model tensor, and 4 GPUs to parallelize
+the model pipeline. The present function will
+create 4 tensor model-parallel groups and 2 pipeline model-parallel groups:
+    4 tensor model-parallel groups:
+        [g0, g1], [g2, g3], [g4, g5], [g6, g7]
+    2 pipeline model-parallel groups:
+        [g0, g2, g4, g6], [g1, g3, g5, g7]
+Note that for efficiency, the caller should make sure adjacent ranks
+are on the same DGX box. For example if we are using 2 DGX-1 boxes
+with a total of 16 GPUs, rank 0 to 7 belong to the first box and
+ranks 8 to 15 belong to the second box.
+Function parameters: ['tensor_model_parallel_size', 'pipeline_model_parallel_size', 'backend']
+```json
+{
+    "函数名": "initialize_model_parallel",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化模型并行组，涉及的是GPU资源的分配和并行计算组的配置。它不涉及从本地或远程加载模型、数据集或其他外部数据，也没有调用任何第三方库函数来下载或获取远程数据。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+PyTorch ProcessGroup wrapper for a group of processes.
+PyTorch ProcessGroup is bound to one specific communication backend,
+    e.g. NCCL, Gloo, MPI, etc.
+GroupCoordinator takes charge of all the communication operations among
+    the processes in the group. It manages both CPU and device
+    communication.
+Function parameters: ['self', 'group_ranks', 'local_rank', 'torch_distributed_backend', 'use_device_communicator', 'use_message_queue_broadcaster', 'group_name']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是PyTorch ProcessGroup的初始化函数，主要用于管理进程组内的通信操作，包括CPU和设备通信。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也不与任何远程服务器或模型仓库交互。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/distributed/parallel_state.py
+init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: init_distributed_environment
+--------------------------------------------------------------
+vllm/vllm/distributed/parallel_state.py
+GroupCoordinator.recv_tensor_dict -> GroupCoordinator.recv_object -> pickle.loads
+Analyzing function: GroupCoordinator.recv_tensor_dict
+Recv the input tensor dictionary.
+NOTE: `src` is the local rank of the source rank.
+Function parameters: ['self', 'src', 'all_gather_group']
+```json
+{
+    "函数名": "recv_tensor_dict",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于在分布式环境中接收张量字典，其输入参数 `src` 是一个本地排名，用于指定源进程。函数内部没有涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也没有调用任何第三方库函数从Hub下载数据或从远程网页获取信息。因此，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+Receive the input object list from the source rank.
+Function parameters: ['self', 'src']
+```json
+{
+    "函数名": "recv_object",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过分布式通信接收数据，并使用pickle反序列化接收到的数据。pickle反序列化操作可能导致RCE漏洞，因为攻击者可以构造恶意的序列化数据来执行任意代码。虽然函数本身不直接从远程或本地加载模型或数据集，但接收的数据可能来自不可信的源（如其他节点），从而触发后续的危险操作。"
+}
+```
+def vllm.distributed.parallel_state.GroupCoordinator.recv_object(self: TaintSource[UserControlled], src: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/distributed/kv_transfer/kv_transfer_state.py
+ensure_kv_transfer_initialized -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+Analyzing function: ensure_kv_transfer_initialized
+Initialize KV cache transfer parallel group.
+Function parameters: ['vllm_config']
+```json
+{
+    "函数名": "ensure_kv_transfer_initialized",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化KV缓存传输的并行组，其逻辑集中在配置检查和内部代理的创建上。函数没有涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也没有调用任何可能触发远程数据交互的第三方库函数。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/distributed/kv_transfer/kv_connector/factory.py
+KVConnectorFactory.create_connector_v1 -> importlib.import_module
+Analyzing function: KVConnectorFactory.create_connector_v1
+--------------------------------------------------------------
+vllm/vllm/distributed/kv_transfer/kv_connector/factory.py
+KVConnectorFactory.loader -> importlib.import_module
+Analyzing function: KVConnectorFactory.loader
+--------------------------------------------------------------
+vllm/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py
+MultiConnector.__init__ -> [36m(ex)[0mvllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+Analyzing function: MultiConnector.__init__
+A wrapper for using multiple KVConnectors at the same time.
+
+The current logic is:
+- Load KV from the first connector that advertises available tokens from
+  get_num_new_matched_tokens(), based on the order in the config.
+- Save to all connectors.
+Function parameters: ['self', 'vllm_config', 'role']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化多个KVConnector的包装器，并根据配置创建连接器实例。它并未直接涉及从本地或远程加载模型、数据集或配置文件，也没有与外部数据进行交互的行为。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/distributed/kv_transfer/kv_connector/v1/nixl_connector.py
+NixlConnector.__init__ -> NixlConnectorWorker.__init__ -> [36m(ex)[0mvllm.attention.selector.get_attn_backend -> _cached_get_attn_backend -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: NixlConnector.__init__
+Implementation of Worker side methods
+Function parameters: ['self', 'vllm_config', 'engine_id']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化NIXL工作器，并未涉及从本地或远程加载模型、数据集或配置文件的行为。函数的主要操作是设置内部状态、初始化变量和配置参数，没有与外部数据交互的逻辑。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/distributed/device_communicators/custom_all_reduce.py
+CustomAllreduce.__init__ -> _can_p2p -> [36m(ex)[0mvllm.distributed.device_communicators.custom_all_reduce_utils.gpu_p2p_access_check -> subprocess.run
+Analyzing function: CustomAllreduce.__init__
+Args:
+    group: the process group to work on. If None, it will use the
+        default process group.
+    device: the device to bind the CustomAllreduce to. If None,
+        it will be bind to f"cuda:{local_rank}".
+It is the caller's responsibility to make sure each communicator
+is bind to a unique device, and all communicators in this group
+are in the same node.
+Function parameters: ['self', 'group', 'device', 'max_size']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化一个自定义的Allreduce操作，涉及进程组、设备绑定和GPU通信等操作。它并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也没有调用任何可能从Hub下载数据的第三方库函数。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/distributed/device_communicators/custom_all_reduce.py
+CustomAllreduce.__init__ -> _can_p2p -> [36m(ex)[0mvllm.distributed.device_communicators.custom_all_reduce_utils.gpu_p2p_access_check -> pickle.load
+Analyzing function: CustomAllreduce.__init__
+--------------------------------------------------------------
+vllm/vllm/distributed/device_communicators/custom_all_reduce_utils.py
+gpu_p2p_access_check -> subprocess.run
+Analyzing function: gpu_p2p_access_check
+Check if GPU src can access GPU tgt.
+Function parameters: ['src', 'tgt']
+```json
+{
+    "函数名": "gpu_p2p_access_check",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是检查GPU之间的P2P访问权限，并通过本地文件缓存结果。虽然函数涉及文件的读写操作（如JSON文件的生成和加载），但这些文件是本地生成的临时文件或缓存文件，不涉及从远程或不可信源加载数据。因此，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/distributed/device_communicators/custom_all_reduce_utils.py
+gpu_p2p_access_check -> pickle.load
+Analyzing function: gpu_p2p_access_check
+--------------------------------------------------------------
+vllm/vllm/distributed/device_communicators/shm_broadcast.py
+MessageQueue.broadcast_object -> MessageQueue.dequeue -> MessageQueue.recv -> pickle.loads
+Analyzing function: MessageQueue.broadcast_object
+Read from message queue with optional timeout (in seconds) 
+Function parameters: ['self', 'timeout', 'cancel']
+```json
+{
+    "函数名": "dequeue",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从消息队列中读取数据并使用`pickle.loads`反序列化数据。`pickle.loads`可以执行任意代码，因此如果消息队列中的数据来自不可信的远程源，可能触发RCE漏洞。虽然函数本身不直接加载模型或数据集，但返回的数据可能影响后续行为，符合防御性设计原则中的潜在Source标准。"
+}
+```
+def vllm.distributed.device_communicators.shm_broadcast.MessageQueue.dequeue(self: TaintSource[UserControlled], timeout: TaintSource[UserControlled], cancel: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+vllm/vllm/distributed/device_communicators/shm_broadcast.py
+MessageQueue.broadcast_object -> MessageQueue.dequeue -> pickle.loads
+Analyzing function: MessageQueue.broadcast_object
+--------------------------------------------------------------
+vllm/vllm/lora/models.py
+LoRAModelManager.__init__ -> [36m(ex)[0mvllm.lora.punica_wrapper.get_punica_wrapper -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: LoRAModelManager.__init__
+Create a LoRAModelManager and adapter for a given model.
+
+Args:
+    model: the model to be adapted.
+    max_num_seqs: the maximum number of sequences model can run in a
+        single batch.
+    max_num_batched_tokens: the maximum number of tokens model can run
+        in a single batch.
+    vocab_size: the vocab size of the model.
+    lora_config: the LoRA configuration.
+Function parameters: ['self', 'model', 'max_num_seqs', 'max_num_batched_tokens', 'vocab_size', 'lora_config', 'device']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化一个LoRAModelManager和适配器，并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。函数的参数和内部逻辑均未显示任何与数据加载相关的操作，因此不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+vllm/vllm/lora/punica_wrapper/punica_selector.py
+get_punica_wrapper -> [36m(ex)[0mvllm.utils.resolve_obj_by_qualname -> importlib.import_module
+Analyzing function: get_punica_wrapper
+内容已成功插入到 ./sources_sinks.pysa 第 214 行后。

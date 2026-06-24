@@ -1,0 +1,24 @@
+dataset/MiniChain/minichain/backend.pyFunction: Python.run
+Docstring:
+Run commands and return final output.
+
+Response:
+```json
+{
+    "函数名": "run",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数直接执行用户输入的字符串（`request`）中的代码，通过`exec`函数实现。虽然它不涉及从本地或远程加载模型或数据，但它允许执行任意代码，这可能导致远程代码执行（RCE）。根据防御性设计原则，任何允许执行不可信输入的行为都应被视为潜在的安全风险。"
+}
+```
+dataset/MiniChain/minichain/base.pyFunction: Prompt.template_fill
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "template_fill",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数涉及从本地路径加载模板文件（`self.template_file`），并使用 `FileSystemLoader` 加载模板内容。根据可疑 Source 分类标准中的 **local_path** 和 **remote_template**，如果用户通过不可信的本地路径或远程输入（如模板内容）调用此函数，可能会导致加载恶意模板文件或渲染恶意内容，从而触发后续危险操作（如代码注入）。因此，根据防御性设计原则，应视为潜在 Source。"
+}
+```

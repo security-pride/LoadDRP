@@ -1,0 +1,2 @@
+---deepspeed.ops.transformer.inference.triton.matmul_ext.AutotuneCacheManager.load -> pickle.load 
+---deepspeed.inference.v2.engine_factory.build_hf_engine -> deepspeed.inference.v2.engine_factory.build_engine_from_ds_checkpoint -> pickle.load

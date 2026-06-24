@@ -1,0 +1,21 @@
+dataset/Kronos/finetune/dataset.pyFunction: QlibDataset.__init__
+Docstring:
+A PyTorch Dataset for handling Qlib financial time series data.
+
+This dataset pre-computes all possible start indices for sliding windows
+and then randomly samples from them during training/validation.
+
+Args:
+    data_type (str): The type of dataset to load, either 'train' or 'val'.
+
+Raises:
+    ValueError: If `data_type` is not 'train' or 'val'.
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `self.config.dataset_path` 加载本地路径的数据文件（`.pkl` 文件），并使用 `pickle.load` 反序列化数据。根据可疑 Source 分类标准中的 **local_path**，加载本地路径的数据文件并反序列化可能触发 RCE，尤其是当数据文件来自不可信来源时。此外，如果 `self.config.dataset_path` 被用户或外部输入控制，可能导致加载恶意构造的文件。因此，该函数应被视为潜在的 LoadRCE Source。"
+}
+```

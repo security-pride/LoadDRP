@@ -1,0 +1,24 @@
+File Path,Taint Chain Step
+dataset/npcpy/npcpy/npc_compiler.py,Jinx.execute -> Jinx._execute_step -> exec
+dataset/npcpy/npcpy/npc_compiler.py,NPC.get_code_response -> exec
+dataset/npcpy/npcpy/llm_funcs.py,gen_image -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> (ex)npcpy.ft.diff.generate_image -> torch.load
+dataset/npcpy/npcpy/llm_funcs.py,gen_image -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> torch.load
+dataset/npcpy/npcpy/serve.py,generative_fill -> inpaint_gemini -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> (ex)npcpy.ft.diff.generate_image -> torch.load
+dataset/npcpy/npcpy/serve.py,generate_images -> (ex)npcpy.llm_funcs.gen_image -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> torch.load
+dataset/npcpy/npcpy/serve.py,generative_fill -> inpaint_gemini -> (ex)npcpy.gen.image_gen.generate_image -> generate_image_diffusers -> torch.load
+dataset/npcpy/npcpy/serve.py,run_training_async -> (ex)npcpy.ft.diff.train_diffusion -> torch.load
+dataset/npcpy/npcpy/serve.py,ml_predict -> pickle.load
+dataset/npcpy/npcpy/ml_funcs.py,cross_validate -> _get_model_instance -> _import_model_class -> importlib.import_module
+dataset/npcpy/npcpy/ml_funcs.py,fit_model -> _get_model_instance -> _import_model_class -> importlib.import_module
+dataset/npcpy/npcpy/ml_funcs.py,deserialize_model -> pickle.loads
+dataset/npcpy/npcpy/gen/image_gen.py,edit_image -> generate_image -> generate_image_diffusers -> (ex)npcpy.ft.diff.generate_image -> torch.load
+dataset/npcpy/npcpy/gen/image_gen.py,edit_image -> generate_image -> generate_image_diffusers -> torch.load
+dataset/npcpy/npcpy/gen/world_gen.py,world_rollout -> world_step -> _step_diamond -> torch.load
+dataset/npcpy/npcpy/gen/world_gen.py,diamond_step -> world_step -> _step_diamond -> torch.load
+dataset/npcpy/npcpy/gen/world_gen.py,load_world_model -> load_diamond_model -> torch.load
+dataset/npcpy/npcpy/ft/diff.py,train_diffusion -> torch.load
+dataset/npcpy/npcpy/ft/diff.py,generate_image -> torch.load
+
+There are 7 taint file out of 60 files in total
+Taint Chain Found in 11.67% of Files.
+Run-time: 1.9891 s

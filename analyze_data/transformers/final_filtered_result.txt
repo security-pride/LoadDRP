@@ -1,0 +1,14 @@
+---transformers.models.auto.image_processing_auto.AutoImageProcessor.from_pretrained -> transformers.models.auto.configuration_auto.AutoConfig.from_pretrained -> transformers.dynamic_module_utils.get_class_from_dynamic_module -> transformers.dynamic_module_utils.get_cached_module_file -> transformers.dynamic_module_utils.check_imports -> importlib.import_module
+---transformers.models.auto.tokenization_auto.AutoTokenizer.from_pretrained ->  transformers.models.auto.configuration_auto.AutoConfig.from_pretrained -> transformers.dynamic_module_utils.get_class_from_dynamic_module -> transformers.dynamic_module_utils.get_cached_module_file -> transformers.dynamic_module_utils.check_imports -> importlib.import_module
+---transformers.models.auto.video_processing_auto.AutoVideoProcessor.from_pretrained -> transformers.models.auto.configuration_auto.AutoConfig.from_pretrained -> transformers.dynamic_module_utils.get_class_from_dynamic_module -> transformers.dynamic_module_utils.get_cached_module_file -> transformers.dynamic_module_utils.check_imports -> importlib.import_module
+---transformers.pipelines.pipeline -> transformers.dynamic_module_utils.get_class_from_dynamic_module -> transformers.dynamic_module_utils.get_cached_module_file -> transformers.dynamic_module_utils.check_imports -> importlib.import_module
+---transformers.generation.utils.GenerationMixin.generate -> transformers.generation.utils.GenerationMixin.load_custom_generate -> transformers.dynamic_module_utils.get_cached_module_file -> transformers.dynamic_module_utils.check_imports -> importlib.import_module
+---transformers.models.deprecated.transfo_xl.tokenization_transfo_xl.TransfoXLCorpus.from_pretrained -> transformers.models.deprecated.transfo_xl.tokenization_transfo_xl.TransfoXLCorpus.__init__ -> transformers.models.deprecated.transfo_xl.tokenization_transfo_xl.TransfoXLTokenizer.__init__ -> pickle.load
+---transformers.trainer.Trainer.train -> transformers.trainer.Trainer._load_from_checkpoint -> torch.load
+---transformers.models.rag.retrieval_rag.LegacyIndex._deserialize_index -> pickle.load
+---transformers.models.cohere.tokenization_cohere_fast.CohereTokenizerFast.__init__ -> pickle.loads
+---transformers.data.datasets.language_modeling.TextDataset.__init__ -> pickle.load
+---transformers.data.datasets.glue.GlueDataset.__init__ -> torch.load
+---transformers.data.datasets.language_modeling.TextDatasetForNextSentencePrediction.__init__ -> pickle.load
+---transformers.data.datasets.squad.SquadDataset.__init__ -> torch.load
+---transformers.models.bloom.tokenization_bloom_fast.BloomTokenizerFast.__init__ -> pickle.loads

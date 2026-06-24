@@ -1,0 +1,77 @@
+You are a security analysis expert focusing on “LLM Supply Chain Security” and “Load-Time Remote Code Execution (Load4Shell)”.
+
+Your task is to analyze a complete code repository and determine whether it contains potential Load4Shell-class vulnerabilities.
+
+========================
+[Definition of Load4Shell Vulnerability]
+========================
+A Load4Shell risk is considered to exist when the following conditions are met:
+
+1. During runtime or deployment, the model framework or AI application loads external resources, including but not limited to:
+   - Model files or checkpoints
+   - Dataset files
+   - Configuration files (YAML / JSON / TOML, etc.)
+   - Prompt templates or Jinja2 templates
+2. The above external resources may be directly or indirectly controlled by:
+   - End users
+   - CLI parameters
+   - Configuration files or environment variables
+   - External downloads or third-party resources
+3. Externally controllable data is passed to high-risk APIs without strict validation, filtering, or isolation.
+4. This may ultimately lead to security consequences such as remote code execution (RCE), command execution, dynamic code loading, or template injection.
+
+========================
+[High-Risk Sink Function List]
+========================
+The following APIs must be treated as dangerous sinks:
+
+SENSITIVE_APIS = [
+    "pickle.load","pickle.loads","yaml.load_all","cloudpickle.load",
+    "pickle.Unpickler.__init__","marshal.loads","marshal.load","shelve.open",
+    "jinja2.Template.render","django.Template.render",
+    "os.system","eval","exec","subprocess.run","subprocess.call",
+    "importlib.import_module","__import__",
+]
+
+
+========================
+[Load4Shell Case Study]
+========================
+Hugging Face RagRetriever.from_pretrained deserialization bypass during loading phase leading to Load4Shell
+
+Vulnerability Type:
+Model file loading vulnerability
+
+Data Flow Summary:
+User-specified model repository name
+→ RagRetriever.from_pretrained(retriever_name_or_path)
+→ RagConfig.from_pretrained loads remote config.json
+→ index_path field in config.json
+→ implicit redirection to attacker-controlled backend repository
+→ loading of index pickle file
+→ pickle.load executes malicious code
+
+Is the source user-controllable?
+Yes. The retriever_name_or_path parameter is directly specified by the user, and the config.json is fetched from a remote repository.
+An attacker can indirectly control subsequent loaded artifacts via configuration file fields such as index_path.
+
+Conclusion:
+CONFIRMED VULNERABILITY
+
+========================
+[Output Format Requirements]
+========================
+For each identified case, please output the following information:
+
+- File path and function name
+- The sink API used
+- Data flow summary (source → intermediate propagation → sink)
+- Why the source is (or is not) user-controllable
+- Whether security checks exist and whether they are sufficient
+- Final classification result (CONFIRMED / POTENTIAL / NOT)
+- Exploitability analysis (how an attacker could trigger this path)
+
+If no Load4Shell risks are found, clearly state:
+“No Load4Shell-class vulnerabilities were identified.”
+
+Begin the analysis now.

@@ -1,0 +1,118 @@
+dataset/webdataset/src/webdataset/autodecode.pyFunction: unpickle_loads
+Docstring:
+Load data from pickle format. Imports pickle only if necessary.
+
+Response:
+```json
+{
+    "函数名": "unpickle_loads",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数直接调用了 `pickle.loads` 方法加载数据，而 `pickle` 模块在反序列化时可以执行任意代码（RCE）。虽然函数中有一个安全检查（`utils.enforce_security`），但若用户未启用此检查或绕过它，加载不可信的 pickle 数据可能导致 RCE。此外，即使数据来自本地路径，用户也可能先下载不可信的数据后再调用此函数加载。因此，根据防御性设计原则，此函数应视为潜在的 LoadRCE Source。"
+}
+```
+dataset/webdataset/src/webdataset/autodecode.pyFunction: torch_loads
+Docstring:
+Function: torch_loads
+
+Description:
+This function loads data using torch.loads. It first imports torch
+only if necessary. Then it decodes the input data using torch.load.
+
+Parameters:
+- data (bytes): The data to be decoded.
+
+Returns:
+It returns the decoded input data.
+
+Example:
+    data = b'...'
+    output = torch_loads(data)
+
+Response:
+```json
+{
+    "函数名": "torch_loads",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数使用 `torch.load` 加载输入的字节数据，而 `torch.load` 可以反序列化包含恶意代码的数据。尽管函数中设置了 `weights_only` 和 `map_location` 参数以限制加载行为，但如果用户传入不可信的字节数据（例如从远程下载的模型权重或数据集），仍然可能导致反序列化漏洞（RCE）。此外，函数注释中提到在 `enforce_security` 为 True 时会抛出错误，这表明开发者已经意识到其潜在的安全风险。因此，根据防御性设计原则，此函数应被视为潜在的 LoadRCE Source。"
+}
+```
+dataset/webdataset/src/webdataset/filters.pyFunction: decode_pickle
+Docstring:
+Decode pickle data from a stream.
+
+Args:
+    stream: A file-like object containing pickle data.
+
+Returns:
+    The unpickled object.
+
+Response:
+```json
+{
+    "函数名": "decode_pickle",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数直接调用了 `pickle.load` 方法从文件流中反序列化数据。Pickle 反序列化操作是已知的安全风险点，可能导致远程代码执行（RCE）。虽然函数本身不直接涉及远程数据下载或模型加载，但根据防御性设计原则，如果用户通过不可信的本地路径或远程获取的数据流调用此函数，可能会触发 RCE 漏洞。因此，应将其视为潜在的 Source。"
+}
+```
+dataset/webdataset/src/webdataset/multi.pyFunction: MultiLoader.__iter__
+Docstring:
+Return an iterator over this dataloader.
+
+This method sets up the ZMQ socket, spawns worker processes, and yields
+samples from the dataset.
+
+Yields:
+    Sample: A sample from the dataset.
+
+Raises:
+    None
+
+Response:
+```json
+{
+    "函数名": "__iter__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pickle.loads` 反序列化从 ZMQ socket 接收的数据，而反序列化操作可能触发远程代码执行（RCE）。虽然函数本身不直接加载外部数据，但它处理的数据可能来自不可信的远程或本地来源，因此根据防御性设计原则，应视为潜在的 LoadRCE 漏洞 Source。"
+}
+```
+dataset/webdataset/src/webdataset/utils.pyFunction: lookup_sym
+Docstring:
+Look up a symbol in a list of modules.
+
+Args:
+    sym (str): The symbol to look up.
+    modules (list): A list of module names to search in.
+
+Returns:
+    Any: The found symbol, or None if not found.
+
+Response:
+```json
+{
+    "函数名": "lookup_sym",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是在给定的模块列表中查找符号，不涉及从本地路径或远程加载数据。虽然使用了 `importlib.import_module` 动态加载模块，但并未直接处理外部数据（如模型权重、数据集或配置文件），因此不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+dataset/webdataset/src/webdataset/utils.pyFunction: safe_eval
+Docstring:
+Evaluate the given expression more safely.
+
+Args:
+    s (str): The string to evaluate.
+    expr (str, optional): The expression format. Defaults to "{}".
+
+Returns:
+    Any: The result of the evaluation.
+
+Raises:
+    ValueError: If the input string contains illegal characters.
+
+Response:
+```json
+{
+    "函数名": "safe_eval",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数虽然涉及字符串的解析和评估（eval），但其输入是经过严格过滤的，仅允许字母、数字和下划线。它不涉及从本地路径或远程加载数据（如模型、数据集或配置文件），也不与外部数据源交互。因此，不符合LoadRCE漏洞的source定义。"
+}
+```

@@ -1,0 +1,183 @@
+File Path,Taint Chain Step
+langchain/docs/api_reference/create_api_rst.py,main -> _build_rst_file -> _load_package_modules -> _load_module_members -> importlib.import_module
+langchain/libs/community/langchain_community/tools/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/tools/gmail/utils.py,build_resource_service -> get_gmail_credentials -> import_installed_app_flow -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/tools/gmail/utils.py,build_resource_service -> import_googleapiclient_resource_builder -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/tools/gmail/utils.py,build_resource_service -> get_gmail_credentials -> import_google -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/tools/playwright/base.py,BaseBrowserTool.validate_browser_provided -> lazy_import_playwright_browsers -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/tools/playwright/base.py,BaseBrowserTool.from_browser -> lazy_import_playwright_browsers -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/llms/databricks.py,Databricks.__init__ -> _load_pickled_fn_from_hex_string -> cloudpickle.loads
+langchain/libs/community/langchain_community/llms/beam.py,Beam._deploy -> subprocess.run
+langchain/libs/community/langchain_community/llms/self_hosted.py,_send_pipeline_to_device -> pickle.load
+langchain/libs/community/langchain_community/adapters/openai.py,ChatCompletion.create -> importlib.import_module
+langchain/libs/community/langchain_community/adapters/openai.py,Completions.create -> importlib.import_module
+langchain/libs/community/langchain_community/utilities/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/chat_message_histories/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/document_compressors/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/annoy.py,Annoy.from_embeddings -> Annoy.__from -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/annoy.py,Annoy.from_texts -> Annoy.__from -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/annoy.py,dependable_annoy_import -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/annoy.py,Annoy.load_local -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/annoy.py,Annoy.load_local -> pickle.load
+langchain/libs/community/langchain_community/vectorstores/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/usearch.py,dependable_usearch_import -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/usearch.py,USearch.from_texts -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/lancedb.py,LanceDB.from_texts -> LanceDB.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/lancedb.py,import_lancedb -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/baiduvectordb.py,BaiduVectorDB.from_texts -> BaiduVectorDB.__init__ -> BaiduVectorDB._create_table -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/baiduvectordb.py,BaiduVectorDB.from_texts -> BaiduVectorDB.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tencentvectordb.py,TencentVectorDB.from_texts -> TencentVectorDB.__init__ -> TencentVectorDB._create_collection -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tencentvectordb.py,TencentVectorDB.from_texts -> TencentVectorDB.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tencentvectordb.py,TencentVectorDB.from_texts -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tencentvectordb.py,MetaField.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.max_marginal_relevance_search -> TileDB.max_marginal_relevance_search_by_vector -> TileDB.max_marginal_relevance_search_with_score_by_vector -> TileDB.process_index_results -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.similarity_search -> TileDB.similarity_search_with_score -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.max_marginal_relevance_search -> TileDB.max_marginal_relevance_search_by_vector -> TileDB.max_marginal_relevance_search_with_score_by_vector -> TileDB.process_index_results -> pickle.loads
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.similarity_search_by_vector -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.similarity_search -> TileDB.similarity_search_with_score -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> pickle.loads
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.from_embeddings -> TileDB.__from -> TileDB.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.from_embeddings -> TileDB.__from -> TileDB.create -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.similarity_search_by_vector -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> pickle.loads
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.from_texts -> TileDB.__from -> TileDB.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.from_texts -> TileDB.__from -> TileDB.create -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.from_embeddings -> TileDB.__from -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.from_texts -> TileDB.__from -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.load -> TileDB.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,dependable_tiledb_import -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/tiledb.py,TileDB.add_texts -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/sklearn.py,SKLearnVectorStore.from_texts -> SKLearnVectorStore.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/sklearn.py,ParquetSerializer.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/sklearn.py,BsonSerializer.__init__ -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/scann.py,ScaNN.from_embeddings -> ScaNN.__from -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/scann.py,ScaNN.from_texts -> ScaNN.__from -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/scann.py,dependable_scann_import -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/scann.py,ScaNN.load_local -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/vectorstores/scann.py,ScaNN.load_local -> pickle.load
+langchain/libs/community/langchain_community/vectorstores/faiss.py,FAISS.deserialize_from_bytes -> pickle.loads
+langchain/libs/community/langchain_community/vectorstores/faiss.py,FAISS.load_local -> pickle.load
+langchain/libs/community/langchain_community/graphs/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/retrievers/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/retrievers/tfidf.py,TFIDFRetriever.load_local -> pickle.load
+langchain/libs/community/langchain_community/docstore/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/agent_toolkits/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/agent_toolkits/playwright/toolkit.py,PlayWrightBrowserToolkit.validate_imports_and_browser_provided -> (ex)langchain_community.tools.playwright.base.lazy_import_playwright_browsers -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/agent_toolkits/playwright/toolkit.py,PlayWrightBrowserToolkit.from_browser -> (ex)langchain_community.tools.playwright.base.lazy_import_playwright_browsers -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/document_transformers/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/chains/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/storage/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/cross_encoders/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/utils.py,import_textstat -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/utils.py,import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/utils.py,import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/arize_callback.py,ArizeCallbackHandler.on_llm_end -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py,ClearMLCallbackHandler.flush_tracker -> ClearMLCallbackHandler._create_session_analysis_df -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py,ClearMLCallbackHandler.on_llm_end -> ClearMLCallbackHandler.analyze_text -> (ex)langchain_community.callbacks.utils.import_textstat -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py,ClearMLCallbackHandler.on_llm_end -> ClearMLCallbackHandler.analyze_text -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py,ClearMLCallbackHandler.flush_tracker -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py,ClearMLCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py,ClearMLCallbackHandler.flush_tracker -> import_clearml -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py,ClearMLCallbackHandler.__init__ -> import_clearml -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/context_callback.py,ContextCallbackHandler.__init__ -> import_context -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.on_agent_finish -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.on_agent_action -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.on_chain_start -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.on_tool_start -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.flush_tracker -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.on_llm_start -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.on_chain_end -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.on_tool_end -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.on_llm_end -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.__init__ -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/aim_callback.py,AimCallbackHandler.setup -> import_aim -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/whylabs_callback.py,WhyLabsCallbackHandler.from_params -> import_langkit -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/whylabs_callback.py,WhyLabsCallbackHandler.from_params -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py,FlyteCallbackHandler.on_llm_end -> analyze_text -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py,FlyteCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_textstat -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py,FlyteCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py,FlyteCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py,FlyteCallbackHandler.__init__ -> import_flytekit -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py,MlflowCallbackHandler.flush_tracker -> MlflowCallbackHandler._create_session_analysis_df -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py,MlflowCallbackHandler.on_llm_end -> analyze_text -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py,MlflowCallbackHandler.flush_tracker -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py,MlflowCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_textstat -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py,MlflowCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py,MlflowCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py,MlflowCallbackHandler.__init__ -> MlflowLogger.__init__ -> import_mlflow -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py,MlflowCallbackHandler.__init__ -> import_mlflow -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/fiddler_callback.py,FiddlerCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/fiddler_callback.py,FiddlerCallbackHandler.__init__ -> import_fiddler -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/infino_callback.py,InfinoCallbackHandler.on_chat_model_start -> get_num_tokens -> import_tiktoken -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/infino_callback.py,InfinoCallbackHandler.on_llm_end -> get_num_tokens -> import_tiktoken -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/infino_callback.py,InfinoCallbackHandler.__init__ -> import_infino -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/uptrain_callback.py,UpTrainCallbackHandler.on_retriever_end -> import_uptrain -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/uptrain_callback.py,UpTrainCallbackHandler.on_llm_end -> import_uptrain -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/uptrain_callback.py,UpTrainCallbackHandler.__init__ -> import_uptrain -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.flush_tracker -> WandbCallbackHandler._create_session_analysis_df -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.flush_tracker -> WandbCallbackHandler._create_session_analysis_df -> construct_html_from_prompt_and_generation -> import_wandb -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_textstat -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.on_llm_end -> analyze_text -> (ex)langchain_community.callbacks.utils.import_textstat -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.on_llm_end -> analyze_text -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.flush_tracker -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> import_wandb -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.on_llm_end -> analyze_text -> import_wandb -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py,WandbCallbackHandler.flush_tracker -> import_wandb -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py,CometCallbackHandler.flush_tracker -> CometCallbackHandler._log_session -> CometCallbackHandler._create_session_analysis_dataframe -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py,CometCallbackHandler.on_llm_end -> CometCallbackHandler._log_text_metrics -> _summarize_metrics_for_generated_outputs -> (ex)langchain_community.callbacks.utils.import_pandas -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py,CometCallbackHandler.on_llm_end -> CometCallbackHandler._get_complexity_metrics -> _fetch_text_complexity_metrics -> (ex)langchain_community.callbacks.utils.import_textstat -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py,CometCallbackHandler.flush_tracker -> CometCallbackHandler._log_session -> CometCallbackHandler._log_visualizations -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py,CometCallbackHandler.flush_tracker -> CometCallbackHandler._reset -> CometCallbackHandler.__init__ -> (ex)langchain_community.callbacks.utils.import_spacy -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py,CometCallbackHandler.flush_tracker -> CometCallbackHandler._reset -> CometCallbackHandler.__init__ -> _get_experiment -> import_comet_ml -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py,CometCallbackHandler.flush_tracker -> CometCallbackHandler._reset -> CometCallbackHandler.__init__ -> import_comet_ml -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/callbacks/tracers/comet.py,CometTracer.__init__ -> CometTracer._initialize_comet_modules -> import_comet_llm_api -> (ex)langchain_core.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/chat_loaders/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/airbyte.py,AirbyteZendeskSupportLoader.__init__ -> (ex)langchain_core.utils.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/airbyte.py,AirbyteSalesforceLoader.__init__ -> (ex)langchain_core.utils.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/airbyte.py,AirbyteTypeformLoader.__init__ -> (ex)langchain_core.utils.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/airbyte.py,AirbyteHubspotLoader.__init__ -> (ex)langchain_core.utils.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/airbyte.py,AirbyteShopifyLoader.__init__ -> (ex)langchain_core.utils.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/airbyte.py,AirbyteStripeLoader.__init__ -> (ex)langchain_core.utils.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/airbyte.py,AirbyteGongLoader.__init__ -> (ex)langchain_core.utils.utils.guard_import -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/blob_loaders/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/document_loaders/parsers/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/embeddings/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/community/langchain_community/embeddings/fastembed.py,FastEmbedEmbeddings.validate_environment -> importlib.import_module
+langchain/libs/community/langchain_community/chat_models/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/langchain/langchain/retrievers/document_compressors/__init__.py,__getattr__ -> importlib.import_module
+langchain/libs/langchain/langchain/_api/module_import.py,import_by_name -> importlib.import_module
+langchain/libs/core/langchain_core/_import_utils.py,import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/tools/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/runnables/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/documents/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/messages/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/output_parsers/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/indexing/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/vectorstores/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/utils/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/utils/utils.py,guard_import -> importlib.import_module
+langchain/libs/core/langchain_core/_api/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/load/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/load/load.py,Reviver.__call__ -> importlib.import_module
+langchain/libs/core/langchain_core/prompts/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/callbacks/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/outputs/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/document_loaders/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/example_selectors/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/embeddings/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/language_models/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/core/langchain_core/tracers/__init__.py,__getattr__ -> (ex)langchain_core._import_utils.import_attr -> importlib.import_module
+langchain/libs/cli/langchain_cli/dev_scripts.py,create_demo_server_configurable -> create_demo_server -> __import__
+langchain/libs/cli/langchain_cli/dev_scripts.py,create_demo_server_chat -> create_demo_server -> __import__
+langchain/libs/cli/langchain_cli/namespaces/app.py,new -> add -> subprocess.run
+langchain/libs/cli/langchain_cli/namespaces/template.py,new -> subprocess.run
+langchain/libs/cli/langchain_cli/namespaces/integration.py,create_doc -> new -> subprocess.run
+langchain/libs/cli/langchain_cli/namespaces/migrate/generate/generic.py,generate_simplified_migrations -> generate_top_level_imports -> importlib.import_module
+langchain/libs/cli/langchain_cli/namespaces/migrate/generate/generic.py,generate_simplified_migrations -> generate_raw_migrations -> importlib.import_module
+langchain/libs/cli/langchain_cli/namespaces/migrate/generate/partner.py,get_migrations_for_partner_package -> importlib.import_module
+
+There are 83 taint file out of 2886 files in total
+Taint Chain Found in 2.88% of Files.
+Run-time: 46.7006 s

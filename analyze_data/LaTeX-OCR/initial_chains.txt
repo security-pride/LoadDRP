@@ -1,0 +1,28 @@
+
+File Path: dataset/LaTeX-OCR/pix2tex/__main__.py
+---main -> (ex)cli.main -> LatexOCR.__init__ -> torch.load
+---main -> (ex)cli.main -> LatexOCR.__init__ -> yaml.load
+
+File Path: dataset/LaTeX-OCR/pix2tex/train_resizer.py
+---main -> torch.load
+
+File Path: dataset/LaTeX-OCR/pix2tex/cli.py
+---main -> LatexOCR.__init__ -> torch.load
+---main -> LatexOCR.__init__ -> yaml.load
+
+File Path: dataset/LaTeX-OCR/pix2tex/train.py
+---train -> (ex)pix2tex.dataset.dataset.Im2LatexDataset.load -> pickle.load
+---train -> torch.load
+
+File Path: dataset/LaTeX-OCR/pix2tex/dataset/dataset.py
+---Im2LatexDataset.load -> pickle.load
+
+File Path: dataset/LaTeX-OCR/pix2tex/dataset/preprocessing/preprocess_formulas.py
+---main -> subprocess.call
+
+File Path: dataset/LaTeX-OCR/pix2tex/api/run.py
+---start_frontend -> subprocess.call
+---start_api -> subprocess.call
+There are 7 taint file out of 40 files in total
+Taint Chain Found in 17.50% of Files.
+run-time : 0.3451 s

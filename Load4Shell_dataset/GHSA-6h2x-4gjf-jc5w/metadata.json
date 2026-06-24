@@ -1,0 +1,21 @@
+{
+  "cve": "GHSA-6h2x-4gjf-jc5w",
+  "records": [
+    {
+      "type": "T01: Loading External Models",
+      "loaded_file_type": "model file",
+      "repository": "autogluon/autogluon",
+      "version": "v0.5.1",
+      "source": {
+        "func": "load",
+        "param": "path"
+      },
+      "sink": {
+        "func": "yaml.load"
+      },
+      "location": [
+        "autogluon-0.5.1/autogluon-0.5.1/multimodal/src/autogluon/multimodal/predictor.py"
+      ]
+    }
+  ]
+}

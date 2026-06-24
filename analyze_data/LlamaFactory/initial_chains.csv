@@ -1,0 +1,14 @@
+File Path,Taint Chain Step
+dataset/LlamaFactory/src/llamafactory/train/tuner.py,run_exp -> _training_function -> (ex)ppo.run_ppo -> (ex)callbacks.fix_valuehead_checkpoint -> torch.load
+dataset/LlamaFactory/src/llamafactory/train/tuner.py,run_exp -> _training_function -> (ex)rm.run_rm -> (ex)callbacks.fix_valuehead_checkpoint -> torch.load
+dataset/LlamaFactory/src/llamafactory/train/trainer_utils.py,create_reward_model -> (ex)model.load_valuehead_params -> torch.load
+dataset/LlamaFactory/src/llamafactory/train/callbacks.py,FixValueHeadModelCallback.on_save -> fix_valuehead_checkpoint -> torch.load
+dataset/LlamaFactory/src/llamafactory/train/ppo/workflow.py,run_ppo -> (ex)trainer_utils.create_reward_model -> (ex)model.load_valuehead_params -> torch.load
+dataset/LlamaFactory/src/llamafactory/train/ppo/workflow.py,run_ppo -> (ex)callbacks.fix_valuehead_checkpoint -> torch.load
+dataset/LlamaFactory/src/llamafactory/train/rm/workflow.py,run_rm -> (ex)callbacks.fix_valuehead_checkpoint -> torch.load
+dataset/LlamaFactory/src/llamafactory/v1/plugins/model_plugins/kernels/interface.py,scan_all_kernels -> importlib.import_module
+dataset/LlamaFactory/src/llamafactory/model/model_utils/valuehead.py,load_valuehead_params -> torch.load
+
+There are 7 taint file out of 208 files in total
+Taint Chain Found in 3.37% of Files.
+Run-time: 2.2014 s

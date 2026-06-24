@@ -1,0 +1,6 @@
+File Path,Taint Chain Step
+dataset/paper_qa_main/paper_qa_main/src/paperqa/agents/search.py,SearchDocumentStorage.read_from_string -> pickle.loads
+
+There are 1 taint file out of 41 files in total
+Taint Chain Found in 2.44% of Files.
+Run-time: 0.7321 s

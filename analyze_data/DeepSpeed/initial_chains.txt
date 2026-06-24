@@ -1,0 +1,153 @@
+
+File Path: dataset/DeepSpeed/op_builder/builder.py
+---OpBuilder.load -> importlib.import_module
+
+File Path: dataset/DeepSpeed/op_builder/hpu/transformer_inference.py
+---InferenceBuilder.load -> importlib.import_module
+
+File Path: dataset/DeepSpeed/op_builder/xpu/builder.py
+---SYCLOpBuilder.load -> importlib.import_module
+
+File Path: dataset/DeepSpeed/accelerator/hpu_accelerator.py
+---HPU_Accelerator.create_op_builder -> HPU_Accelerator._lazy_init_class_dict -> importlib.import_module
+---HPU_Accelerator.get_op_builder -> HPU_Accelerator._lazy_init_class_dict -> importlib.import_module
+
+File Path: dataset/DeepSpeed/accelerator/npu_accelerator.py
+---NPU_Accelerator.create_op_builder -> NPU_Accelerator.get_op_builder -> NPU_Accelerator._lazy_init_class_dict -> importlib.import_module
+
+File Path: dataset/DeepSpeed/accelerator/xpu_accelerator.py
+---XPU_Accelerator.create_op_builder -> XPU_Accelerator.get_op_builder -> XPU_Accelerator._lazy_init_class_dict -> importlib.import_module
+
+File Path: dataset/DeepSpeed/accelerator/mlu_accelerator.py
+---MLU_Accelerator.create_op_builder -> MLU_Accelerator.get_op_builder -> MLU_Accelerator._lazy_init_class_dict -> importlib.import_module
+
+File Path: dataset/DeepSpeed/accelerator/cuda_accelerator.py
+---CUDA_Accelerator.create_op_builder -> CUDA_Accelerator._lazy_init_class_dict -> importlib.import_module
+---CUDA_Accelerator.get_op_builder -> CUDA_Accelerator._lazy_init_class_dict -> importlib.import_module
+
+File Path: dataset/DeepSpeed/accelerator/sdaa_accelerator.py
+---SDAA_Accelerator.create_op_builder -> SDAA_Accelerator.get_op_builder -> SDAA_Accelerator._lazy_init_class_dict -> importlib.import_module
+
+File Path: dataset/DeepSpeed/csrc/aio/py_test/torch_io.py
+---TorchIO_Engine.read -> torch.load
+
+File Path: dataset/DeepSpeed/csrc/aio/py_test/torch_fastio_engine.py
+---Torch_FastIO_Engine.read -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/nvme/torch_io.py
+---TorchIO_Engine.read -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/nvme/torch_fastio_engine.py
+---Torch_FastIO_Engine.read -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/checkpoint/deepspeed_checkpoint.py
+---DeepSpeedCheckpoint.get_checkpoint_info -> DeepSpeedCheckpoint._get_checkpoint_value -> torch.load
+---DeepSpeedCheckpoint.get_args -> DeepSpeedCheckpoint._get_checkpoint_value -> torch.load
+---DeepSpeedCheckpoint.__init__ -> DeepSpeedCheckpoint._build_global_state -> torch.load
+---DeepSpeedCheckpoint.get_2d_parallel_state -> torch.load
+---DeepSpeedCheckpoint.get_transformer_state -> torch.load
+---DeepSpeedCheckpoint.get_final_norm_state -> torch.load
+---DeepSpeedCheckpoint.get_embedding_state -> torch.load
+---DeepSpeedCheckpoint.get_iteration -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/checkpoint/universal_checkpoint.py
+---load_hp_checkpoint_state -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/checkpoint/ds_to_universal.py
+---merge_zero3_slices -> _merge_zero_shards -> torch.load
+---merge_tp_slices -> _merge_zero_shards -> torch.load
+---main -> _save_optimizer_state_stage3 -> torch.load
+---main -> _parse_model_states_stage3 -> torch.load
+---main -> _inject_missing_state -> torch.load
+---extract_zero_shards_stage3 -> torch.load
+---main -> _get_zero_stage -> torch.load
+---main -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/checkpoint/zero_checkpoint.py
+---ZeROCheckpoint.get_state_for_rank -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/torch_autocast.py
+---init_autocast_params -> importlib.import_module
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/engine.py
+---DeepSpeedEngine.load_checkpoint -> DeepSpeedEngine._load_checkpoint -> (ex)deepspeed.utils.zero_to_fp32.get_fp32_state_dict_from_zero_checkpoint -> _get_fp32_state_dict_from_zero_checkpoint -> parse_optim_states -> torch.load
+---DeepSpeedEngine.load_checkpoint -> DeepSpeedEngine._load_checkpoint -> (ex)deepspeed.utils.zero_to_fp32.get_fp32_state_dict_from_zero_checkpoint -> _get_fp32_state_dict_from_zero_checkpoint -> parse_model_states -> torch.load
+---DeepSpeedEngine.__init__ -> (ex)deepspeed.runtime.torch_autocast.init_autocast_params -> importlib.import_module
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/base_optimizer.py
+---ZeROOptimizer.load_hp_checkpoint_state_from_checkpoint_dir -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/checkpoint_engine/nebula_checkpoint_engine.py
+---NebulaCheckpointEngine.load -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/checkpoint_engine/fast_checkpoint_engine.py
+---FastCheckpointEngine.load -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/checkpoint_engine/torch_checkpoint_engine.py
+---TorchCheckpointEngine.load -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/checkpoint_engine/decoupled_checkpoint_engine.py
+---DecoupledCheckpointEngine.load -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/tensor_parallel/tp_manager.py
+---TpTrainingManager.__init__ -> TpTrainingManager._apply_policies -> TpTrainingManager._apply_injection_policy -> (ex)deepspeed.module_inject.replace_transformer_layer -> replace_module -> torch.load
+---TpTrainingManager.__init__ -> TpTrainingManager._apply_policies -> TpTrainingManager._apply_injection_policy -> (ex)deepspeed.module_inject.replace_transformer_layer -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/zero/stage3.py
+---DeepSpeedZeroOptimizer_Stage3.load_state_dict -> DeepSpeedZeroOptimizer_Stage3._load_universal_checkpoint -> DeepSpeedZeroOptimizer_Stage3.load_hp_checkpoint_state_from_checkpoint_dir_stage3 -> DeepSpeedZeroOptimizer_Stage3.load_hp_checkpoint_state -> torch.load
+---DeepSpeedZeroOptimizer_Stage3.load_state_dict -> DeepSpeedZeroOptimizer_Stage3._load_universal_checkpoint -> DeepSpeedZeroOptimizer_Stage3.load_hp_checkpoint_state_from_checkpoint_dir_stage3 -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/runtime/data_pipeline/data_sampling/data_analyzer.py
+---DataAnalyzer.run_map_reduce -> DataAnalyzer.run_map -> DataAnalyzer.run_map_helper -> DataAnalyzer.init_metric_results -> os.system
+
+File Path: dataset/DeepSpeed/deepspeed/ops/sparse_attention/matmul.py
+---_sparse_matmul._dds_matmul -> importlib.import_module
+---_sparse_matmul._dsd_matmul -> importlib.import_module
+
+File Path: dataset/DeepSpeed/deepspeed/ops/transformer/inference/triton/matmul_ext.py
+---AutotuneCacheManager.load -> pickle.load
+
+File Path: dataset/DeepSpeed/deepspeed/module_inject/replace_module.py
+---replace_transformer_layer -> replace_module -> torch.load
+---revert_transformer_layer -> replace_module -> torch.load
+---replace_transformer_layer -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/module_inject/containers/internlm.py
+---InternLMLayerPolicy.__init__ -> InternLMLayerPolicy._init_orig_layer_class_once -> importlib.import_module
+
+File Path: dataset/DeepSpeed/deepspeed/utils/zero_to_fp32.py
+---convert_zero_checkpoint_to_fp32_state_dict -> get_fp32_state_dict_from_zero_checkpoint -> _get_fp32_state_dict_from_zero_checkpoint -> parse_optim_states -> torch.load
+---convert_zero_checkpoint_to_fp32_state_dict -> get_fp32_state_dict_from_zero_checkpoint -> _get_fp32_state_dict_from_zero_checkpoint -> parse_model_states -> torch.load
+---load_state_dict_from_zero_checkpoint -> get_fp32_state_dict_from_zero_checkpoint -> _get_fp32_state_dict_from_zero_checkpoint -> parse_optim_states -> torch.load
+---load_state_dict_from_zero_checkpoint -> get_fp32_state_dict_from_zero_checkpoint -> _get_fp32_state_dict_from_zero_checkpoint -> parse_model_states -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/inference/engine.py
+---InferenceEngine.__init__ -> InferenceEngine._apply_injection_policy -> (ex)module_inject.replace_transformer_layer -> replace_module -> torch.load
+---InferenceEngine.__init__ -> InferenceEngine._apply_injection_policy -> (ex)module_inject.replace_transformer_layer -> torch.load
+---InferenceEngine._load_checkpoint -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/inference/v2/engine_factory.py
+---build_hf_engine -> build_engine_from_ds_checkpoint -> pickle.load
+
+File Path: dataset/DeepSpeed/deepspeed/inference/v2/model_implementations/inference_policy_base.py
+---InferenceV2Policy.build_model -> InferenceV2Policy.populate_model_parameters -> torch.load
+
+File Path: dataset/DeepSpeed/deepspeed/comm/ccl.py
+---CCLBackend.all_gather_into_tensor -> CCLBackend.run_collective -> eval
+---CCLBackend.reduce_scatter_tensor -> CCLBackend.run_collective -> eval
+---CCLBackend.inference_all_reduce -> CCLBackend.run_collective -> eval
+---CCLBackend.all_to_all_single -> CCLBackend.run_collective -> eval
+---CCLBackend.monitored_barrier -> CCLBackend.run_collective -> eval
+---CCLBackend.reduce_scatter -> CCLBackend.run_collective -> eval
+---CCLBackend.all_reduce -> CCLBackend.run_collective -> eval
+---CCLBackend.all_gather -> CCLBackend.run_collective -> eval
+---CCLBackend.broadcast -> CCLBackend.run_collective -> eval
+---CCLBackend.scatter -> CCLBackend.run_collective -> eval
+---CCLBackend.barrier -> CCLBackend.run_collective -> eval
+---CCLBackend.gather -> CCLBackend.run_collective -> eval
+---CCLBackend.reduce -> CCLBackend.run_collective -> eval
+---CCLBackend.send -> CCLBackend.run_collective -> eval
+---CCLBackend.recv -> CCLBackend.run_collective -> eval
+There are 36 taint file out of 694 files in total
+Taint Chain Found in 5.19% of Files.
+run-time : 7.8387 s

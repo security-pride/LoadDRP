@@ -1,0 +1,4414 @@
+dataset/paddle/_classes.pyFunction: PaddleClassesModule.import_module
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "import_module",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数直接调用了Python的`import_module`函数，可以动态加载任意模块。如果用户通过不可信的远程数据或本地路径指定了模块名，可能会导致加载恶意模块或触发后续危险操作（如反序列化）。根据防御性设计原则，应视为潜在Source。"
+}
+```
+dataset/paddle/_paddle_docs.pyFunction: add_doc_and_signature
+Docstring:
+Add docstr for function (paddle.*) and method (paddle.Tensor.*) if method exists
+
+Response:
+```json
+{
+    "函数名": "add_doc_and_signature",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是为函数或方法添加文档字符串和签名，不涉及从本地或远程加载数据、模型、配置文件或模板。它仅操作已有的函数或方法的属性，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/_paddle_docs.pyFunction: _parse_function_signature
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "_parse_function_signature",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是通过编译和执行代码字符串来解析函数签名，并未涉及从本地路径或远程加载模型、数据集或配置文件。虽然它使用了动态代码执行（`compile`和`eval`），但这并不直接与LoadRCE漏洞的定义相关。LoadRCE漏洞的核心在于加载外部数据导致远程代码执行，而此函数的行为不符合可疑Source分类标准中的任何一条。"
+}
+```
+dataset/paddle/_ops.pyFunction: PaddleOpsModule.import_module
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "import_module",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅接受一个模块名称作为输入，并通过Python内置的`import_module`函数动态导入模块。它不涉及从本地路径或远程加载外部数据（如模型权重、数据集或配置文件），也不直接与不可信的远程数据交互。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/_ops.pyFunction: import_module
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "import_module",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `importlib.import_module` 动态加载模块，如果模块名称是由用户控制的（例如从远程或不可信来源获取），可能会导致加载恶意模块或触发反序列化漏洞。尽管函数本身不直接涉及远程数据交互，但根据防御性设计原则，动态加载模块的行为可能成为潜在的攻击面。"
+}
+```
+dataset/paddle/quantization/factory.pyFunction: wrapper
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "wrapper",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是通过动态生成代码和类来包装目标类，并未涉及从本地路径或远程加载外部数据（如模型、数据集、配置文件等）。虽然使用了`exec`函数执行动态生成的代码字符串，但这部分代码是内部生成的，不依赖于用户输入或外部不可信数据。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/vision/image.pyFunction: image_load
+Docstring:
+Load an image.
+
+Args:
+    path (str): Path of the image.
+    backend (str, optional): The image decoding backend type. Options are
+        `cv2`, `pil`, `None`. If backend is None, the global _imread_backend
+        specified by :ref:`api_paddle_vision_set_image_backend` will be used. Default: None.
+
+Returns:
+    PIL.Image or np.array: Loaded image.
+
+Examples:
+
+    .. code-block:: python
+
+        >>> import numpy as np
+        >>> from PIL import Image
+        >>> from paddle.vision import image_load, set_image_backend
+
+        >>> fake_img = Image.fromarray((np.random.random((32, 32, 3)) * 255).astype('uint8'))
+
+        >>> path = 'temp.png'
+        >>> fake_img.save(path)
+
+        >>> set_image_backend('pil')
+
+        >>> pil_img = image_load(path).convert('RGB')  # type: ignore
+
+        >>> print(type(pil_img))
+        <class 'PIL.Image.Image'>
+
+        >>> # use opencv as backend
+        >>> set_image_backend('cv2')
+
+        >>> np_img = image_load(path)
+        >>> print(type(np_img))
+        <class 'numpy.ndarray'>
+
+Response:
+```json
+{
+    "函数名": "image_load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地路径参数 `path` 并尝试加载图像文件。根据可疑 Source 分类标准中的 `local_path` 类别，函数涉及从本地路径加载数据，可能存在用户通过不可信的本地路径加载恶意文件的风险。即使不直接涉及远程数据交互，但根据防御性设计原则，也应视为潜在 Source。"
+}
+```
+dataset/paddle/vision/models/densenet.pyFunction: densenet121
+Docstring:
+DenseNet 121-layer model from
+`"Densely Connected Convolutional Networks" <https://arxiv.org/pdf/1608.06993.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`DenseNet <api_paddle_vision_models_DenseNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of DenseNet 121-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import densenet121
+
+        >>> # Build model
+        >>> model = densenet121()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = densenet121(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "densenet121",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个参数 `pretrained`，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些权重可能是从远程（如 ImageNet）下载的。虽然具体下载行为可能由内部函数 `_densenet` 实现，但此函数作为入口点，符合 'remote_model' 分类标准。因此，它可能成为 LoadRCE 漏洞的潜在 Source。"
+}
+```
+dataset/paddle/vision/models/densenet.pyFunction: densenet161
+Docstring:
+DenseNet 161-layer model from
+`"Densely Connected Convolutional Networks" <https://arxiv.org/pdf/1608.06993.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`DenseNet <api_paddle_vision_models_DenseNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of DenseNet 161-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import densenet161
+
+        >>> # Build model
+        >>> model = densenet161()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = densenet161(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "densenet161",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持通过参数 `pretrained` 从远程加载预训练权重（如 ImageNet 的预训练权重）。根据分类标准，这属于 **remote_model** 类型，因为它可能触发从远程模型仓库下载数据的行为。即使加载的是本地路径的数据，也可能涉及用户先下载不可信数据后再调用函数加载的情况，因此应视为潜在 Source。"
+}
+```
+dataset/paddle/vision/models/densenet.pyFunction: densenet169
+Docstring:
+DenseNet 169-layer model from
+`"Densely Connected Convolutional Networks" <https://arxiv.org/pdf/1608.06993.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`DenseNet <api_paddle_vision_models_DenseNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of DenseNet 169-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import densenet169
+
+        >>> # Build model
+        >>> model = densenet169()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = densenet169(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "densenet169",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档示例，这些权重可能是从远程（如 ImageNet）下载的。因此，该函数符合 `remote_model` 分类标准，即支持从远程模型仓库加载模型权重。此外，根据防御性设计原则，即使不直接加载模型/数据集，只要返回数据可能影响后续行为（如反序列化），也应视为潜在 Source。"
+}
+```
+dataset/paddle/vision/models/densenet.pyFunction: densenet201
+Docstring:
+DenseNet 201-layer model from
+`"Densely Connected Convolutional Networks" <https://arxiv.org/pdf/1608.06993.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`DenseNet <api_paddle_vision_models_DenseNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of DenseNet 201-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import densenet201
+
+        >>> # Build model
+        >>> model = densenet201()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = densenet201(pretrained=True)
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "densenet201",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些权重是从 ImageNet 下载的，属于远程数据交互（`remote_model`）。此外，虽然函数本身没有直接暴露远程路径或配置文件，但通过 `pretrained=True` 的行为可能触发从远程仓库下载数据的行为，因此符合 LoadRCE 漏洞的 Source 分类标准（尤其是 `remote_model`）。"
+}
+```
+dataset/paddle/vision/models/densenet.pyFunction: densenet264
+Docstring:
+DenseNet 264-layer model from
+`"Densely Connected Convolutional Networks" <https://arxiv.org/pdf/1608.06993.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`DenseNet <api_paddle_vision_models_DenseNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of DenseNet 264-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import densenet264
+
+        >>> # Build model
+        >>> model = densenet264()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = densenet264(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "densenet264",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持通过 `pretrained` 参数加载预训练权重。当 `pretrained=True` 时，会从远程（如 ImageNet）下载预训练模型权重。根据标准，这属于 **remote_model** 类型的 Source，因为它涉及从远程仓库加载模型权重。"
+}
+```
+dataset/paddle/vision/models/alexnet.pyFunction: alexnet
+Docstring:
+AlexNet model from
+`"ImageNet Classification with Deep Convolutional Neural Networks"
+<https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`AlexNet <api_paddle_vision_AlexNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of AlexNet model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import alexnet
+
+        >>> # Build model
+        >>> model = alexnet()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = alexnet(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "alexnet",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pretrained` 参数支持加载预训练权重。当 `pretrained=True` 时，可能会从远程仓库（如 ImageNet）下载模型权重，符合 `remote_model` 分类标准。此外，虽然具体实现细节未明确展示，但根据防御性设计原则，涉及远程数据交互的函数应视为潜在 Source。"
+}
+```
+dataset/paddle/vision/models/inceptionv3.pyFunction: inception_v3
+Docstring:
+Inception v3 model from
+`"Rethinking the Inception Architecture for Computer Vision" <https://arxiv.org/pdf/1512.00567.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`InceptionV3 <api_paddle_vision_models_InceptionV3>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of Inception v3 model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import inception_v3
+
+        >>> # Build model
+        >>> model = inception_v3()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = inception_v3(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 299, 299])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "inception_v3",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持从远程加载预训练权重（通过 `pretrained=True` 参数）。当 `pretrained=True` 时，函数会调用 `get_weights_path_from_url` 从远程 URL 下载模型权重，并通过 `paddle.load` 加载这些权重。这种行为符合 'remote_model' 分类标准，因为用户可能通过此函数从不可信的远程源加载数据，从而可能导致 RCE 漏洞。"
+}
+```
+dataset/paddle/vision/models/shufflenetv2.pyFunction: shufflenet_v2_x0_25
+Docstring:
+ShuffleNetV2 with 0.25x output channels, as described in
+`"ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design" <https://arxiv.org/pdf/1807.11164.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ShuffleNetV2 <api_paddle_vision_models_ShuffleNetV2>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ShuffleNetV2 with 0.25x output channels.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import shufflenet_v2_x0_25
+
+        >>> # build model
+        >>> model = shufflenet_v2_x0_25()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = shufflenet_v2_x0_25(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "shufflenet_v2_x0_25",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pretrained` 参数支持从远程加载预训练权重（如 ImageNet）。虽然具体实现细节未明确展示，但根据常见模型加载行为，通常会涉及从远程仓库下载权重文件。这符合 `remote_model` 分类标准，即函数支持从远程模型仓库加载模型权重。"
+}
+```
+dataset/paddle/vision/models/shufflenetv2.pyFunction: shufflenet_v2_x0_33
+Docstring:
+ShuffleNetV2 with 0.33x output channels, as described in
+`"ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design" <https://arxiv.org/pdf/1807.11164.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ShuffleNetV2 <api_paddle_vision_models_ShuffleNetV2>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ShuffleNetV2 with 0.33x output channels.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import shufflenet_v2_x0_33
+
+        >>> # build model
+        >>> model = shufflenet_v2_x0_33()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = shufflenet_v2_x0_33(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "shufflenet_v2_x0_33",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些权重是从 ImageNet 加载的，通常是通过远程下载获取的。因此，该函数符合 `remote_model` 分类标准，即从远程模型仓库加载模型权重。即使不直接调用远程下载函数，但通过配置触发下载行为也可能引入潜在的安全风险。"
+}
+```
+dataset/paddle/vision/models/shufflenetv2.pyFunction: shufflenet_v2_swish
+Docstring:
+ShuffleNetV2 with swish activation function, as described in
+`"ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design" <https://arxiv.org/pdf/1807.11164.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ShuffleNetV2 <api_paddle_vision_models_ShuffleNetV2>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ShuffleNetV2 with swish activation function.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import shufflenet_v2_swish
+
+        >>> # build model
+        >>> model = shufflenet_v2_swish()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = shufflenet_v2_swish(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "shufflenet_v2_swish",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个参数 `pretrained`，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些权重可能是从远程（如 ImageNet）下载的。此外，函数内部调用了 `_shufflenet_v2` 函数，可能涉及从远程仓库下载模型权重的行为。因此，根据分类标准中的 `remote_model` 和防御性设计原则，此函数应视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/vision/models/shufflenetv2.pyFunction: shufflenet_v2_x0_5
+Docstring:
+ShuffleNetV2 with 0.5x output channels, as described in
+`"ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design" <https://arxiv.org/pdf/1807.11164.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ShuffleNetV2 <api_paddle_vision_models_ShuffleNetV2>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ShuffleNetV2 with 0.5x output channels.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import shufflenet_v2_x0_5
+
+        >>> # build model
+        >>> model = shufflenet_v2_x0_5()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = shufflenet_v2_x0_5(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "shufflenet_v2_x0_5",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些预训练权重是从 ImageNet 加载的，通常是通过远程模型仓库（如 Hugging Face Hub 或其他类似平台）获取的。因此，该函数符合 `remote_model` 分类标准，可能成为 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/paddle/vision/models/shufflenetv2.pyFunction: shufflenet_v2_x1_0
+Docstring:
+ShuffleNetV2 with 1.0x output channels, as described in
+`"ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design" <https://arxiv.org/pdf/1807.11164.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ShuffleNetV2 <api_paddle_vision_models_ShuffleNetV2>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ShuffleNetV2 with 1.0x output channels.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import shufflenet_v2_x1_0
+
+        >>> # build model
+        >>> model = shufflenet_v2_x1_0()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = shufflenet_v2_x1_0(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "shufflenet_v2_x1_0",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持通过 `pretrained=True` 参数加载预训练权重，这意味着它可能从远程仓库（如 ImageNet）下载模型权重。根据标准 2（remote_model），这种从远程模型仓库加载模型的行为属于潜在的 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/paddle/vision/models/shufflenetv2.pyFunction: shufflenet_v2_x1_5
+Docstring:
+ShuffleNetV2 with 1.5x output channels, as described in
+`"ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design" <https://arxiv.org/pdf/1807.11164.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ShuffleNetV2 <api_paddle_vision_models_ShuffleNetV2>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ShuffleNetV2 with 1.5x output channels.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import shufflenet_v2_x1_5
+
+        >>> # build model
+        >>> model = shufflenet_v2_x1_5()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = shufflenet_v2_x1_5(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "shufflenet_v2_x1_5",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个`pretrained`参数，当设置为`True`时，会加载预训练的权重。根据文档描述，这些权重可能是从远程（如ImageNet）下载的。虽然具体实现细节未明确说明，但根据防御性设计原则，涉及远程数据加载的行为应视为潜在Source。此外，`**kwargs`可能传递额外的配置或参数，进一步影响数据加载行为。"
+}
+```
+dataset/paddle/vision/models/shufflenetv2.pyFunction: shufflenet_v2_x2_0
+Docstring:
+ShuffleNetV2 with 2.0x output channels, as described in
+`"ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design" <https://arxiv.org/pdf/1807.11164.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ShuffleNetV2 <api_paddle_vision_models_ShuffleNetV2>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ShuffleNetV2 with 2.0x output channels.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import shufflenet_v2_x2_0
+
+        >>> # build model
+        >>> model = shufflenet_v2_x2_0()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = shufflenet_v2_x2_0(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "shufflenet_v2_x2_0",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些预训练权重是从 ImageNet 加载的，可能涉及从远程仓库下载数据。因此，该函数符合 `remote_model` 分类标准，可能成为 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/paddle/vision/models/mobilenetv2.pyFunction: mobilenet_v2
+Docstring:
+MobileNetV2 from
+`"MobileNetV2: Inverted Residuals and Linear Bottlenecks" <https://arxiv.org/abs/1801.04381>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained on ImageNet. Default: False.
+    scale (float, optional): Scale of channels in each layer. Default: 1.0.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`MobileNetV2 <api_paddle_vision_models_MobileNetV2>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of MobileNetV2 model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import mobilenet_v2
+
+        >>> # Build model
+        >>> model = mobilenet_v2()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = mobilenet_v2(pretrained=True)
+
+        >>> # Build mobilenet v2 with scale=0.5
+        >>> model = mobilenet_v2(scale=0.5)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "mobilenet_v2",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档示例，这些权重可能是从远程（如 ImageNet）下载的。因此，该函数符合 `remote_model` 分类标准，可能作为 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/paddle/vision/models/mobilenetv1.pyFunction: mobilenet_v1
+Docstring:
+MobileNetV1 from
+`"MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications" <https://arxiv.org/abs/1704.04861>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+        on ImageNet. Default: False.
+    scale (float, optional): Scale of channels in each layer. Default: 1.0.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`MobileNetV1 <api_paddle_vision_models_MobileNetV1>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of MobileNetV1 model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import mobilenet_v1
+
+        >>> # Build model
+        >>> model = mobilenet_v1()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = mobilenet_v1(pretrained=True)
+
+        >>> # build mobilenet v1 with scale=0.5
+        >>> model_scale = mobilenet_v1(scale=0.5)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "mobilenet_v1",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。虽然文档没有明确说明权重的来源，但根据常见的实现方式，预训练权重通常是从远程模型仓库（如 Hugging Face Hub 或其他类似的存储库）下载的。这符合 `remote_model` 分类标准。因此，该函数可能作为 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/paddle/vision/models/vgg.pyFunction: vgg11
+Docstring:
+VGG 11-layer model from
+`"Very Deep Convolutional Networks For Large-Scale Image Recognition" <https://arxiv.org/pdf/1409.1556.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    batch_norm (bool, optional): If True, returns a model with batch_norm layer. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`VGG <api_paddle_vision_models_VGG>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of VGG 11-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import vgg11
+
+        >>> # build model
+        >>> model = vgg11()
+
+        >>> # build vgg11 model with batch_norm
+        >>> model = vgg11(batch_norm=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "vgg11",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持通过 `pretrained` 参数从远程加载预训练权重（例如 ImageNet）。虽然函数本身没有直接调用远程下载操作，但根据防御性设计原则，如果用户启用 `pretrained=True`，可能会触发从远程仓库下载模型权重的行为，这属于 `remote_model` 类型的潜在 Source。因此，应视为可疑 Source。"
+}
+```
+dataset/paddle/vision/models/vgg.pyFunction: vgg13
+Docstring:
+VGG 13-layer model from
+`"Very Deep Convolutional Networks For Large-Scale Image Recognition" <https://arxiv.org/pdf/1409.1556.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    batch_norm (bool): If True, returns a model with batch_norm layer. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`VGG <api_paddle_vision_models_VGG>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of VGG 13-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import vgg13
+
+        >>> # build model
+        >>> model = vgg13()
+
+        >>> # build vgg13 model with batch_norm
+        >>> model = vgg13(batch_norm=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "vgg13",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受 `pretrained` 参数，当设置为 `True` 时，会从远程加载预训练的权重（如 ImageNet）。这种行为符合 `remote_model` 分类标准，即从远程模型仓库加载模型权重。因此，该函数可能成为 LoadRCE 漏洞的潜在 Source。"
+}
+```
+dataset/paddle/vision/models/vgg.pyFunction: vgg16
+Docstring:
+VGG 16-layer model from
+`"Very Deep Convolutional Networks For Large-Scale Image Recognition" <https://arxiv.org/pdf/1409.1556.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    batch_norm (bool, optional): If True, returns a model with batch_norm layer. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`VGG <api_paddle_vision_models_VGG>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of VGG 16-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import vgg16
+
+        >>> # build model
+        >>> model = vgg16()
+
+        >>> # build vgg16 model with batch_norm
+        >>> model = vgg16(batch_norm=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "vgg16",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过参数 `pretrained` 控制是否加载预训练权重。如果 `pretrained=True`，可能会从远程仓库（如 ImageNet）下载模型权重，属于 `remote_model` 分类。因此，该函数可能作为 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/paddle/vision/models/vgg.pyFunction: vgg19
+Docstring:
+VGG 19-layer model from
+`"Very Deep Convolutional Networks For Large-Scale Image Recognition" <https://arxiv.org/pdf/1409.1556.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    batch_norm (bool, optional): If True, returns a model with batch_norm layer. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`VGG <api_paddle_vision_models_VGG>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of VGG 19-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import vgg19
+
+        >>> # build model
+        >>> model = vgg19()
+
+        >>> # build vgg19 model with batch_norm
+        >>> model = vgg19(batch_norm=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "vgg19",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受 `pretrained` 参数，当设置为 `True` 时，会从远程加载预训练权重。这种行为符合 `remote_model` 分类标准，即从远程模型仓库加载模型权重。尽管函数本身不直接处理外部数据，但通过 `pretrained=True` 触发的行为可能导致加载不可信的远程数据，从而可能引发 RCE 漏洞。"
+}
+```
+dataset/paddle/vision/models/googlenet.pyFunction: googlenet
+Docstring:
+GoogLeNet (Inception v1) model architecture from
+`"Going Deeper with Convolutions" <https://arxiv.org/pdf/1409.4842.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`GoogLeNet <api_paddle_vision_models_GoogLeNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of GoogLeNet (Inception v1) model.
+
+Examples:
+    .. code-block:: python
+
+        >>> import paddle
+        >>> from paddle.vision.models import googlenet
+
+        >>> # Build model
+        >>> model = googlenet()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = googlenet(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out, out1, out2 = model(x)
+
+        >>> print(out.shape, out1.shape, out2.shape)
+        paddle.Size([1, 1000]) paddle.Size([1, 1000]) paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "googlenet",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持从远程加载预训练权重（通过 `pretrained=True` 参数），具体实现中调用了 `get_weights_path_from_url` 和 `paddle.load` 来下载并加载模型权重。这符合 'remote_model' 分类标准，即函数支持从远程模型仓库加载模型权重。因此，该函数可能成为 LoadRCE 漏洞的潜在 Source。"
+}
+```
+dataset/paddle/vision/models/squeezenet.pyFunction: squeezenet1_0
+Docstring:
+SqueezeNet v1.0 model from
+`"SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and <0.5MB model size"
+<https://arxiv.org/pdf/1602.07360.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`SqueezeNet <api_paddle_vision_models_SqueezeNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of SqueezeNet v1.0 model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import squeezenet1_0
+
+        >>> # build model
+        >>> model = squeezenet1_0()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = squeezenet1_0(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "squeezenet1_0",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。虽然文档中没有明确说明这些权重是从远程模型仓库（如 Hugging Face Hub）下载的，但根据常见的深度学习框架行为（如 PyTorch、TensorFlow），预训练权重通常是从远程服务器下载的。因此，此函数可能涉及从远程加载数据的行为，符合 `remote_model` 分类标准。此外，即使权重是本地路径加载的，也可能受到用户下载不可信数据的影响。"
+}
+```
+dataset/paddle/vision/models/squeezenet.pyFunction: squeezenet1_1
+Docstring:
+SqueezeNet v1.1 model from
+`"SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and <0.5MB model size"
+<https://arxiv.org/pdf/1602.07360.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`SqueezeNet <api_paddle_vision_models_SqueezeNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of SqueezeNet v1.1 model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import squeezenet1_1
+
+        >>> # build model
+        >>> model = squeezenet1_1()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = squeezenet1_1(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "squeezenet1_1",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pretrained` 参数控制是否加载预训练权重。当 `pretrained=True` 时，函数会从远程（如 ImageNet）下载预训练模型权重。这符合 `remote_model` 分类标准，因为涉及从远程仓库加载模型权重，可能触发潜在的危险操作（如反序列化）。因此，根据防御性设计原则，应视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/vision/models/mobilenetv3.pyFunction: mobilenet_v3_small
+Docstring:
+MobileNetV3 Small architecture model from
+`"Searching for MobileNetV3" <https://arxiv.org/abs/1905.02244>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained on ImageNet. Default: False.
+    scale (float, optional): Scale of channels in each layer. Default: 1.0.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`MobileNetV3Small <api_paddle_vision_models_MobileNetV3Small>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of MobileNetV3 Small architecture model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import mobilenet_v3_small
+
+        >>> # Build model
+        >>> model = mobilenet_v3_small()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = mobilenet_v3_small(pretrained=True)
+
+        >>> # Build mobilenet v3 small model with scale=0.5
+        >>> model = mobilenet_v3_small(scale=0.5)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "mobilenet_v3_small",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个`pretrained`参数，当设置为True时，会加载预训练的权重。根据文档示例，这些权重可能是从ImageNet等远程源下载的。因此，该函数符合`remote_model`分类标准，可能从远程模型仓库加载数据，存在潜在的LoadRCE漏洞风险。"
+}
+```
+dataset/paddle/vision/models/mobilenetv3.pyFunction: mobilenet_v3_large
+Docstring:
+MobileNetV3 Large architecture model from
+`"Searching for MobileNetV3" <https://arxiv.org/abs/1905.02244>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained on ImageNet. Default: False.
+    scale (float, optional): Scale of channels in each layer. Default: 1.0.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`MobileNetV3Large <api_paddle_vision_models_MobileNetV3Large>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of MobileNetV3 Large architecture model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import mobilenet_v3_large
+
+        >>> # Build model
+        >>> model = mobilenet_v3_large()
+
+        >>> # Build model and load imagenet pretrained weight
+        >>> # model = mobilenet_v3_large(pretrained=True)
+
+        >>> # Build mobilenet v3 large model with scale=0.5
+        >>> model = mobilenet_v3_large(scale=0.5)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "mobilenet_v3_large",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pretrained` 参数支持从远程加载预训练权重（如 ImageNet），这符合 `remote_model` 分类标准。虽然具体下载行为可能由内部函数 `_mobilenet_v3` 完成，但用户可以通过调用此函数间接触发远程数据加载行为，因此应视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnext101_32x4d
+Docstring:
+ResNeXt-101 32x4d model from
+`"Aggregated Residual Transformations for Deep Neural Networks" <https://arxiv.org/pdf/1611.05431.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNeXt-101 32x4d model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnext101_32x4d
+
+        >>> # build model
+        >>> model = resnext101_32x4d()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnext101_32x4d(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnext101_32x4d",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。虽然文档中没有明确说明权重的来源，但根据常见的实现方式，预训练权重通常是从远程模型仓库（如 Hugging Face Hub 或其他托管服务）下载的。因此，该函数可能涉及远程数据交互（remote_model），符合 LoadRCE 漏洞的 Source 分类标准。此外，即使不直接加载模型/数据集，返回的数据可能影响后续行为（如反序列化），根据防御性设计原则，应视为潜在 Source。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnext101_64x4d
+Docstring:
+ResNeXt-101 64x4d model from
+`"Aggregated Residual Transformations for Deep Neural Networks" <https://arxiv.org/pdf/1611.05431.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNeXt-101 64x4d model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnext101_64x4d
+
+        >>> # build model
+        >>> model = resnext101_64x4d()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnext101_64x4d(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnext101_64x4d",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些权重可能是从远程（如 ImageNet）下载的。虽然具体下载行为可能隐藏在 `_resnet` 函数中，但根据防御性设计原则，如果涉及远程数据交互（如从模型仓库下载权重），应视为潜在的 LoadRCE Source。此外，即使不直接加载模型或数据集，返回的数据可能影响后续行为（如反序列化），因此符合可疑 Source 分类标准中的 **remote_model** 类型。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnext152_32x4d
+Docstring:
+ResNeXt-152 32x4d model from
+`"Aggregated Residual Transformations for Deep Neural Networks" <https://arxiv.org/pdf/1611.05431.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNeXt-152 32x4d model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnext152_32x4d
+
+        >>> # build model
+        >>> model = resnext152_32x4d()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnext152_32x4d(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnext152_32x4d",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持通过 `pretrained` 参数从远程加载预训练权重（如 ImageNet 的预训练模型），符合 `remote_model` 分类标准。尽管未明确显示下载逻辑，但根据常见框架行为（如 PyTorch、PaddlePaddle），此类函数通常会触发从远程仓库下载权重的操作，因此应视为潜在 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnext152_64x4d
+Docstring:
+ResNeXt-152 64x4d model from
+`"Aggregated Residual Transformations for Deep Neural Networks" <https://arxiv.org/pdf/1611.05431.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNeXt-152 64x4d model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnext152_64x4d
+
+        >>> # build model
+        >>> model = resnext152_64x4d()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnext152_64x4d(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnext152_64x4d",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档和示例，这些权重可能是从远程仓库（如 ImageNet）下载的。这符合 `remote_model` 分类标准，因为函数支持从远程模型仓库加载模型权重。此外，即使权重是本地路径加载的，也可能涉及不可信数据（用户可能先下载不可信数据后再调用函数加载），因此应视为潜在 Source。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: wide_resnet101_2
+Docstring:
+Wide ResNet-101-2 model from
+`"Wide Residual Networks" <https://arxiv.org/pdf/1605.07146.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of Wide ResNet-101-2 model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import wide_resnet101_2
+
+        >>> # build model
+        >>> model = wide_resnet101_2()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = wide_resnet101_2(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "wide_resnet101_2",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pretrained` 参数支持加载预训练权重，如果 `pretrained=True`，可能会从远程仓库（如 ImageNet）下载模型权重。根据标准 2（remote_model），这属于潜在的 LoadRCE 漏洞的 Source。此外，即使未直接调用远程下载函数，用户也可能通过配置文件或其他方式间接触发远程数据加载行为。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnext50_32x4d
+Docstring:
+ResNeXt-50 32x4d model from
+`"Aggregated Residual Transformations for Deep Neural Networks" <https://arxiv.org/pdf/1611.05431.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNeXt-50 32x4d model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnext50_32x4d
+
+        >>> # build model
+        >>> model = resnext50_32x4d()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnext50_32x4d(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnext50_32x4d",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持通过参数 `pretrained` 从远程加载预训练权重（如 ImageNet 的预训练模型），符合 `remote_model` 分类标准。虽然具体下载行为可能由内部函数 `_resnet` 实现，但此函数作为入口点，用户可以通过设置 `pretrained=True` 触发远程数据加载行为，因此应视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnext50_64x4d
+Docstring:
+ResNeXt-50 64x4d model from
+`"Aggregated Residual Transformations for Deep Neural Networks" <https://arxiv.org/pdf/1611.05431.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNeXt-50 64x4d model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnext50_64x4d
+
+        >>> # build model
+        >>> model = resnext50_64x4d()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnext50_64x4d(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnext50_64x4d",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些权重可能是从远程（如 ImageNet）下载的。虽然函数本身没有直接显示下载逻辑，但根据防御性设计原则和可疑 Source 分类标准中的 **remote_model** 类别，这种从远程加载预训练模型的行为应视为潜在的 LoadRCE Source。此外，用户可能通过本地路径或其他方式加载不可信数据，进一步增加了风险。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: wide_resnet50_2
+Docstring:
+Wide ResNet-50-2 model from
+`"Wide Residual Networks" <https://arxiv.org/pdf/1605.07146.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of Wide ResNet-50-2 model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import wide_resnet50_2
+
+        >>> # build model
+        >>> model = wide_resnet50_2()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = wide_resnet50_2(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "wide_resnet50_2",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过参数 `pretrained` 控制是否加载预训练权重。如果 `pretrained=True`，可能会从远程（如ImageNet）下载模型权重，符合 `remote_model` 分类标准。此外，即使不直接加载远程数据，用户也可能通过其他方式下载不可信数据后再调用此函数加载本地路径的数据，因此根据防御性设计原则，应视为潜在Source。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnet101
+Docstring:
+ResNet 101-layer model from
+`"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNet 101-layer.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnet101
+
+        >>> # build model
+        >>> model = resnet101()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnet101(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnet101",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持通过 `pretrained` 参数加载预训练的权重。当 `pretrained=True` 时，会从远程（如 ImageNet）下载预训练模型权重。这符合 `remote_model` 分类标准，即函数支持从远程模型仓库加载模型权重。因此，该函数可能成为 LoadRCE 漏洞的潜在 Source。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnet152
+Docstring:
+ResNet 152-layer model from
+`"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNet 152-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnet152
+
+        >>> # build model
+        >>> model = resnet152()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnet152(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnet152",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个参数 `pretrained`，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些权重可能是从远程（如 ImageNet）下载的。这符合 `remote_model` 分类标准，因为函数可能从远程模型仓库加载数据。即使不直接调用第三方库下载数据，用户也可能通过此函数间接触发远程数据的加载行为。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnet18
+Docstring:
+ResNet 18-layer model from
+`"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNet 18-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnet18
+
+        >>> # build model
+        >>> model = resnet18()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnet18(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnet18",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个 `pretrained` 参数，当设置为 `True` 时，会加载预训练的权重。根据文档描述，这些权重是从 ImageNet 下载的。因此，该函数符合 `remote_model` 分类标准，因为它支持从远程模型仓库加载模型权重。即使默认情况下不加载远程数据，用户仍可以通过设置 `pretrained=True` 触发远程数据下载行为。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnet34
+Docstring:
+ResNet 34-layer model from
+`"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNet 34-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnet34
+
+        >>> # build model
+        >>> model = resnet34()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnet34(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnet34",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持通过参数 `pretrained` 加载预训练的权重。当 `pretrained=True` 时，函数会从远程（如 ImageNet）下载预训练模型权重。这符合 `remote_model` 分类标准，即从远程模型仓库加载模型权重。因此，该函数可能成为 LoadRCE 漏洞的潜在 Source。"
+}
+```
+dataset/paddle/vision/models/resnet.pyFunction: resnet50
+Docstring:
+ResNet 50-layer model from
+`"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_.
+
+Args:
+    pretrained (bool, optional): Whether to load pre-trained weights. If True, returns a model pre-trained
+                        on ImageNet. Default: False.
+    **kwargs (optional): Additional keyword arguments. For details, please refer to :ref:`ResNet <api_paddle_vision_models_ResNet>`.
+
+Returns:
+    :ref:`api_paddle_nn_Layer`. An instance of ResNet 50-layer model.
+
+Examples:
+    .. code-block:: pycon
+
+        >>> import paddle
+        >>> from paddle.vision.models import resnet50
+
+        >>> # build model
+        >>> model = resnet50()
+
+        >>> # build model and load imagenet pretrained weight
+        >>> # model = resnet50(pretrained=True)
+
+        >>> x = paddle.rand([1, 3, 224, 224])
+        >>> out = model(x)
+
+        >>> print(out.shape)
+        paddle.Size([1, 1000])
+
+Response:
+```json
+{
+    "函数名": "resnet50",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持通过 `pretrained` 参数加载预训练的权重，如果 `pretrained=True`，可能会从远程仓库（如 ImageNet）下载模型权重。这符合 `remote_model` 的分类标准，因为函数可能触发从远程模型仓库加载数据的行为。"
+}
+```
+dataset/paddle/vision/datasets/folder.pyFunction: default_loader
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "default_loader",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地路径参数 `path`，并通过 `cv2_loader` 或 `pil_loader` 加载图像数据。虽然它不直接涉及远程数据交互，但根据防御性设计原则，加载本地路径的数据也可能成为潜在的攻击面（例如，用户可能先下载不可信数据后再调用此函数）。因此，应视为可疑的 Source。"
+}
+```
+dataset/paddle/vision/datasets/cifar.pyFunction: Cifar10.__init__
+Docstring:
+Implementation of `Cifar-10 <https://www.cs.toronto.edu/~kriz/cifar.html>`_
+dataset, which has 10 categories.
+
+Args:
+    data_file (str|None, optional): Path to data file, can be set None if
+        :attr:`download` is True. Default None, default data path: ~/.cache/paddle/dataset/cifar
+    mode (str, optional): Either train or test mode. Default 'train'.
+    transform (Callable|None, optional): transform to perform on image, None for no transform. Default: None.
+    download (bool, optional): download dataset automatically if :attr:`data_file` is None. Default True.
+    backend (str|None, optional): Specifies which type of image to be returned:
+        PIL.Image or numpy.ndarray. Should be one of {'pil', 'cv2'}.
+        If this option is not set, will get backend from :ref:`paddle.vision.get_image_backend <api_paddle_vision_get_image_backend>`,
+        default backend is 'pil'. Default: None.
+
+Returns:
+    :ref:`api_paddle_io_Dataset`. An instance of Cifar10 dataset.
+
+Examples:
+
+    .. code-block:: python
+
+        >>> # doctest: +TIMEOUT(60)
+        >>> import itertools
+        >>> import paddle.vision.transforms as T
+        >>> from paddle.vision.datasets import Cifar10
+
+        >>> cifar10 = Cifar10()
+        >>> print(len(cifar10))
+        50000
+
+        >>> for i in range(5):  # only show first 5 images
+        ...     img, label = cifar10[i]
+        ...     # do something with img and label
+        ...     print(type(img), img.size, label)
+        ...     # <class 'PIL.Image.Image'> (32, 32) 6
+
+
+        >>> transform = T.Compose(
+        ...     [
+        ...         T.Resize(64),
+        ...         T.ToTensor(),
+        ...         T.Normalize(
+        ...             mean=[0.5, 0.5, 0.5],
+        ...             std=[0.5, 0.5, 0.5],
+        ...             to_rgb=True,
+        ...         ),
+        ...     ]
+        ... )
+        >>> cifar10_test = Cifar10(
+        ...     mode="test",
+        ...     transform=transform,  # apply transform to every image
+        ...     backend="cv2",  # use OpenCV as image transform backend
+        ... )
+        >>> print(len(cifar10_test))
+        10000
+
+        >>> for img, label in itertools.islice(iter(cifar10_test), 5):  # only show first 5 images
+        ...     # do something with img and label
+        ...     print(type(img), img.shape, label)  # type: ignore
+        ...     # <class 'paddle.Tensor'> [3, 64, 64] 3
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持从远程下载数据集（通过 `download` 参数控制），并且如果 `data_file` 未设置且 `download` 为 True，则会调用 `_check_exists_and_download` 函数从远程 URL 下载数据。这符合 `remote_data` 分类标准，因为函数可能从远程服务器获取数据，进而影响后续行为。此外，即使 `data_file` 是本地路径，也可能涉及加载不可信的外部数据（如用户下载的恶意文件），因此也应视为潜在 Source。"
+}
+```
+dataset/paddle/vision/datasets/flowers.pyFunction: Flowers.__init__
+Docstring:
+Implementation of `Flowers102 <https://www.robots.ox.ac.uk/~vgg/data/flowers/>`_
+dataset.
+
+Args:
+    data_file (str|None, optional): Path to data file, can be set None if
+        :attr:`download` is True. Default: None, default data path: ~/.cache/paddle/dataset/flowers/.
+    label_file (str|None, optional): Path to label file, can be set None if
+        :attr:`download` is True. Default: None, default data path: ~/.cache/paddle/dataset/flowers/.
+    setid_file (str|None, optional): Path to subset index file, can be set
+        None if :attr:`download` is True. Default: None, default data path: ~/.cache/paddle/dataset/flowers/.
+    mode (str, optional): Either train or test mode. Default 'train'.
+    transform (Callable|None, optional): transform to perform on image, None for no transform. Default: None.
+    download (bool|None, optional): download dataset automatically if :attr:`data_file` is None. Default: True.
+    backend (str|None, optional): Specifies which type of image to be returned:
+        PIL.Image or numpy.ndarray. Should be one of {'pil', 'cv2'}.
+        If this option is not set, will get backend from :ref:`paddle.vision.get_image_backend <api_paddle_vision_get_image_backend>`,
+        default backend is 'pil'. Default: None.
+
+Returns:
+    :ref:`api_paddle_io_Dataset`. An instance of Flowers dataset.
+
+Examples:
+
+    .. code-block:: python
+
+        >>> # doctest: +TIMEOUT(60)
+        >>> import itertools
+        >>> import paddle.vision.transforms as T
+        >>> from paddle.vision.datasets import Flowers
+
+        >>> flowers = Flowers()
+        >>> print(len(flowers))
+        6149
+
+        >>> for i in range(5):  # only show first 5 images
+        ...     img, label = flowers[i]
+        ...     # do something with img and label
+        ...     print(type(img), img.size, label)
+        ...     # <class 'PIL.JpegImagePlugin.JpegImageFile'> (523, 500) [1]
+
+        >>> transform = T.Compose(
+        ...     [
+        ...         T.Resize(64),
+        ...         T.ToTensor(),
+        ...         T.Normalize(
+        ...             mean=[0.5, 0.5, 0.5],
+        ...             std=[0.5, 0.5, 0.5],
+        ...             to_rgb=True,
+        ...         ),
+        ...     ]
+        ... )
+        >>> flowers_test = Flowers(
+        ...     mode="test",
+        ...     transform=transform,  # apply transform to every image
+        ...     backend="cv2",  # use OpenCV as image transform backend
+        ... )
+        >>> print(len(flowers_test))
+        1020
+
+        >>> for img, label in itertools.islice(iter(flowers_test), 5):  # only show first 5 images
+        ...     # do something with img and label
+        ...     print(type(img), img.shape, label) # type: ignore
+        ...     # <class 'paddle.Tensor'> [3, 64, 96] [1]
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持从本地路径加载数据文件（如 `.tgz` 文件），并通过 `_check_exists_and_download` 函数从远程 URL 下载数据。根据可疑 Source 分类标准，该函数同时符合 **local_path**（加载本地文件）和 **remote_data**（从远程服务器下载数据）的定义。此外，函数还涉及解压和加载 `.mat` 文件，可能触发反序列化等危险操作。因此，根据防御性设计原则，应视为潜在 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: adjust_brightness
+Docstring:
+Adjusts brightness of an image.
+
+Args:
+    img (np.array): Image to be adjusted.
+    brightness_factor (float):  How much to adjust the brightness. Can be
+        any non negative number. 0 gives a black image, 1 gives the
+        original image while 2 increases the brightness by a factor of 2.
+
+Returns:
+    np.array: Brightness adjusted image.
+
+Response:
+```json
+{
+    "函数名": "adjust_brightness",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅接受一个图像数组和一个亮度因子作为输入，不涉及从本地路径或远程加载外部数据。它只是对输入的图像数据进行亮度调整，没有与模型Hub、远程服务器或任何外部数据源的交互行为。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: adjust_saturation
+Docstring:
+Adjusts color saturation of an image.
+
+Args:
+    img (np.array): Image to be adjusted.
+    saturation_factor (float):  How much to adjust the saturation. 0 will
+        give a black and white image, 1 will give the original image while
+        2 will enhance the saturation by a factor of 2.
+
+Returns:
+    np.array: Saturation adjusted image.
+
+Response:
+```json
+{
+    "函数名": "adjust_saturation",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅对输入的图像数组进行饱和度调整，不涉及从本地路径或远程加载外部数据（如模型、数据集或配置文件）。函数的输入参数是图像数组和饱和度因子，没有与外部数据交互的行为，因此不符合LoadRCE漏洞的Source分类标准。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: adjust_contrast
+Docstring:
+Adjusts contrast of an image.
+
+Args:
+    img (np.array): Image to be adjusted.
+    contrast_factor (float): How much to adjust the contrast. Can be any
+        non negative number. 0 gives a solid gray image, 1 gives the
+        original image while 2 increases the contrast by a factor of 2.
+
+Returns:
+    np.array: Contrast adjusted image.
+
+Response:
+```json
+{
+    "函数名": "adjust_contrast",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅接受一个图像数组和一个对比度因子作为输入，进行对比度调整操作。它不涉及从本地路径或远程加载任何数据，也不调用任何可能触发远程数据下载或加载的第三方库函数。因此，根据提供的分类标准，此函数不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: to_grayscale
+Docstring:
+Converts image to grayscale version of image.
+
+Args:
+    img (np.array): Image to be converted to grayscale.
+
+Returns:
+    np.array: Grayscale version of the image.
+        if num_output_channels = 1 : returned image is single channel
+
+        if num_output_channels = 3 : returned image is 3 channel with r = g = b
+
+Response:
+```json
+{
+    "函数名": "to_grayscale",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅接受一个图像数组作为输入，并将其转换为灰度版本。它不涉及从本地路径或远程加载外部数据，也不调用任何第三方库函数进行下载操作或远程数据交互。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: perspective
+Docstring:
+Perspective the image.
+
+Args:
+    img (np.array): Image to be perspectived.
+    startpoints (list[list[int]]): [top-left, top-right, bottom-right, bottom-left] of the original image,
+    endpoints (list[list[int]]): [top-left, top-right, bottom-right, bottom-left] of the transformed image.
+    interpolation (int|str, optional): Interpolation method. If omitted, or if the
+        image has only one channel, it is set to cv2.INTER_NEAREST.
+        when use cv2 backend, support method are as following:
+        - "nearest": cv2.INTER_NEAREST,
+        - "bilinear": cv2.INTER_LINEAR,
+        - "bicubic": cv2.INTER_CUBIC
+    fill (3-tuple or int): RGB pixel fill value for area outside the rotated image.
+        If int, it is used for all channels respectively.
+
+Returns:
+    np.array: Perspectived image.
+
+Response:
+```json
+{
+    "函数名": "perspective",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是对图像进行透视变换，仅涉及本地图像数据的处理和计算。函数的输入参数是图像数据（np.array）和变换的坐标点，不涉及从本地路径或远程获取外部数据的行为。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: adjust_hue
+Docstring:
+Adjusts hue of an image.
+
+The image hue is adjusted by converting the image to HSV and
+cyclically shifting the intensities in the hue channel (H).
+The image is then converted back to original image mode.
+
+`hue_factor` is the amount of shift in H channel and must be in the
+interval `[-0.5, 0.5]`.
+
+Args:
+    img (np.array): Image to be adjusted.
+    hue_factor (float):  How much to shift the hue channel. Should be in
+        [-0.5, 0.5]. 0.5 and -0.5 give complete reversal of hue channel in
+        HSV space in positive and negative direction respectively.
+        0 means no shift. Therefore, both -0.5 and 0.5 will give an image
+        with complementary colors while 0 gives the original image.
+
+Returns:
+    np.array: Hue adjusted image.
+
+Response:
+```json
+{
+    "函数名": "adjust_hue",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅对输入的图像数据进行色调调整，不涉及从本地路径或远程获取外部数据。函数的输入是已经加载到内存中的图像数组（np.array），且操作仅限于图像处理（HSV转换和色调调整），没有调用任何可能从远程或本地加载数据的第三方库函数。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: resize
+Docstring:
+Resizes the image to given size
+
+Args:
+    input (np.ndarray): Image to be resized.
+    size (int|list|tuple): Target size of input data, with (height, width) shape.
+    interpolation (int|str, optional): Interpolation method. when use cv2 backend,
+        support method are as following:
+        - "nearest": cv2.INTER_NEAREST,
+        - "bilinear": cv2.INTER_LINEAR,
+        - "area": cv2.INTER_AREA,
+        - "bicubic": cv2.INTER_CUBIC,
+        - "lanczos": cv2.INTER_LANCZOS4
+
+Returns:
+    np.array: Resized image.
+
+Response:
+```json
+{
+    "函数名": "resize",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅接受一个输入的图像数组（np.ndarray）和目标大小，然后使用OpenCV进行图像缩放操作。它不涉及从本地路径或远程加载任何数据，也不调用任何第三方库函数从Hub或其他远程源下载数据。因此，它不符合可疑Source的任何分类标准。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: affine
+Docstring:
+Affine the image by matrix.
+
+Args:
+    img (PIL.Image): Image to be affined.
+    translate (sequence or int): horizontal and vertical translations
+    scale (float): overall scale ratio
+    shear (sequence or float): shear angle value in degrees between -180 to 180, clockwise direction.
+        If a sequence is specified, the first value corresponds to a shear parallel to the x axis, while
+        the second value corresponds to a shear parallel to the y axis.
+    interpolation (int|str, optional): Interpolation method. If omitted, or if the
+        image has only one channel, it is set to cv2.INTER_NEAREST.
+        when use cv2 backend, support method are as following:
+        - "nearest": cv2.INTER_NEAREST,
+        - "bilinear": cv2.INTER_LINEAR,
+        - "bicubic": cv2.INTER_CUBIC
+    fill (3-tuple or int): RGB pixel fill value for area outside the affined image.
+        If int, it is used for all channels respectively.
+    center (sequence, optional): Optional center of rotation. Origin is the upper left corner.
+        Default is the center of the image.
+
+Returns:
+    np.array: Affined image.
+
+Response:
+```json
+{
+    "函数名": "affine",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是对图像进行仿射变换，其输入参数均为图像处理相关的参数（如角度、平移、缩放等），并未涉及从本地路径或远程加载外部数据（如模型权重、数据集或配置文件）。因此，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: rotate
+Docstring:
+Rotates the image by angle.
+
+Args:
+    img (np.array): Image to be rotated.
+    angle (float or int): In degrees degrees counter clockwise order.
+    interpolation (int|str, optional): Interpolation method. If omitted, or if the
+        image has only one channel, it is set to cv2.INTER_NEAREST.
+        when use cv2 backend, support method are as following:
+        - "nearest": cv2.INTER_NEAREST,
+        - "bilinear": cv2.INTER_LINEAR,
+        - "bicubic": cv2.INTER_CUBIC
+    expand (bool, optional): Optional expansion flag.
+        If true, expands the output image to make it large enough to hold the entire rotated image.
+        If false or omitted, make the output image the same size as the input image.
+        Note that the expand flag assumes rotation around the center and no translation.
+    center (2-tuple, optional): Optional center of rotation.
+        Origin is the upper left corner.
+        Default is the center of the image.
+    fill (3-tuple or int): RGB pixel fill value for area outside the rotated image.
+        If int, it is used for all channels respectively.
+
+Returns:
+    np.array: Rotated image.
+
+Response:
+```json
+{
+    "函数名": "rotate",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅对输入的图像进行旋转操作，不涉及从本地路径或远程获取外部数据。函数的参数和实现逻辑表明它仅处理图像数据（np.array）和旋转相关的参数（如角度、插值方法等），没有调用任何第三方库函数从Hub下载模型或数据集，也没有与远程服务器交互的行为。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: hflip
+Docstring:
+Horizontally flips the given image.
+
+Args:
+    img (np.array): Image to be flipped.
+
+Returns:
+    np.array:  Horizontally flipped image.
+
+Response:
+```json
+{
+    "函数名": "hflip",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅对输入的图像数组进行水平翻转操作，不涉及从本地或远程加载数据的行为。函数的输入是已经加载到内存中的图像数组（np.array），并未直接或间接调用任何可能从外部源加载数据的操作。因此，根据提供的分类标准，此函数不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: vflip
+Docstring:
+Vertically flips the given np.array.
+
+Args:
+    img (np.array): Image to be flipped.
+
+Returns:
+    np.array:  Vertically flipped image.
+
+Response:
+```json
+{
+    "函数名": "vflip",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅对输入的np.array进行垂直翻转操作，不涉及从本地或远程加载外部数据，也不调用任何可能触发远程数据交互的第三方库函数。函数的输入和输出均为图像数据，不会影响后续行为或触发危险操作。"
+}
+```
+dataset/paddle/vision/transforms/functional_cv2.pyFunction: pad
+Docstring:
+Pads the given numpy.array on all sides with specified padding mode and fill value.
+
+Args:
+    img (np.array): Image to be padded.
+    padding (int|list|tuple): Padding on each border. If a single int is provided this
+        is used to pad all borders. If list/tuple of length 2 is provided this is the padding
+        on left/right and top/bottom respectively. If a list/tuple of length 4 is provided
+        this is the padding for the left, top, right and bottom borders
+        respectively.
+    fill (float, optional): Pixel fill value for constant fill. If a tuple of
+        length 3, it is used to fill R, G, B channels respectively.
+        This value is only used when the padding_mode is constant. Default: 0.
+    padding_mode: Type of padding. Should be: constant, edge, reflect or symmetric. Default: 'constant'.
+
+        - constant: pads with a constant value, this value is specified with fill
+
+        - edge: pads with the last value on the edge of the image
+
+        - reflect: pads with reflection of image (without repeating the last value on the edge)
+
+                   padding [1, 2, 3, 4] with 2 elements on both sides in reflect mode
+                   will result in [3, 2, 1, 2, 3, 4, 3, 2]
+
+        - symmetric: pads with reflection of image (repeating the last value on the edge)
+
+                     padding [1, 2, 3, 4] with 2 elements on both sides in symmetric mode
+                     will result in [2, 1, 1, 2, 3, 4, 4, 3]
+
+Returns:
+    np.array: Padded image.
+
+Response:
+```json
+{
+    "函数名": "pad",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是对输入的图像进行填充操作，仅涉及本地数据的处理（如numpy数组的填充），并未涉及从本地路径或远程加载模型、数据集或配置文件的行为。函数的参数和逻辑也未显示任何与远程数据交互或加载外部资源的可能性。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/framework/io.pyFunction: load
+Docstring:
+Load an object can be used in paddle from specified path.
+
+Note:
+    Now supports loading ``state_dict`` of Layer/Optimizer, Tensor and nested structure containing Tensor, Program.
+
+Note:
+    In order to use the model parameters saved by paddle more efficiently,
+    ``paddle.load`` supports loading ``state_dict`` of Layer from the result of
+    other save APIs except ``paddle.save`` , but the argument ``path`` format is
+    different:
+    1. loading from ``paddle.static.save`` or ``paddle.Model().save(training=True)`` ,
+    ``path`` needs to be a complete file name, such as ``model.pdparams`` or
+    ``model.pdopt`` ;
+    2. loading from ``paddle.jit.save`` or ``paddle.static.save_inference_model``
+    or ``paddle.Model().save(training=False)`` , ``path`` needs to be a file prefix,
+    such as ``model/mnist``, and ``paddle.load`` will get information from
+    ``mnist.pdmodel`` and ``mnist.pdiparams`` ;
+    3. loading from paddle 1.x APIs ``paddle.base.io.save_inference_model`` or
+    ``paddle.base.io.save_params/save_persistables`` , ``path`` needs to be a
+    directory, such as ``model`` and model is a directory.
+
+Note:
+    If you load ``state_dict`` from the saved result of static graph mode API such as
+    ``paddle.static.save`` or ``paddle.static.save_inference_model`` ,
+    the structured variable name in dynamic mode cannot be restored.
+    You need to set the argument ``use_structured_name=False`` when using
+    ``Layer.set_state_dict`` later.
+
+Args:
+    path(str|BytesIO) : The path/buffer to load the target object. Generally, the path is the target
+        file path. When loading state_dict from the saved result of the API used to save
+        the inference model, the path may be a file prefix or directory.
+    **configs (dict, optional): other load configuration options for compatibility. We do not
+        recommend using these configurations, they may be removed in the future. If not necessary,
+        DO NOT use them. Default None.
+        The following options are currently supported:
+        (1) model_filename (str): The inference model file name of the paddle 1.x
+        ``save_inference_model`` save format. Default file name is :code:`__model__` .
+        (2) params_filename (str): The persistable variables file name of the paddle 1.x
+        ``save_inference_model`` save format. No default file name, save variables separately
+        by default.
+        (3) return_numpy(bool): If specified as True, return tensor as numpy.ndarray, otherwise return tensor as paddle.Tensor.
+        Default False.
+
+Returns:
+    Object(Object): a target object can be used in paddle
+
+Examples:
+    .. code-block:: pycon
+        :name: code-example-1
+
+        >>> # example 1: dynamic graph
+        >>> import paddle
+        >>> emb = paddle.nn.Embedding(10, 10)
+        >>> layer_state_dict = emb.state_dict()
+
+        >>> # save state_dict of emb
+        >>> paddle.save(layer_state_dict, "emb.pdparams")
+
+        >>> scheduler = paddle.optimizer.lr.NoamDecay(
+        ...     d_model=100,
+        ...     warmup_steps=100,
+        ...     verbose=True,
+        ... )
+        >>> adam = paddle.optimizer.Adam(
+        ...     learning_rate=scheduler,
+        ...     parameters=emb.parameters(),
+        ... )
+        >>> opt_state_dict = adam.state_dict()
+
+        >>> # save state_dict of optimizer
+        >>> paddle.save(opt_state_dict, "adam.pdopt")
+        >>> # save weight of emb
+        >>> paddle.save(emb.weight, "emb.weight.pdtensor")
+
+        >>> # load state_dict of emb
+        >>> load_layer_state_dict = paddle.load("emb.pdparams")
+        >>> # load state_dict of optimizer
+        >>> load_opt_state_dict = paddle.load("adam.pdopt")
+        >>> # load weight of emb
+        >>> load_weight = paddle.load("emb.weight.pdtensor")
+
+    .. code-block:: pycon
+        :name: code-example-2
+
+        >>> # example 2: Load multiple state_dict at the same time
+        >>> import paddle
+        >>> from paddle import nn
+        >>> from paddle.optimizer import Adam
+
+        >>> layer = paddle.nn.Linear(3, 4)
+        >>> adam = Adam(learning_rate=0.001, parameters=layer.parameters())
+        >>> obj = {'model': layer.state_dict(), 'opt': adam.state_dict(), 'epoch': 100}
+        >>> path = 'example/model.pdparams'
+        >>> paddle.save(obj, path)
+        >>> obj_load = paddle.load(path)
+
+    .. code-block:: pycon
+        :name: code-example-3
+
+        >>> # example 3: static graph
+        >>> import paddle
+        >>> import paddle.static as static
+
+        >>> paddle.enable_static()
+
+        >>> # create network
+        >>> x = paddle.static.data(name="x", shape=[None, 224], dtype='float32')
+        >>> z = paddle.static.nn.fc(x, 10)
+
+        >>> place = paddle.CPUPlace()
+        >>> exe = paddle.static.Executor(place)
+        >>> exe.run(paddle.static.default_startup_program())
+        >>> prog = paddle.static.default_main_program()
+        >>> for var in prog.list_vars():
+        ...     if list(var.shape) == [224, 10]:
+        ...         tensor = paddle.static.global_scope().find_var(var.name).get_tensor()
+        ...         break
+
+        >>> # save/load tensor
+        >>> path_tensor = 'temp/tensor.pdtensor'
+        >>> paddle.save(tensor, path_tensor)
+        >>> load_tensor = paddle.load(path_tensor)
+
+        >>> # save/load state_dict
+        >>> path_state_dict = 'temp/model.pdparams'
+        >>> paddle.save(prog.state_dict("param"), path_tensor)
+        >>> load_state_dict = paddle.load(path_tensor)
+
+    .. code-block:: pycon
+        :name: code-example-4
+
+        >>> # example 4: load program
+        >>> import paddle
+
+        >>> paddle.enable_static()
+
+        >>> data = paddle.static.data(name='x_static_save', shape=(None, 224), dtype='float32')
+        >>> y_static = z = paddle.static.nn.fc(data, 10)
+        >>> main_program = paddle.static.default_main_program()
+        >>> path = "example/main_program.pdmodel"
+        >>> paddle.save(main_program, path)
+        >>> load_main = paddle.load(path)
+
+    .. code-block:: pycon
+        :name: code-example-5
+
+        >>> # example 5: save object to memory
+        >>> from io import BytesIO
+        >>> import paddle
+        >>> from paddle.nn import Linear
+        >>> paddle.disable_static()
+
+        >>> linear = Linear(5, 10)
+        >>> state_dict = linear.state_dict()
+        >>> byio = BytesIO()
+        >>> paddle.save(state_dict, byio)
+        >>> paddle.seed(2023)
+        >>> tensor = paddle.randn([2, 3], dtype='float32')
+        >>> paddle.save(tensor, byio)
+        >>> byio.seek(0)
+        >>> # load state_dict
+        >>> dict_load = paddle.load(byio)
+
+Response:
+```json
+{
+    "函数名": "paddle.load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径或缓冲区加载对象，支持加载模型权重、状态字典等。根据分类标准，它符合 'local_path' 类型，因为用户可以调用此函数加载本地路径的文件（如 `.pdparams`、`.pdopt` 等）。此外，如果用户下载了不可信的数据并调用此函数加载，可能会导致反序列化漏洞（RCE），因此根据防御性设计原则，应视为潜在 Source。"
+}
+```
+dataset/paddle/framework/io_utils.pyFunction: _pickle_loads_mac
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "_pickle_loads_mac",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载pickle文件并反序列化，而pickle反序列化可能执行任意代码。根据可疑Source分类标准中的local_path，即使数据来源是本地路径，也可能触发危险操作（如反序列化），因此应视为潜在Source。"
+}
+```
+dataset/paddle/incubate/distributed/fleet/fleet_util.pyFunction: FleetUtil.write_xbox_donefile
+Docstring:
+write delta donefile or xbox base donefile
+
+Args:
+    output_path(str): output path
+    day(str|int): training day of model
+    pass_id(str|int): training pass id of model
+    xbox_base_key(str|int): xbox base key
+    data_path(str|list): training data path
+    hadoop_fs_name(str): hdfs/afs fs name
+    hadoop_fs_ugi(str): hdfs/afs fs ugi
+    monitor_data(dict): metrics
+    hadoop_home(str): hadoop home, default is "$HADOOP_HOME"
+    donefile_name(str): donefile name, default is None"
+
+Examples:
+    .. code-block:: python
+
+        >>> # doctest: +REQUIRES(env:DISTRIBUTED)
+        >>> from paddle.incubate.distributed.fleet.fleet_util import FleetUtil
+        >>> fleet_util = FleetUtil()
+        >>> fleet_util.write_xbox_donefile(
+        ...     output_path="hdfs:/my/output/",
+        ...     day=20190722,
+        ...     pass_id=1,
+        ...     xbox_base_key=int(time.time()),
+        ...     data_path="hdfs:/my/data/",
+        ...     hadoop_fs_name="hdfs://xxx",
+        ...     hadoop_fs_ugi="user,passwd",
+        ...     monitor_data={})
+
+Response:
+```json
+{
+    "函数名": "write_xbox_donefile",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是写入和上传donefile文件到HDFS，涉及的是文件操作和HDFS交互，并未直接加载模型权重、数据集或从远程Hub下载数据。虽然函数接受远程路径（如HDFS路径），但其行为不涉及加载或解析外部数据以影响模型行为或触发反序列化等危险操作。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/incubate/distributed/fleet/fleet_util.pyFunction: FleetUtil._get_xbox_str
+Docstring:
+FleetUtil provides some common functions for users' convenience.
+
+Examples:
+    .. code-block:: python
+
+        >>> # doctest: +REQUIRES(env:DISTRIBUTED)
+        >>> from paddle.incubate.distributed.fleet.fleet_util import FleetUtil
+        >>> fleet_util = FleetUtil()
+        >>> fleet_util.rank0_print("my log")
+
+Response:
+```json
+{
+    "函数名": "_get_xbox_str",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是构造一个包含模型路径、数据路径等信息的字典，并将其转换为JSON字符串。虽然函数涉及从HDFS或AFS路径加载模型路径，但它并不直接加载外部数据或模型权重。此外，函数没有调用任何第三方库函数从远程Hub下载数据或模型，也没有涉及反序列化操作或其他可能导致RCE的行为。因此，根据提供的分类标准，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/incubate/distributed/fleet/fleet_util.pyFunction: FleetUtil.get_online_pass_interval
+Docstring:
+get online pass interval
+
+Args:
+    days(str): days to train
+    hours(str): hours to train
+    split_interval(int|str): split interval
+    split_per_pass(int}str): split per pass
+    is_data_hourly_placed(bool): is data hourly placed
+
+Returns:
+    online_pass_interval(list)
+
+Examples:
+    .. code-block:: python
+
+        >>> # doctest: +REQUIRES(env:DISTRIBUTED)
+        >>> from paddle.incubate.distributed.fleet.fleet_util import FleetUtil
+        >>> fleet_util = FleetUtil()
+        >>> online_pass_interval = fleet_util.get_online_pass_interval(
+        ...     days="{20190720..20190729}",
+        ...     hours="{0..23}",
+        ...     split_interval=5,
+        ...     split_per_pass=2,
+        ...     is_data_hourly_placed=False)
+
+Response:
+```json
+{
+    "函数名": "get_online_pass_interval",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `os.popen` 直接执行了用户输入的 `days` 和 `hours` 参数，这可能导致命令注入漏洞。虽然函数本身不直接加载模型或数据集，但由于其涉及不可信的远程数据交互（用户输入），且可能触发危险操作（如命令执行），根据防御性设计原则，应视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/incubate/distributed/fleet/role_maker.pyFunction: GeneralRoleMaker.__init__
+Docstring:
+This role maker is for general use, you can set os.environ to customize:
+    PADDLE_PSERVERS_IP_PORT_LIST : all pservers' ip:port, separated by ','
+    PADDLE_TRAINER_ENDPOINTS     : all trainers' ip:port, separated by ','
+    TRAINING_ROLE                : TRAINER or PSERVER
+    PADDLE_TRAINER_ID            : current trainer id (only for trainer),
+                                   it is index in PADDLE_TRAINER_ENDPOINTS
+    PADDLE_PSERVER_ID            : current pserver id (only for pserver)
+                                   it is index in PADDLE_PSERVERS_IP_PORT_LIST
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化角色和环境变量，并未直接涉及从本地路径或远程加载模型、数据集或配置文件的行为。虽然函数中使用了 `os.getenv` 获取环境变量，但这并不直接导致加载外部数据或触发 RCE。此外，函数参数中的 `hdfs_name`、`hdfs_ugi` 和 `hdfs_path` 可能与 HDFS 相关，但未明确涉及加载外部数据的操作。因此，不符合 LoadRCE 漏洞的 Source 分类标准。"
+}
+```
+dataset/paddle/incubate/distributed/fleet/role_maker.pyFunction: GeneralRoleMaker.__get_default_iface
+Docstring:
+get default physical interface
+
+Response:
+```json
+{
+    "函数名": "__get_default_iface",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是获取默认的物理接口，仅涉及本地网络接口的查询和判断（如通过网关或接口列表），不涉及从本地路径或远程加载外部数据（如模型、数据集、配置文件等）。因此，不符合可疑Source的任何分类标准。"
+}
+```
+dataset/paddle/incubate/distributed/fleet/role_maker.pyFunction: GeneralRoleMaker.__get_default_iface_from_interfaces
+Docstring:
+get default physical interface
+
+Response:
+```json
+{
+    "函数名": "__get_default_iface_from_interfaces",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是通过执行系统命令获取默认物理接口信息，并未涉及加载外部数据（如模型、数据集或配置文件）的操作。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/incubate/distributed/fleet/parameter_server/pslib/__init__.pyFunction: PSLib.load_one_table
+Docstring:
+Load pslib model for one table or load params from paddle model.
+
+Args:
+
+    table_id (int): Load table id.
+    model_path (str): Load model path, can be local or hdfs/afs path.
+    kwargs (dict): user defined params, currently support following:
+
+        - only for load pslib model for one table:
+          mode(int): load model mode. 0 is for load whole model, 1 is for load delta model (load diff), default is 0.
+        - only for load params from paddle model:
+          scope(Scope): Scope object.
+          model_proto_file(str): Path of program desc proto binary file, can be local or hdfs/afs file.
+          var_names(list): var name list.
+          load_combine(bool): load from a file or split param files, default False.
+
+Examples:
+
+    .. code-block:: text
+
+        # load pslib model for one table
+        fleet.load_one_table(0, "hdfs:/my_fleet_model/20190714/0/")
+        fleet.load_one_table(1, "hdfs:/xx/xxx", mode = 0)
+        # load params from paddle model
+        fleet.load_one_table(2, "hdfs:/my_paddle_model/",
+                            scope = my_scope,
+                            model_proto_file = "./my_program.bin",
+                            load_combine = False)
+        # below is how to save proto binary file
+        with open("my_program.bin", "wb") as fout:
+            my_program = base.default_main_program()
+            fout.write(my_program.desc.serialize_to_string())
+
+Response:
+```json
+{
+    "函数名": "load_one_table",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受本地或远程路径（如HDFS/AFS）作为输入，并加载模型或参数文件。根据可疑Source分类标准，该函数符合以下条件：1. **local_path**：支持从本地路径加载模型或数据；2. **remote_model**：支持从远程路径（如HDFS/AFS）加载模型或数据。此外，用户可能通过此函数加载不可信的外部数据，从而触发后续危险操作（如反序列化）。因此，根据防御性设计原则，应将其视为潜在Source。"
+}
+```
+dataset/paddle/jit/api.pyFunction: load
+Docstring:
+:api_attr: imperative
+
+Load model saved by ``paddle.jit.save`` or ``paddle.static.save_inference_model`` or
+paddle 1.x API ``paddle.static.save_inference_model`` as ``paddle.jit.TranslatedLayer``,
+then performing inference or fine-tune training.
+
+.. note::
+    If you load model saved by ``paddle.static.save_inference_model`` ,
+    there will be the following limitations when using it in fine-tuning:
+    1. Imperative mode do not support DenseTensor. All original model's feed targets or parameters that depend on LoD are temporarily unavailable.
+    2. All saved model's feed targets need to be passed into TranslatedLayer's forward function.
+    3. The variable's ``stop_gradient`` information is lost and can not be recovered.
+    4. The parameter's ``trainable`` information is lost and can not be recovered.
+
+Args:
+    path (str): The path prefix to load model. The format is ``dirname/file_prefix`` or ``file_prefix`` .
+    **configs (dict, optional): Other load configuration options for compatibility. We do not
+        recommend using these configurations, they may be removed in the future. If not necessary,
+        DO NOT use them. Default None.
+        The following options are currently supported:
+        (1) model_filename (str): The inference model file name of the paddle 1.x
+        ``save_inference_model`` save format. Default file name is :code:`__model__` .
+        (2) params_filename (str): The persistable variables file name of the paddle 1.x
+        ``save_inference_model`` save format. No default file name, save variables separately
+        by default.
+
+
+Returns:
+    TranslatedLayer: A Layer object can run saved translated model.
+
+Examples:
+    1. Load model saved by ``paddle.jit.save`` then performing inference and fine-tune training.
+
+        .. code-block:: python
+            :name: code-example1
+
+            >>> # doctest: +SKIP('`paddle.jit.to_static` can not run in xdoctest')
+            >>> import numpy as np
+            >>> import paddle
+            >>> import paddle.nn as nn
+            >>> import paddle.optimizer as opt
+
+            >>> BATCH_SIZE = 16
+            >>> BATCH_NUM = 4
+            >>> EPOCH_NUM = 4
+
+            >>> IMAGE_SIZE = 784
+            >>> CLASS_NUM = 10
+
+            >>> # define a random dataset
+            >>> class RandomDataset(paddle.io.Dataset): # type: ignore[type-arg]
+            ...     def __init__(self, num_samples):
+            ...         self.num_samples = num_samples
+            ...
+            ...     def __getitem__(self, idx):
+            ...         image = np.random.random([IMAGE_SIZE]).astype('float32')
+            ...         label = np.random.randint(0, CLASS_NUM - 1, (1, )).astype('int64')
+            ...         return image, label
+            ...
+            ...     def __len__(self):
+            ...         return self.num_samples
+
+            >>> class LinearNet(nn.Layer):
+            ...     def __init__(self):
+            ...         super().__init__()
+            ...         self._linear = nn.Linear(IMAGE_SIZE, CLASS_NUM)
+            ...
+            ...     @paddle.jit.to_static
+            ...     def forward(self, x):
+            ...         return self._linear(x)
+            ...
+            >>> def train(layer, loader, loss_fn, opt):
+            ...     for epoch_id in range(EPOCH_NUM):
+            ...         for batch_id, (image, label) in enumerate(loader()):
+            ...             out = layer(image)
+            ...             loss = loss_fn(out, label)
+            ...             loss.backward()
+            ...             opt.step()
+            ...             opt.clear_grad()
+            ...             print("Epoch {} batch {}: loss = {}".format(
+            ...                 epoch_id, batch_id, np.mean(loss.numpy())))
+
+            >>> # 1. train & save model.
+
+            >>> # create network
+            >>> layer = LinearNet()
+            >>> loss_fn = nn.CrossEntropyLoss()
+            >>> adam = opt.Adam(learning_rate=0.001, parameters=layer.parameters())
+
+            >>> # create data loader
+            >>> dataset = RandomDataset(BATCH_NUM * BATCH_SIZE)
+            >>> loader = paddle.io.DataLoader(
+            ...     dataset,
+            ...     batch_size=BATCH_SIZE,
+            ...     shuffle=True,
+            ...     drop_last=True,
+            ...     num_workers=2
+            ... )
+
+            >>> # train
+            >>> train(layer, loader, loss_fn, adam)
+
+            >>> # save
+            >>> path = "example_model/linear"
+            >>> paddle.jit.save(layer, path)
+
+            >>> # 2. load model
+
+            >>> # load
+            >>> loaded_layer = paddle.jit.load(path)
+
+            >>> # inference
+            >>> loaded_layer.eval()
+            >>> x = paddle.randn([1, IMAGE_SIZE], 'float32')
+            >>> pred = loaded_layer(x)
+
+            >>> # fine-tune
+            >>> loaded_layer.train()
+            >>> adam = opt.Adam(learning_rate=0.001, parameters=loaded_layer.parameters())
+            >>> train(loaded_layer, loader, loss_fn, adam)
+
+
+    2. Load model saved by ``paddle.static.save_inference_model`` then performing and fine-tune training.
+
+        .. code-block:: python
+            :name: code-example2
+
+            >>> # doctest: +SOLO('can not use multiprocessing testing `DataLoader`')
+            >>> import numpy as np
+            >>> import paddle
+            >>> import paddle.static as static
+            >>> import paddle.nn as nn
+            >>> import paddle.optimizer as opt
+            >>> import paddle.nn.functional as F
+
+            >>> BATCH_SIZE = 16
+            >>> BATCH_NUM = 4
+            >>> EPOCH_NUM = 4
+
+            >>> IMAGE_SIZE = 784
+            >>> CLASS_NUM = 10
+
+            >>> # define a random dataset
+            >>> class RandomDataset(paddle.io.Dataset): # type: ignore[type-arg]
+            ...     def __init__(self, num_samples):
+            ...         self.num_samples = num_samples
+            ...
+            ...     def __getitem__(self, idx):
+            ...         image = np.random.random([IMAGE_SIZE]).astype('float32')
+            ...         label = np.random.randint(0, CLASS_NUM - 1, (1, )).astype('int64')
+            ...         return image, label
+            ...
+            ...     def __len__(self):
+            ...         return self.num_samples
+
+            >>> paddle.enable_static()
+
+            >>> image = static.data(name='image', shape=[None, 784], dtype='float32')
+            >>> label = static.data(name='label', shape=[None, 1], dtype='int64')
+            >>> pred = static.nn.fc(x=image, size=10, activation='softmax')
+            >>> loss = F.cross_entropy(input=pred, label=label)
+            >>> avg_loss = paddle.mean(loss)
+
+            >>> optimizer = paddle.optimizer.SGD(learning_rate=0.001)
+            >>> optimizer.minimize(avg_loss)
+
+            >>> place = paddle.CPUPlace()
+            >>> exe = static.Executor(place)
+            >>> exe.run(static.default_startup_program())
+
+            >>> # create data loader
+            >>> dataset = RandomDataset(BATCH_NUM * BATCH_SIZE)
+            >>> loader = paddle.io.DataLoader(dataset,
+            ...     feed_list=[image, label],
+            ...     places=place,
+            ...     batch_size=BATCH_SIZE,
+            ...     shuffle=True,
+            ...     drop_last=True,
+            ...     return_list=False,
+            ...     num_workers=2
+            ... )
+
+            >>> # 1. train and save inference model
+            >>> for data in loader():
+            ...     exe.run(
+            ...         static.default_main_program(),
+            ...         feed=data,
+            ...         fetch_list=[avg_loss]
+            ...     )
+
+            >>> model_path = "fc.example.model"
+            >>> paddle.static.save_inference_model(
+            ...     model_path,
+            ...     [image],
+            ...     [pred],
+            ...     exe
+            ... )
+
+            >>> # 2. load model
+
+            >>> # enable dygraph mode
+            >>> paddle.disable_static(place)
+
+            >>> # load
+            >>> fc = paddle.jit.load(model_path)
+
+            >>> # inference
+            >>> fc.eval()
+            >>> x = paddle.randn([1, IMAGE_SIZE], 'float32')
+            >>> pred = fc(x)
+
+            >>> # fine-tune
+            >>> fc.train()
+            >>> loss_fn = nn.CrossEntropyLoss()
+            >>> adam = opt.Adam(learning_rate=0.001, parameters=fc.parameters())
+            >>> loader = paddle.io.DataLoader(dataset,
+            ...     places=place,
+            ...     batch_size=BATCH_SIZE,
+            ...     shuffle=True,
+            ...     drop_last=True,
+            ...     num_workers=2
+            ... )
+            >>> for epoch_id in range(EPOCH_NUM):
+            ...     for batch_id, (image, label) in enumerate(loader()):
+            ...         out = fc(image)
+            ...         loss = loss_fn(out, label)
+            ...         loss.backward()
+            ...         adam.step()
+            ...         adam.clear_grad()
+            ...         print("Epoch {} batch {}: loss = {}".format(
+            ...             epoch_id, batch_id, np.mean(loss.numpy())))
+
+Response:
+```json
+{
+    "函数名": "paddle.jit.load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地路径参数 `path`，用于加载模型权重或数据。根据可疑 Source 分类标准中的 **local_path** 类别，函数接受本地路径并尝试加载模型权重或数据，符合 LoadRCE 漏洞的 Source 定义。即使不直接涉及远程数据交互，用户可能先下载不可信数据后再调用该函数加载，因此需要视为潜在 Source。"
+}
+```
+dataset/paddle/jit/translated_layer.pyFunction: TranslatedLayer._construct
+Docstring:
+TranslatedLayer is a ``paddle.nn.Layer`` for holding the model
+loaded by :ref:`api_paddle_jit_load` . It can be used like a
+general Layer object in eval or train mode.
+
+.. note:
+    The TranslatedLayer objects should not be created by constructor, it only can be loaded and constructed by :ref:`api_paddle_jit_load` .
+
+Examples:
+    .. code-block:: python
+
+        >>> # doctest: +SKIP('`paddle.jit.to_static` can not run in xdoctest')
+        >>> import numpy as np
+        >>> import paddle
+        >>> import paddle.nn as nn
+        >>> import paddle.optimizer as opt
+
+        >>> BATCH_SIZE = 16
+        >>> BATCH_NUM = 4
+        >>> EPOCH_NUM = 4
+
+        >>> IMAGE_SIZE = 784
+        >>> CLASS_NUM = 10
+
+        >>> # define a random dataset
+        >>> class RandomDataset(paddle.io.Dataset): # type: ignore[type-arg]
+        ...     def __init__(self, num_samples):
+        ...         self.num_samples = num_samples
+        ...
+        ...     def __getitem__(self, idx):
+        ...         image = np.random.random([IMAGE_SIZE]).astype('float32')
+        ...         label = np.random.randint(0, CLASS_NUM - 1, (1, )).astype('int64')
+        ...         return image, label
+        ...
+        ...     def __len__(self):
+        ...         return self.num_samples
+        ...
+        >>> class LinearNet(nn.Layer):
+        ...     def __init__(self):
+        ...         super().__init__()
+        ...         self._linear = nn.Linear(IMAGE_SIZE, CLASS_NUM)
+        ...
+        ...     @paddle.jit.to_static
+        ...     def forward(self, x):
+        ...         return self._linear(x)
+        ...
+        >>> def train(layer, loader, loss_fn, opt):
+        ...     for epoch_id in range(EPOCH_NUM):
+        ...         for batch_id, (image, label) in enumerate(loader()):
+        ...             out = layer(image)
+        ...             loss = loss_fn(out, label)
+        ...             loss.backward()
+        ...             opt.step()
+        ...             opt.clear_grad()
+        ...             print("Epoch {} batch {}: loss = {}".format(
+        ...                 epoch_id, batch_id, np.mean(loss.numpy())))
+        ...
+        >>> # 1. train & save model.
+        >>> # create network
+        >>> layer = LinearNet()
+        >>> loss_fn = nn.CrossEntropyLoss()
+        >>> adam = opt.Adam(learning_rate=0.001, parameters=layer.parameters())
+
+        >>> # create data loader
+        >>> dataset = RandomDataset(BATCH_NUM * BATCH_SIZE)
+        >>> loader = paddle.io.DataLoader(dataset,
+        ...     batch_size=BATCH_SIZE,
+        ...     shuffle=True,
+        ...     drop_last=True,
+        ...     num_workers=2
+        ... )
+        >>> # train
+        >>> train(layer, loader, loss_fn, adam)
+
+        >>> # save
+        >>> model_path = "linear.example.model"
+        >>> paddle.jit.save(layer, model_path)
+
+        >>> # 2. load model as TranslatedLayer
+        >>> # load
+        >>> translated_layer = paddle.jit.load(model_path)
+
+        >>> # inference
+        >>> translated_layer.eval()
+        >>> x = paddle.randn([1, IMAGE_SIZE], 'float32')
+        >>> pred = translated_layer(x)
+
+        >>> # fine-tune
+        >>> translated_layer.train()
+        >>> adam = opt.Adam(learning_rate=0.001, parameters=translated_layer.parameters())
+        >>> train(translated_layer, loader, loss_fn, adam)
+
+Response:
+```json
+{
+    "函数名": "_construct",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受本地路径（`model_path`）并尝试加载模型权重或数据，符合可疑 Source 分类标准中的 **local_path** 类型。即使它不直接涉及远程数据交互，但根据防御性设计原则，加载本地路径的数据也可能成为潜在的安全风险，尤其是当用户可能先下载不可信数据后再调用此函数加载时。"
+}
+```
+dataset/paddle/jit/dy2static/error.pyFunction: ErrorData.raise_new_exception
+Docstring:
+Error data attached to an exception which is raised in un-transformed code.
+
+Response:
+```json
+{
+    "函数名": "raise_new_exception",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是处理异常并重新抛出新的异常，不涉及从本地或远程加载数据、模型、数据集或配置文件。它仅依赖于环境变量和内部逻辑来生成异常，因此不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/jit/dy2static/error.pyFunction: ErrorData.create_exception
+Docstring:
+Error data attached to an exception which is raised in un-transformed code.
+
+Response:
+```json
+{
+    "函数名": "create_exception",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是创建一个异常对象，并将错误数据附加到该异常。它不涉及从本地路径或远程加载外部数据（如模型、数据集或配置文件），也不涉及任何可能导致RCE的操作（如反序列化或命令注入）。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/jit/dy2static/error.pyFunction: ErrorData.create_message
+Docstring:
+Creates a custom error message which includes trace stack with source code information of dygraph from user.
+
+Response:
+```json
+{
+    "函数名": "create_message",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是生成自定义错误消息，包括用户代码的跟踪堆栈和源代码信息。它不涉及从本地或远程路径加载模型、数据集或配置文件，也不涉及与不可信的远程数据交互。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/jit/dy2static/error.pyFunction: ErrorData.numpy_api_check
+Docstring:
+Error data attached to an exception which is raised in un-transformed code.
+
+Response:
+```json
+{
+    "函数名": "numpy_api_check",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于检查错误类型是否为TypeError，并验证是否调用了numpy API。它不涉及从本地或远程加载外部数据（如模型、数据集或配置文件），也不涉及与不可信的远程数据交互。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/jit/dy2static/convert_operators.pyFunction: convert_var_dtype
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "convert_var_dtype",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是将变量转换为指定的数据类型，不涉及从本地路径或远程获取外部数据。它仅对输入的变量进行类型转换操作，没有加载模型、数据集或配置文件的逻辑，也不涉及远程数据交互或模板渲染。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/jit/dy2static/transformers/call_transformer.pyFunction: CallTransformer.visit_Call
+Docstring:
+This class transforms function calls into Static Graph Ast.
+
+Response:
+```json
+{
+    "函数名": "visit_Call",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是将函数调用转换为静态图抽象语法树（Static Graph Ast），并不涉及从本地路径或远程获取外部数据。它仅处理AST节点的转换，没有调用任何第三方库函数进行下载操作或远程数据交互。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/jit/dy2static/transformers/call_transformer.pyFunction: CallTransformer._no_need_convert_call
+Docstring:
+Determines whether a function needs to be transformed by `convert_call`.
+It doesn't need to be transformed when a function satisfies the following conditions:
+  1. It's a api of paddle
+  2. It's a python builtin function not include `len`, `zip`, `range` and `enumerate`
+
+Response:
+```json
+{
+    "函数名": "_no_need_convert_call",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是判断一个函数是否需要被`convert_call`转换，其逻辑仅涉及检查是否为Paddle API或Python内置函数（不包括特定几个内置函数）。它不涉及从本地或远程路径加载数据、模型或配置文件，也不涉及任何与外部数据交互的行为。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/jit/dy2static/transformers/utils.pyFunction: is_paddle_api
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "is_paddle_api",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅用于判断节点是否为Paddle API，不涉及加载外部数据或与远程服务器交互的行为。它没有处理本地路径、远程模型、数据集、模板或配置文件的功能，因此不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/jit/dy2static/transformers/utils.pyFunction: is_api_in_module
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "is_api_in_module",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是通过AST解析和动态执行（eval）来判断某个函数调用是否属于特定模块。虽然使用了动态执行（eval），但其输入是AST节点，且没有涉及从本地或远程路径加载外部数据、模型或配置文件的逻辑。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/jit/sot/opcode_translator/skip_files.pyFunction: _extend_skip_modules_if_exists
+Docstring:
+Extend skip modules set if the module exists.
+
+Response:
+```json
+{
+    "函数名": "_extend_skip_modules_if_exists",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是动态导入模块并将其添加到跳过模块集合中，不涉及从本地路径或远程加载外部数据（如模型、数据集或配置文件）。它仅通过 `importlib.import_module` 导入模块，且未直接或间接触发任何远程数据下载或加载操作。因此，不符合 LoadRCE 漏洞的 Source 分类标准。"
+}
+```
+dataset/paddle/jit/sot/opcode_translator/executor/function_graph.pyFunction: FunctionGraph.guard_fn
+Docstring:
+A Graph representation corresponding to each FunctionFrame
+The input binding diagram containing the current call represents three parts of output settings,
+This Graph can be compiled as a f_locals dependency function which produce the same outputs.
+
+Response:
+```json
+{
+    "函数名": "guard_fn",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是生成和验证保护条件（Guard），并未涉及从本地路径或远程加载外部数据（如模型、数据集或配置文件）。函数的输入和操作仅限于内部变量和表达式，没有与不可信的外部数据交互的行为。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/jit/sot/opcode_translator/executor/guard.pyFunction: make_guard
+Docstring:
+Make a guard from a list of StringifiedExpression.
+
+For more design ideas, refer to the `Stringified guard <https://github.com/PaddlePaddle/PaddleSOT/blob/develop/docs/design/stringify-guard.md>`_ for details.
+
+Args:
+    stringified_guards: a list of StringifiedExpression.
+
+Response:
+```json
+{
+    "函数名": "make_guard",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是根据输入的StringifiedExpression列表生成一个Guard对象，并未涉及从本地路径或远程获取外部数据的行为。函数的核心逻辑是通过字符串拼接和eval操作生成lambda函数，不涉及模型加载、数据下载或远程交互。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/jit/sot/opcode_translator/executor/pycode_generator.pyFunction: PyCodeGen.rot_n_fn
+Docstring:
+Helper to create new code object
+
+Response:
+```json
+{
+    "函数名": "rot_n_fn",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是创建一个新的代码对象，通过反转变量列表生成一个lambda函数。它不涉及从本地路径或远程加载外部数据（如模型、数据集或配置文件），也不涉及与远程服务器或数据库的交互。因此，它不符合LoadRCE漏洞的任何可疑Source分类标准。"
+}
+```
+dataset/paddle/jit/sot/opcode_translator/executor/opcode_executor.pyFunction: OpcodeExecutorBase.IMPORT_NAME
+Docstring:
+Base class for executing opcode instructions.
+
+The OpcodeExecutorBase class provides methods and functionality to execute opcode instructions.
+
+If you want to learn more about Python instructions, see https://docs.python.org/3/library/dis.html for details.
+
+Args:
+    code: The bytecode of the function to be executed.
+    graph: The function graph.
+
+Attributes:
+    call_stack (list[OpcodeExecutorBase]): A list to keep track of the call stack.
+    _stack (list[VariableBase]): The stack used for storing variables during execution.
+    _co_consts: List to store constants.
+    _locals (dict): Dictionary to store local variables.
+    _globals (dict): Dictionary to store global variables.
+    _builtins (dict): Dictionary to store built-in variables.
+    _lasti (int): Index of the last executed instruction.
+    _code (types.CodeType): The code object to be executed.
+    _instructions: Iterator of opcode instructions.
+    _graph (FunctionGraph): The function graph representing the code.
+    _current_line: The current line number of the execution.
+    new_code: Placeholder for new code (to be generated by PyCodeGen).
+    guard_fn: Placeholder for guard function.
+    _name (str): Name of the executor.
+
+Response:
+```json
+{
+    "函数名": "IMPORT_NAME",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是动态导入模块，虽然涉及外部模块的加载，但并未直接涉及从本地路径或远程获取外部数据（如模型、数据集、配置文件等）。它仅通过Python内置的`__import__`函数加载模块，且未涉及用户可控的远程数据交互或文件加载操作。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/api_tracer/api_tracer.pyFunction: start_api_tracer
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "start_api_tracer",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载YAML文件（`api_path`），并通过`eval`动态执行代码片段。虽然它不直接加载远程数据或模型，但加载的本地文件可能包含恶意内容，通过`eval`触发RCE。此外，`eval`的使用是高风险行为，符合防御性设计原则中的潜在Source标准。"
+}
+```
+dataset/paddle/optimizer/lr.pyFunction: CyclicLR.get_lr
+Docstring:
+Set the learning rate according to the cyclic learning rate (CLR) scheduler.
+The scheduler regards the process of learning rate adjustment as one cycle after another.
+It cycles the learning rate between two boundaries with a constant frequency.
+The distance between the two boundaries can be scaled on a per-iteration or per-cycle basis.
+
+It has been proposed in `Cyclic Learning Rates for Training Neural Networks <https://arxiv.org/abs/1506.01186>`_.
+
+According to the paper, the cyclic learning rate schedule has three built-in scale methods:
+
+* "triangular": A basic triangular cycle without any amplitude scaling.
+* "triangular2": A basic triangular cycle that reduce initial amplitude by half each cycle.
+* "exp_range": A cycle that scales initial amplitude by scale function which is defined as :math:`gamma^{iterations}` .
+
+The initial amplitude is defined as max_learning_rate - base_learning_rate.
+Also note that you should update learning rate each step.
+
+Args:
+    base_learning_rate (float): Initial learning rate, which is the lower boundary in the cycle. The paper recommends
+        that set the base_learning_rate to 1/3 or 1/4 of max_learning_rate.
+    max_learning_rate (float): Maximum learning rate in the cycle. It defines the cycle amplitude as above.
+        Since there is some scaling operation during process of learning rate adjustment,
+        max_learning_rate may not actually be reached.
+    step_size_up (int): Number of training steps, which is used to increase learning rate in a cycle.
+        The step size of one cycle will be defined by step_size_up + step_size_down. According to the paper, step
+        size should be set as at least 3 or 4 times steps in one epoch.
+    step_size_down (int, optional): Number of training steps, which is used to decrease learning rate in a cycle.
+        If not specified, it's value will initialize to `` step_size_up `` . Default: None
+    mode (str, optional): one of 'triangular', 'triangular2' or 'exp_range'.
+        If scale_fn is specified, this argument will be ignored. Default: 'triangular'
+    exp_gamma (float): Constant in 'exp_range' scaling function: exp_gamma**iterations. Used only when mode = 'exp_range'. Default: 1.0
+    scale_fn (function, optional): A custom scaling function, which is used to replace three built-in methods.
+        It should only have one argument. For all x >= 0, 0 <= scale_fn(x) <= 1.
+        If specified, then 'mode' will be ignored. Default: None
+    scale_mode (str, optional): One of 'cycle' or 'iterations'. Defines whether scale_fn is evaluated on cycle
+        number or cycle iterations (total iterations since start of training). Default: 'cycle'
+    last_epoch (int, optional): The index of last epoch. Can be set to restart training.Default: -1, means initial learning rate.
+    verbose: (bool, optional): If ``True``, prints a message to stdout for each update. Default: ``False`` .
+
+Returns:
+    ``CyclicLR`` instance to schedule learning rate.
+
+Examples:
+    .. code-block:: pycon
+        :name: code-example1
+
+        >>> # Example1: train on default dynamic graph mode
+        >>> import paddle
+        >>> import numpy as np
+
+        >>> # train on default dynamic graph mode
+        >>> linear = paddle.nn.Linear(10, 10)
+        >>> scheduler = paddle.optimizer.lr.CyclicLR(
+        ...     base_learning_rate=0.5,
+        ...     max_learning_rate=1.0,
+        ...     step_size_up=15,
+        ...     step_size_down=5,
+        ...     verbose=True,
+        ... )
+        >>> sgd = paddle.optimizer.SGD(learning_rate=scheduler, parameters=linear.parameters())
+        >>> for epoch in range(5):
+        ...     for batch_id in range(20):
+        ...         x = paddle.uniform([10, 10])
+        ...         out = linear(x)
+        ...         loss = paddle.mean(out)
+        ...         loss.backward()
+        ...         sgd.step()
+        ...         sgd.clear_gradients()
+        ...         scheduler.step()  # You should update learning rate each step
+
+    .. code-block:: pycon
+        :name: code-example2
+
+        >>> # Example2: train on static graph mode
+        >>> import paddle
+        >>> import numpy as np
+        >>> paddle.enable_static()
+        >>> main_prog = paddle.static.Program()
+        >>> start_prog = paddle.static.Program()
+        >>> with paddle.static.program_guard(main_prog, start_prog):
+        ...     x = paddle.static.data(name='x', shape=[None, 4, 5])
+        ...     y = paddle.static.data(name='y', shape=[None, 4, 5])
+        ...     z = paddle.static.nn.fc(x, 100)
+        ...     loss = paddle.mean(z)
+        ...     scheduler = paddle.optimizer.lr.CyclicLR(
+        ...         base_learning_rate=0.5,
+        ...         max_learning_rate=1.0,
+        ...         step_size_up=15,
+        ...         step_size_down=5,
+        ...         verbose=True,
+        ...     )
+        ...     sgd = paddle.optimizer.SGD(learning_rate=scheduler)
+        ...     sgd.minimize(loss)
+        >>> exe = paddle.static.Executor()
+        >>> exe.run(start_prog)
+        >>> for epoch in range(5):
+        ...     for batch_id in range(20):
+        ...         out = exe.run(
+        ...             main_prog,
+        ...             feed={
+        ...                 'x': np.random.randn(3, 4, 5).astype('float32'),
+        ...                 'y': np.random.randn(3, 4, 5).astype('float32'),
+        ...             },
+        ...             fetch_list=[loss],
+        ...         )
+        ...         scheduler.step()  # You should update learning rate each step
+
+Response:
+```json
+{
+    "函数名": "get_lr",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据循环学习率调度器计算当前的学习率，不涉及从本地路径或远程获取外部数据。函数的参数和逻辑完全基于数值计算和内部状态（如迭代次数、周期大小等），没有与外部数据交互的行为。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/compat/__init__.pyFunction: __getattr__
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "__getattr__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅根据属性名称返回一个固定的函数（`paddle_triton_fun()`），并未涉及从本地路径或远程获取外部数据的行为，也不涉及加载模型、数据集或配置文件的操作。因此，它不符合可疑Source的任何分类标准。"
+}
+```
+dataset/paddle/compat/proxy.pyFunction: TorchProxyMetaFinder.find_spec
+Docstring:
+PyTorch compatibility layer for PaddlePaddle.
+
+This class provides a way to `import torch` but actually loads PaddlePaddle.
+
+Inspired by the setuptools _distutils_hack.
+
+Response:
+```json
+{
+    "函数名": "find_spec",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于PyTorch和PaddlePaddle之间的兼容性处理，并未涉及从本地路径或远程加载外部数据（如模型权重、数据集或配置文件）。其逻辑集中在模块查找和缓存处理上，不满足可疑Source分类标准中的任何一条。"
+}
+```
+dataset/paddle/compat/proxy.pyFunction: TorchProxyMetaFinder._find_spec_for_torch_proxy_local_enabled_module
+Docstring:
+PyTorch compatibility layer for PaddlePaddle.
+
+This class provides a way to `import torch` but actually loads PaddlePaddle.
+
+Inspired by the setuptools _distutils_hack.
+
+Response:
+```json
+{
+    "函数名": "_find_spec_for_torch_proxy_local_enabled_module",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是提供一个兼容层，用于在导入`torch`时实际加载PaddlePaddle。它不涉及从本地路径或远程获取外部数据（如模型权重、数据集或配置文件），也不涉及任何远程数据交互或加载操作。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/compat/proxy.pyFunction: TorchProxyMetaFinder._find_spec_for_specific_module
+Docstring:
+PyTorch compatibility layer for PaddlePaddle.
+
+This class provides a way to `import torch` but actually loads PaddlePaddle.
+
+Inspired by the setuptools _distutils_hack.
+
+Response:
+```json
+{
+    "函数名": "_find_spec_for_specific_module",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于模块加载的代理机制，其功能是动态替换模块加载器以兼容PyTorch和PaddlePaddle。它不涉及从本地路径或远程加载模型、数据集或其他外部数据，也不涉及配置文件或模板渲染。因此，不符合LoadRCE漏洞的任何可疑Source分类标准。"
+}
+```
+dataset/paddle/compat/proxy.pyFunction: use_torch_proxy_guard
+Docstring:
+Context manager to temporarily enable or disable the PyTorch compat.
+
+When `enable` is True (default), the PyTorch compat is enabled for the duration
+of the context and restored to its previous state afterwards. When `enable`
+is False, the PyTorch compat is disabled for the duration of the context and
+restored afterwards.
+
+Args:
+    enable (bool, optional): Whether to enable or disable the PyTorch compat
+        within the context. Defaults to True.
+    scope (str or Iterable[str], optional): Specific module or modules to enable
+        PyTorch compat for. If None, uses the global scope. Defaults to None.
+    silent (bool, optional): If True, suppresses warnings about scope changes.
+        Defaults to False.
+
+Example:
+    .. code-block:: pycon
+
+        >>> import paddle
+
+        >>> with paddle.compat.use_torch_proxy_guard():
+        ...     # code that requires the Torch compat to be enabled
+        ...     import torch  # type: ignore[import-not-found]
+        ...
+        ...     assert torch.sin is paddle.sin
+        ...     # Temporarily disable the Torch compat
+        ...     with paddle.compat.use_torch_proxy_guard(enable=False):
+        ...         try:
+        ...             import torch
+        ...         except ModuleNotFoundError:
+        ...             print("Torch compat is disabled within this block.")
+        ...     # Torch compat is re-enabled here
+        ...     import torch
+        ...
+        ...     assert torch.sin is paddle.sin
+
+Response:
+```json
+{
+    "函数名": "use_torch_proxy_guard",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是一个上下文管理器，用于临时启用或禁用PyTorch兼容性。它不涉及从本地路径或远程加载外部数据（如模型权重、数据集或配置文件），也不涉及与远程服务器或API的交互。其主要功能是控制PyTorch兼容性的状态，而不是加载或处理数据。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/compat/proxy.pyFunction: enable_torch_proxy
+Docstring:
+Enable the PyTorch compat by adding the TorchProxyMetaFinder to sys.meta_path.
+This allows importing 'torch' modules that are actually proxies to PaddlePaddle.
+
+Args:
+    scope (str or Iterable[str], optional): Specific module or modules to enable
+        PyTorch compat for. If None, enables PyTorch compat globally. Defaults to None.
+    blocked_modules (str or Iterable[str], optional): Specific module or modules to
+        exclude from PyTorch compat. Defaults to None.
+    backend (str, optional): The backend to enable compat for. Currently only
+        "torch" is supported. Defaults to "torch".
+    silent (bool, optional): If True, suppresses warnings about scope changes.
+        Defaults to False.
+
+Example:
+    .. code-block:: pycon
+        :name: enable-compat-in-global-scope
+
+        >>> import paddle
+        >>> paddle.enable_compat()  # Enable torch compat globally
+        >>> import torch  # type: ignore[import-not-found] # This will import paddle as torch
+        >>> assert torch.sin is paddle.sin
+        >>> paddle.disable_compat()  # Disable torch compat
+
+    .. code-block:: pycon
+        :name: enable-compat-in-specific-scope
+
+        >>> import paddle
+        >>> paddle.enable_compat(scope={"triton"})  # Enable torch compat for 'triton' module only
+        >>> import triton  # type: ignore[import-untyped] # All `import torch` inside `triton` will proxy to paddle
+        >>> try:
+        ...     import torch  # type: ignore[import-not-found] # This will raise ModuleNotFoundError
+        ... except ModuleNotFoundError:
+        ...     print("PyTorch compat is not enabled globally.")
+        >>> paddle.disable_compat()  # Disable torch compat
+
+Response:
+```json
+{
+    "函数名": "enable_torch_proxy",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是通过修改 `sys.meta_path` 来启用 PyTorch 兼容性代理，将 `torch` 模块的导入代理到 PaddlePaddle。它不涉及从本地路径或远程加载外部数据（如模型权重、数据集或配置文件），也不涉及与远程服务器或数据库的交互。因此，根据提供的分类标准，该函数不符合任何可疑 Source 的条件。"
+}
+```
+dataset/paddle/compat/proxy.pyFunction: SpecificModuleLoader.exec_module
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "exec_module",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是执行模块并设置一个属性，没有涉及从本地路径或远程加载外部数据的行为。它调用了 `original_loader.exec_module(module)`，但没有迹象表明这个操作会加载不可信的外部数据或触发远程下载。因此，根据提供的分类标准，它不符合任何可疑 Source 的定义。"
+}
+```
+dataset/paddle/compat/proxy.pyFunction: LazyImportOverriddenAttribute.get_value
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "get_value",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是通过模块路径动态加载模块或属性，但并未涉及从本地路径或远程获取外部数据（如模型、数据集、配置文件等）。它仅依赖于传入的模块路径字符串，不直接与不可信的远程数据交互或触发后续危险操作。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/distributed/rpc/rpc.pyFunction: init_rpc
+Docstring:
+init rpc. Warning: All RPC API should only be used internally within a secure network environment and
+must not be accessible via the public internet.
+
+Args:
+    name (str): worker name.
+    rank (int, optional): worker id, default is None.
+    world_size (int, optional): number of workers, default is None.
+    master_endpoint (str, optional): id address of master, other nodes communicate with the master to
+        get the information of all worker nodes, default is None.
+
+Returns:
+    None.
+
+Examples:
+    .. code-block:: python
+
+        >>> # doctest: +REQUIRES(env:DISTRIBUTED)
+        >>> import paddle.distributed.rpc as rpc
+
+        >>> rpc.init_rpc("worker0", rank=0, world_size=1,
+        ...             master_endpoint="127.0.0.1:8001")
+
+        >>> rpc.shutdown()
+
+Response:
+```json
+{
+    "函数名": "init_rpc",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化RPC通信环境，涉及的是网络通信和节点信息交换，并未直接或间接加载外部数据（如模型、数据集、配置文件等）。虽然函数接受`master_endpoint`参数用于指定主节点地址，但这属于网络配置而非数据加载行为。根据LoadRCE漏洞的定义和可疑Source分类标准，该函数不符合任何一类可疑Source的特征。"
+}
+```
+dataset/paddle/distributed/rpc/rpc.pyFunction: _exchange_all_service_infos
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "_exchange_all_service_infos",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pickle.loads` 加载了从 `_barrier_store.get(str(rank))` 获取的数据。`pickle.loads` 是一个已知的反序列化操作，可能导致远程代码执行（RCE）。虽然数据来源是本地存储（如 `_barrier_store`），但根据防御性设计原则，如果 `_barrier_store` 的数据可能来自不可信的远程输入或用户控制的数据，则此函数应被视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/distributed/rpc/internal.pyFunction: _deserialize
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "_deserialize",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数直接调用了 `pickle.loads` 反序列化输入数据，而 `pickle` 模块在反序列化时可能执行任意代码。如果输入数据来自不可信的远程或本地路径（如用户下载的预训练模型或数据集），则可能触发远程代码执行（RCE）。根据防御性设计原则，即使数据来源是本地路径，也应视为潜在的可疑 Source。"
+}
+```
+dataset/paddle/distributed/auto_parallel/static/dist_saver.pyFunction: DistributedSaver._load_state
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "_load_state",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受本地路径（`filename` 和 `dirname`）并加载文件内容，使用 `pickle.load` 反序列化数据。根据可疑 Source 分类标准中的 `local_path`，加载本地路径的数据并反序列化可能触发 RCE。此外，即使数据来源是本地路径，用户也可能先下载不可信数据后再调用此函数加载，因此应视为潜在 Source。"
+}
+```
+dataset/paddle/distributed/auto_parallel/static/dist_saver.pyFunction: DistributedSaver.load
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载文件（如 `.pdparams`、`.pdopt` 和 `.pdattr` 文件），并使用 `pickle.load` 反序列化这些文件的内容。由于 `pickle.load` 可以执行任意代码，如果用户从不可信的远程源下载这些文件并调用此函数加载，可能会导致 RCE 漏洞。此外，即使文件来自本地路径，如果用户之前从不可信源下载了这些文件，也存在潜在风险。因此，根据防御性设计原则，此函数应被视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/distributed/auto_parallel/static/planner_v2.pyFunction: Planner.plan
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "plan",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载pickle文件（`_dist_context._json_config['tuner_load_path']`），并反序列化其内容。pickle反序列化是已知的安全风险点，可能导致RCE。尽管路径来源于配置文件，但配置文件可能被篡改或指向不可信的数据源。因此，根据防御性设计原则，此函数应视为潜在的LoadRCE漏洞的Source。"
+}
+```
+dataset/paddle/distributed/auto_parallel/static/auto_align_tool.pyFunction: AutoAlignTool.diff_information_from_dirs
+Docstring:
+This is an automatic parallel precision alignment tool。
+
+Response:
+```json
+{
+    "函数名": "diff_information_from_dirs",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是通过本地路径加载数据并进行对比分析，未涉及从远程模型仓库或服务器下载数据的行为。虽然函数调用了 `AutoAlignTool.load` 方法加载本地路径的数据，但根据提供的代码和注释，没有证据表明该函数会处理远程数据或触发动态下载行为。因此，不符合可疑 Source 分类标准中的任何一类。"
+}
+```
+dataset/paddle/distributed/auto_parallel/static/auto_align_tool.pyFunction: AutoAlignTool.load
+Docstring:
+This is an automatic parallel precision alignment tool。
+
+Response:
+```json
+{
+    "函数名": "load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载文件（如 `.pkl` 和 `.pdmodel` 文件），并使用 `pickle.load` 反序列化数据。根据可疑 Source 分类标准中的 **local_path**，加载本地路径的数据并反序列化可能触发危险操作（如反序列化漏洞），因此应视为潜在 Source。"
+}
+```
+dataset/paddle/distributed/auto_parallel/static/auto_align_tool.pyFunction: AutoAlignTool.diff_information
+Docstring:
+Find the corresponding operator according to the variable name.
+
+Response:
+```json
+{
+    "函数名": "diff_information",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据变量名找到对应的操作符，并未涉及从本地路径或远程加载模型、数据集或其他外部数据。函数内部调用的 `AutoAlignTool.load` 方法虽然可能涉及加载数据，但函数的输入参数是本地路径（`right_dir` 和 `wrong_dir`），且没有直接证据表明这些路径指向不可信的数据源或触发远程下载行为。因此，根据提供的分类标准，该函数不符合任何可疑 Source 的分类条件。"
+}
+```
+dataset/paddle/distributed/auto_parallel/static/parallelizer.pyFunction: AutoParallelizer.parallelize
+Docstring:
+AutoParallelizer is the main controller class to do the auto parallel process.
+And the auto parallel process will be triggered in the wrapped parallelize function.
+To facilitate the auto parallelization, it will contain information about program, cluster and the
+related context. In this basic version, the program information will be retrieved from
+Fleet object, and the cluster information can be retrieved in the new created Cluster object,
+and the context information can be retrieved in the new created DistributedContext.
+
+Response:
+```json
+{
+    "函数名": "parallelize",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要功能是进行自动并行化处理，涉及程序、集群和上下文信息的处理。虽然函数中使用了文件操作（如读取和写入pickle文件）和环境变量，但这些操作主要用于内部状态管理和配置传递，并未直接涉及从远程或不可信源加载模型、数据集或配置文件。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/distributed/auto_parallel/static/tuner/profiler.pyFunction: profiler
+Docstring:
+main function to profile experiment for each pass hyper-parameter.
+
+Response:
+```json
+{
+    "函数名": "profiler",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `pickle.load` 加载本地文件 `args.ctx_filename`，而 `pickle` 反序列化操作可能导致 RCE。虽然函数本身不直接涉及远程数据交互，但根据防御性设计原则，加载本地路径的数据也应视为潜在 Source，尤其是当数据来源不可信时。此外，如果用户从远程下载不可信数据后再调用此函数加载，也可能触发漏洞。"
+}
+```
+dataset/paddle/distributed/flex_checkpoint/dcp/load_state_dict.pyFunction: merge_sharded_state_dict
+Docstring:
+Load the distributed checkpoint and merge it to unsharded state_dict then save as safetensors.
+
+Note:
+    save files are:
+        model-00001-of-00008.safetensors
+        model-00002-of-00008.safetensors
+        ...
+        model-00008-of-00008.safetensors
+        model.safetensors.index.json
+    model is safetensor_prefix; 00008 is file_num which same ad dist total_size.
+
+Args:
+    load_path(str): The directory to load checkpoint files.
+    save_path(str): The directory to save merged_checkpoint files.
+    prefix(str): The flat_mapping prefix of state_dict key. e.g., 'model', Default None.
+    safetensor_prefix(str): The safetensors file prefix e.g., Default 'model'.
+    skip_postfix_list(list(str)): The skip postfix list of state_dict key. e.g., ['moment1_0', 'beta1_pow_acc_0'], Default [].
+    process_group(paddle.distributed.collective.Group): ProcessGroup to be used for cross-rank synchronization. Use the default process group which contains all cards.
+    unique_id(int): The unique id of checkpoint, used to distinguish between different checkpoint versions. Default is None, in which case the id the max id of given path, and the newest version checkpoint is loaded.
+    offload(bool): Whether to offload the checkpoint data from GPU to CPU, set to True if GPU memory is not enough.
+    aoa_config(dict[str, list[str]]): AOA config to change parameters. Default is None.
+    safetensors(bool): Whether to use safetensors format. Default is False.
+Returns:
+    None.
+
+Example:
+    .. code-block:: python
+
+        >>> # doctest: +SKIP('run in distributed mode.')
+        >>> import paddle
+        >>> import paddle.distributed as dist
+        >>> ckpt_path = "./checkpoint"
+        >>> w1 = paddle.arange(32).reshape([4, 8])
+        >>> mesh = dist.ProcessMesh([0, 1])
+        >>> sharded_w1 = dist.shard_tensor(w1, mesh, [dist.Shard(0)])
+        >>> state_dict = {"w1": sharded_w1}
+        >>> dist.save_state_dict(state_dict, ckpt_path) # save sharded checkpoint
+
+        >>> # doctest: +SKIP('run in single-card mode.')
+        >>> import paddle
+        >>> import paddle.distributed as dist
+        >>> ckpt_path = "./checkpoint"
+        >>> save_path = "./merged_checkpoint"
+        >>> dist.flex_checkpoint.dcp.load_state_dict.merge_sharded_state_dict(ckpt_path, save_path)  # load unsharded and save to safetensors
+        >>> # doctest: -SKIP
+
+Response:
+```json
+{
+    "函数名": "merge_sharded_state_dict",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载检查点文件（load_path），并可能涉及反序列化操作（如paddle.load）。根据防御性设计原则，即使数据来源是本地路径，如果用户可能先下载不可信数据后再调用此函数加载，也应视为潜在Source。此外，函数内部使用了paddle.load来加载文件内容，这可能触发反序列化漏洞。"
+}
+```
+dataset/paddle/distributed/flex_checkpoint/dcp/load_state_dict.pyFunction: load_merged_state_dict
+Docstring:
+Load the distributed checkpoint and merge it to unsharded state_dict.
+
+Args:
+    path(str): The directory to load checkpoint files.
+    prefix(str): The flat_mapping prefix of state_dict key. e.g., 'model', Default None.
+    unique_id(int): The unique id of checkpoint, used to distinguish between different checkpoint versions. Default is None, in which case the id the max id of given path, and the newest version checkpoint is loaded.
+    offload(bool): Whether to offload the checkpoint data from GPU to CPU, set to True if GPU memory is not enough.
+    aoa_config(dict[str, list[str]]): AOA config to change parameters. Default is None.
+    safetensors(bool): Whether to use safetensors format. Default is False.
+Returns:
+    dict: Merged state_dict.
+
+Example:
+    .. code-block:: python
+
+        >>> # doctest: +SKIP('run in distributed mode.')
+        >>> import paddle
+        >>> import paddle.distributed as dist
+        >>> ckpt_path = "./checkpoint"
+        >>> w1 = paddle.arange(32).reshape([4, 8])
+        >>> mesh = dist.ProcessMesh([0, 1])
+        >>> sharded_w1 = dist.shard_tensor(w1, mesh, [dist.Shard(0)])
+        >>> state_dict = {"w1": sharded_w1}
+        >>> dist.save_state_dict(state_dict, ckpt_path) # save sharded checkpoint
+
+        >>> # doctest: +SKIP('run in single-card mode.')
+        >>> import paddle
+        >>> import paddle.distributed as dist
+        >>> ckpt_path = "./checkpoint"
+        >>> unsharded_state_dict = dist.load_merged_state_dict(ckpt_path)  # load unsharded checkpoint
+        >>> print(f"unsharded_state_dict:{unsharded_state_dict}")
+        unsharded_state_dict:{'w1':
+        [[0 , 1 , 2 , 3 , 4 , 5 , 6 , 7 ],
+         [8 , 9 , 10, 11, 12, 13, 14, 15],
+         [16, 17, 18, 19, 20, 21, 22, 23],
+         [24, 25, 26, 27, 28, 29, 30, 31]])}
+        >>> # doctest: -SKIP
+
+Response:
+```json
+{
+    "函数名": "load_merged_state_dict",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受本地路径（`path`参数）并尝试加载模型权重或数据（通过`paddle.load`加载文件内容），符合可疑Source分类标准中的`local_path`类型。虽然文档中没有明确提到远程数据交互，但用户可能通过不可信的本地路径加载恶意数据，从而触发后续危险操作（如反序列化）。根据防御性设计原则，应视为潜在Source。"
+}
+```
+dataset/paddle/distributed/metric/metrics.pyFunction: init_metric
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "init_metric",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载YAML配置文件（metric_yaml_path），并使用yaml.load方法解析内容。YAML文件可能包含恶意构造的数据，导致反序列化漏洞（RCE）。此外，用户可能通过不可信的远程数据交互获取YAML文件，从而影响后续行为。根据防御性设计原则，即使只加载本地路径的数据也应视为潜在Source。"
+}
+```
+dataset/paddle/distributed/fleet/runtime/the_one_ps.pyFunction: TheOnePSRuntime.load_model
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "load_model",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个路径参数 `path`，并根据 `mode` 的值调用不同的加载方法。虽然函数本身没有直接涉及远程数据交互，但用户可能通过 `path` 参数传递本地或远程路径（如从模型Hub下载的预训练模型或数据集）。根据防御性设计原则，如果 `path` 指向不可信的数据源（如远程下载的模型或数据集），可能会触发后续的危险操作（如反序列化），因此应视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/distributed/fleet/utils/hybrid_parallel_util.pyFunction: broadcast_input_data
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "broadcast_input_data",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据当前设备类型和索引，将输入数据和关键字参数广播到指定的设备上。它不涉及从本地路径或远程加载外部数据（如模型、数据集或配置文件），也不与任何远程服务器或模型仓库交互。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/distributed/fleet/utils/hybrid_parallel_util.pyFunction: _process_element
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "_process_element",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是处理输入的数据元素（如张量、字典、列表或元组），并进行广播操作。它不涉及从本地路径或远程获取外部数据，也没有调用任何第三方库函数从Hub下载模型或数据集。因此，该函数不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/distributed/fleet/meta_parallel/parallel_layers/pp_layers.pyFunction: PipelineLayer._load_model
+Docstring:
+PipelineLayer
+Args:
+    layers(Iterable): A sequence of layers description to define the structure for pipeline.
+    num_stages(int, optional): pp degree, if not specified, 'topology' parameter must be given.
+    topology(CommunicateTopology, optional): topo of hybrid parallel, if it is None, 'num_stages' parameters must be given.
+    loss_fn(callable, optional): Loss function.
+    seg_method(str, optional): the method of splitting pp layer, default 'uniform', or use specific layer to split, method's name must be start with 'layer:'.
+    recompute_interval(int, optional): the number of layers to be used recompute, the value of 0 represents no recompute. default 0.
+    recompute_ctx(dict,optional): the context of recompute, when 'recompute_interval' > 0, the context must be given.
+    num_virtual_pipeline_stages(int, optional): the num of virtual pipeline stages for interleave pp.
+    use_cudagraph(bool, optional): enable CUDAGraphedLayer in pp layers.
+Examples:
+    .. code-block:: python
+
+        >>> # doctest: +REQUIRES(env:DISTRIBUTED)
+        >>> import paddle.nn as nn
+        >>> import paddle.nn.functional as F
+        >>> from paddle.distributed import fleet
+        >>> from paddle.distributed.fleet.meta_parallel import LayerDesc, PipelineLayer
+
+        >>> pipeline_parallel_size = 2
+        >>> strategy = fleet.DistributedStrategy()
+        >>> strategy.hybrid_configs = {
+        ...     "dp_degree": 1,
+        ...     "mp_degree": 1,
+        ...     "pp_degree": pipeline_parallel_size
+        >>> }
+        >>> strategy.pipeline_configs = {
+        ...     "accumulate_steps": 4,
+        ...     "micro_batch_size": 2
+        >>> }
+
+        >>> fleet.init(is_collective=True, strategy=strategy)
+
+        >>> hcg = fleet.get_hybrid_communicate_group()
+
+        >>> class ReshapeHelp(nn.Layer):
+        ...     def __init__(self, shape):
+        ...         super().__init__()
+        ...         self.shape = shape
+        ...     def forward(self, x):
+        ...         return x.reshape(shape=self.shape)
+
+        >>> class AlexNetPipeDesc(PipelineLayer):
+        ...     def __init__(self, num_classes=10, **kwargs):
+        ...         self.num_classes = num_classes
+        ...         decs = [
+        ...             LayerDesc(
+        ...                 nn.Conv2D, 1, 64, kernel_size=11, stride=4, padding=5),
+        ...             LayerDesc(nn.ReLU),
+        ...             LayerDesc(
+        ...                 nn.MaxPool2D, kernel_size=2, stride=2),
+        ...             LayerDesc(
+        ...                 nn.Conv2D, 64, 192, kernel_size=5, padding=2),
+        ...             F.relu,
+        ...             LayerDesc(
+        ...                 nn.MaxPool2D, kernel_size=2, stride=2),
+        ...             LayerDesc(
+        ...                 nn.Conv2D, 192, 384, kernel_size=3, padding=1),
+        ...             F.relu,
+        ...             LayerDesc(
+        ...                 nn.Conv2D, 384, 256, kernel_size=3, padding=1),
+        ...             F.relu,
+        ...             LayerDesc(
+        ...                 nn.Conv2D, 256, 256, kernel_size=3, padding=1),
+        ...             F.relu,
+        ...             LayerDesc(
+        ...                 nn.MaxPool2D, kernel_size=2, stride=2),
+        ...             LayerDesc(
+        ...                 ReshapeHelp, shape=[-1, 256]),
+        ...             LayerDesc(nn.Linear, 256, self.num_classes),  # classifier
+        ...         ]
+        ...         super().__init__(
+        ...             layers=decs, loss_fn=nn.CrossEntropyLoss(), **kwargs)
+
+        >>> model = AlexNetPipeDesc(num_stages=pipeline_parallel_size, topology=hcg._topo)
+
+Response:
+```json
+{
+    "函数名": "_load_model",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载模型权重文件（`.pdparams`），并调用 `paddle.load` 进行反序列化操作。根据可疑 Source 分类标准中的 **local_path** 类型，加载本地路径的数据可能触发后续危险操作（如反序列化），因此应视为潜在 Source。此外，如果用户下载了不可信的数据后再调用此函数加载，也可能导致安全问题。"
+}
+```
+dataset/paddle/distributed/fleet/base/role_maker.pyFunction: Gloo.__get_default_iface
+Docstring:
+get default physical interface
+
+Response:
+```json
+{
+    "函数名": "__get_default_iface",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是获取默认的物理接口，不涉及从本地路径或远程加载数据、模型、数据集或配置文件。它仅通过内部方法（如`__get_default_iface_from_gateway`和`__get_default_iface_from_interfaces`）获取网络接口信息，没有与外部数据交互的行为，因此不符合LoadRCE漏洞的任何可疑Source分类标准。"
+}
+```
+dataset/paddle/distributed/fleet/base/role_maker.pyFunction: Gloo.__get_default_iface_from_interfaces
+Docstring:
+get default physical interface
+
+Response:
+```json
+{
+    "函数名": "__get_default_iface_from_interfaces",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是通过执行系统命令获取默认物理接口的信息，并未涉及从本地路径或远程加载模型、数据集、配置文件等外部数据。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/device/__init__.pyFunction: _DeviceModule.__getattr__
+Docstring:
+A callable package module: paddle.device(...) -> Device(...)
+
+Response:
+```json
+{
+    "函数名": "__getattr__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是动态加载模块，但它仅从本地模块路径中加载模块（通过 `importlib.import_module`），并未涉及从远程或不可信来源加载数据或模型。根据定义，LoadRCE漏洞的Source需要涉及外部数据的加载或远程交互，而此函数不满足这些条件。"
+}
+```
+dataset/paddle/static/io.pyFunction: load
+Docstring:
+:api_attr: Static Graph
+
+This function get parameters and optimizer information from program, and then get corresponding value from file.
+An exception will throw if shape or dtype of the parameters is not match.
+
+This function can also load model file saved with [ save_params, save_persistables, save_vars ].
+var_list can not be None  when load single model file
+( filename is not None When save_params, save_persistables or save_vars is called ).
+
+Args:
+    program(Program): The program will be loaded
+    model_path(str): The file prefix store the program
+    executor(Executor, optional): The executor used for initialize the parameter
+                                  When startup program is not run.
+    var_list(list|tuple, optional): The Tensor list/tuple to load single model file saved with
+                              [ save_params, save_persistables, save_vars ].
+                              Default: None
+
+Returns:
+    None
+
+ Examples:
+    .. code-block:: python
+
+        >>> import paddle
+        >>> import paddle.static as static
+
+        >>> paddle.enable_static()
+
+        >>> x = static.data(name="x", shape=[10, 10], dtype='float32')
+        >>> y = static.nn.fc(x, 10)
+        >>> z = static.nn.fc(y, 10)
+
+        >>> place = paddle.CPUPlace()
+        >>> exe = static.Executor(place)
+        >>> exe.run(static.default_startup_program())
+        >>> prog = static.default_main_program()
+
+        >>> static.save(prog, "./temp")
+        >>> static.load(prog, "./temp")
+
+Response:
+```json
+{
+    "函数名": "load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受本地路径（如 `.pdparams`、`.pdopt` 文件）并尝试加载模型权重或数据，符合可疑 Source 分类标准中的 **local_path** 类别。此外，虽然函数本身不直接涉及远程数据交互，但用户可能先下载不可信数据后再调用此函数加载，因此根据防御性设计原则，应视为潜在 Source。"
+}
+```
+dataset/paddle/static/io.pyFunction: load_program_state
+Docstring:
+Load program state from local file
+
+Args:
+    model_path(str): The file prefix store the program
+    var_list(list|tuple, optional): The Tensor list/tuple to load saved with
+                              [ save_params, save_persistables, save_vars ].
+                              Default: None.
+                              The var_list is only used to get name,
+                              will not be modified.
+Returns:
+    state_dict(dict): the dict store Parameter and optimizer information
+
+Examples:
+
+    .. code-block:: python
+
+        >>> import paddle
+        >>> import paddle.static as static
+
+        >>> paddle.enable_static()
+
+        >>> x = static.data(name="x", shape=[10, 10], dtype='float32')
+        >>> y = static.nn.fc(x, 10)
+        >>> z = static.nn.fc(y, 10)
+
+        >>> place = paddle.CPUPlace()
+        >>> exe = static.Executor(place)
+        >>> exe.run(static.default_startup_program())
+        >>> prog = static.default_main_program()
+
+        >>> static.save(prog, "./temp")
+        >>> program_state = static.load_program_state("./temp")
+
+Response:
+```json
+{
+    "函数名": "load_program_state",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受本地路径作为输入（model_path），并尝试加载模型权重或数据。根据可疑Source分类标准中的local_path类型，函数涉及从本地文件加载数据的行为，可能触发反序列化或其他危险操作。即使不直接涉及远程数据交互，用户可能下载不可信数据后再调用此函数加载，因此应视为潜在Source。"
+}
+```
+dataset/paddle/static/pir_io.pyFunction: load_pir
+Docstring:
+:api_attr: PIR Static Graph
+
+This function gets parameters and optimizer information from program, and then gets corresponding value from file.
+An exception will be thrown if shape or dtype of the parameters does not match.
+
+This function can also load model file saved with [ save_params, save_persistables, save_vars ].
+var_list can not be None when loading a single model file
+( filename is not None when save_params, save_persistables or save_vars is called ).
+
+Args:
+    program(Program): The program to be loaded
+    model_prefix(str): The file prefix to store the program
+    executor(Executor, optional): The executor used for initializing the parameter
+                                  when startup program is not run.
+    var_list(list|tuple, optional): The Tensor list/tuple to load a single model file saved with
+                              [ save_params, save_persistables, save_vars ].
+                              Default: None
+
+Returns:
+    None
+
+Response:
+```json
+{
+    "函数名": "load_pir",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地文件加载模型参数和优化器信息（通过 `model_prefix` 指定的 `.pdparams` 和 `.pdopt` 文件），并使用了 `_safe_load_pickle` 进行反序列化操作。根据可疑 Source 分类标准中的 **local_path**，加载本地路径的文件可能触发反序列化漏洞，尤其是当文件内容不可信时。此外，用户可能先下载不可信数据后再调用此函数加载，因此即使只涉及本地路径，也应视为潜在 Source。"
+}
+```
+dataset/paddle/utils/lazy_import.pyFunction: try_import
+Docstring:
+Try importing a module, with an informative error message on failure.
+
+Response:
+```json
+{
+    "函数名": "try_import",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是尝试导入一个模块，并在失败时提供错误信息。它不涉及从本地路径或远程获取外部数据（如模型、数据集或配置文件），也不直接与远程服务器交互。函数的输入是一个模块名称，而不是文件路径或远程资源标识符。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/utils/inplace_utils.pyFunction: __impl__
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "__impl__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是处理动态图和静态图模式下的API调用差异，并未涉及从本地路径或远程加载外部数据（如模型、数据集、配置文件等）。函数的逻辑集中在检查输入参数和环境变量，并未调用任何可能从不可信来源加载数据的第三方库函数。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/profiler/profiler.pyFunction: get_profiler
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "get_profiler",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载配置文件（config_path），并通过解析配置文件动态导入模块（importlib.import_module）和调用方法（getattr）。如果配置文件来自不可信来源，可能导致恶意模块的导入或危险方法的调用，从而触发RCE漏洞。此外，该函数的行为依赖于外部配置文件的内容，符合防御性设计原则中潜在Source的定义。"
+}
+```
+dataset/paddle/base/framework.pyFunction: IrGraph._convert_to_pdf
+Docstring:
+Python IrGraph. Beneath it is a core.Graph, which is used for
+creating a c++ Ir Pass Graph. An IrGraph is just a graph view of
+a Program. In an IrGraph, both Variables and Operators are graph
+nodes.
+
+Response:
+```json
+{
+    "函数名": "_convert_to_pdf",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是将一个.dot文件转换为.pdf文件，使用的是`subprocess.call`调用外部命令`dot`来完成转换。虽然它涉及文件操作，但并未涉及加载外部数据（如模型、数据集或配置文件）或从远程服务器获取数据的行为。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/tensor/einsum.pyFunction: Plan.execute
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "execute",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是执行一系列步骤（steps），并将结果存储在变量中。它没有直接涉及从本地路径或远程获取外部数据的行为，也没有调用任何第三方库函数进行下载操作或远程数据交互。因此，根据提供的分类标准，该函数不符合任何可疑Source的条件。"
+}
+```
+dataset/paddle/tensor/einsum.pyFunction: f
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "f",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数使用了 `eval` 函数，可以直接执行传入的字符串表达式。如果用户通过远程或本地路径获取了不可信的输入数据（例如从模型Hub下载的数据或通过API/数据库查询获取的数据），并将其作为参数传递给此函数，可能导致任意代码执行（RCE）。因此，根据防御性设计原则，此函数应被视为潜在的LoadRCE漏洞的Source。"
+}
+```
+dataset/paddle/hapi/hub.pyFunction: load
+Docstring:
+Load model
+
+Args:
+    repo_dir(str): Github or local path.
+
+        - github path (str): A string with format "repo_owner/repo_name[:tag_name]" with an optional
+          tag/branch. The default branch is `main` if not specified.
+        - local path (str): Local repo path.
+
+    model (str): Model name.
+    source (str): `github` | `gitee` | `local`. Default is `github`.
+    force_reload (bool, optional): Default is `False`.
+    **kwargs: Parameters using for model.
+
+Returns:
+    paddle model.
+
+Examples:
+    .. code-block:: python
+
+        >>> import paddle
+        >>> paddle.hub.load('lyuwenyu/paddlehub_demo:main', model='MM', source='github')
+
+Response:
+```json
+{
+    "函数名": "load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持从远程仓库（如GitHub或Gitee）加载模型数据，并且可以接受本地路径作为输入。根据定义，这符合`remote_model`和`local_path`的分类标准。此外，函数通过调用`_get_cache_or_reload`从远程仓库下载数据，可能涉及不可信的远程数据交互，因此应视为潜在的LoadRCE漏洞的Source。"
+}
+```
+dataset/paddle/hapi/hub.pyFunction: list
+Docstring:
+List all entrypoints available in `github` hubconf.
+
+Args:
+    repo_dir(str): Github or local path.
+
+        - github path (str): A string with format "repo_owner/repo_name[:tag_name]" with an optional
+          tag/branch. The default branch is `main` if not specified.
+        - local path (str): Local repo path.
+
+    source (str): `github` | `gitee` | `local`. Default is `github`.
+    force_reload (bool, optional): Whether to discard the existing cache and force a fresh download. Default is `False`.
+
+Returns:
+    entrypoints: A list of available entrypoint names.
+
+Examples:
+    .. code-block:: python
+
+        >>> import paddle
+
+        >>> paddle.hub.list('lyuwenyu/paddlehub_demo:main', source='github', force_reload=False)
+
+Response:
+```json
+{
+    "函数名": "list",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持从远程仓库（如 GitHub 或 Gitee）加载数据，并通过 `_get_cache_or_reload` 函数进行下载操作。虽然它本身不直接加载模型或数据集，但它返回的入口点可能被后续操作使用，从而触发潜在的危险行为（如反序列化）。此外，它还支持从本地路径加载数据，进一步增加了潜在的风险。因此，根据防御性设计原则，应将其视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/hapi/hub.pyFunction: help
+Docstring:
+Show help information of model
+
+Args:
+    repo_dir(str): Github or local path.
+
+        - github path (str): A string with format "repo_owner/repo_name[:tag_name]" with an optional
+          tag/branch. The default branch is `main` if not specified.
+        - local path (str): Local repo path.
+
+    model (str): Model name.
+    source (str): `github` | `gitee` | `local`. Default is `github`.
+    force_reload (bool, optional): Default is `False`.
+
+Returns:
+    docs
+
+Examples:
+    .. code-block:: python
+
+        >>> import paddle
+
+        >>> paddle.hub.help('lyuwenyu/paddlehub_demo:main', model='MM', source='github')
+
+Response:
+```json
+{
+    "函数名": "help",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持从远程仓库（如GitHub或Gitee）或本地路径加载数据。当source参数为'github'或'gitee'时，会调用_get_cache_or_reload函数从远程仓库获取数据。此外，即使source为'local'，也会加载本地路径的数据。根据可疑Source分类标准，该函数符合remote_model和local_path的定义，因为它可能从远程仓库加载模型信息或从本地路径加载数据。"
+}
+```
+dataset/paddle/hapi/model.pyFunction: Model.load
+Docstring:
+Load from files storing the model states and optimizer states. The file
+for optimizer states is not necessary if no need to restore the optimizer.
+
+NOTE: parameters are retrieved out from the file storing model states
+according to their structured names.
+
+For fine-tuning or transfer-learning models where some of the layers have
+changed, keep parameters needed to restore have same structured names in
+the pre-trained model and fine-tuning model.
+
+Args:
+    path (str): The prefix of files storing the model states and
+        optimizer states. The files would be `path.pdparams` and
+        `path.pdopt` separately, and the latter is not necessary
+        when no need to restore.
+    skip_mismatch (bool, optional): Whether to skip the loading of mismatch
+        parameter or raise an error when mismatch happens (not found
+        the parameter in file storing model states of or receives a
+        mismatch shape). Default: False.
+    reset_optimizer (bool, optional): If True, ignore the providing file storing
+        optimizer states and initialize optimizer states from scratch.
+        Otherwise, restore optimizer states from `path.pdopt` if
+        a optimizer has been set to the model. Default: False.
+
+Returns:
+    None
+
+Examples:
+
+    .. code-block:: python
+
+        >>> import paddle
+        >>> import paddle.nn as nn
+        >>> from paddle.static import InputSpec
+
+        >>> device = paddle.set_device('cpu')
+
+        >>> input = InputSpec([None, 784], 'float32', 'x')
+
+        >>> model = paddle.Model(nn.Sequential(
+        ...     nn.Linear(784, 200),
+        ...     nn.Tanh(),
+        ...     nn.Linear(200, 10),
+        ...     nn.Softmax()), input)
+        ...
+        >>> model.save('checkpoint/test')
+        >>> model.load('checkpoint/test')
+
+Response:
+```json
+{
+    "函数名": "load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载模型状态和优化器状态文件（如 `.pdparams` 和 `.pdopt`），并使用 `pickle.load` 反序列化数据。由于 `pickle.load` 可以执行任意代码，如果用户加载的是不可信的本地文件（如通过下载的预训练模型或数据集），可能会导致远程代码执行（RCE）。因此，根据可疑 Source 分类标准中的 `local_path` 类型，该函数应被视为潜在的 LoadRCE Source。"
+}
+```
+dataset/paddle/hapi/model.pyFunction: Model._load_state_from_path
+Docstring:
+A Model object is a network with training and inference features.
+Dynamic graph and static graph are supported at the same time,
+switched by `paddle.enable_static()`. The usage is as follows.
+But note, the switching between dynamic and static should be before
+instantiating a Model. The input description, i.e, paddle.static.InputSpec,
+must be required for static graph.
+
+When training on GPU, auto mixed precision (AMP O1) and pure float16
+(AMP O2) training are both supported in static graph mode and dynamic mode.
+In static graph mode, before training with pure float16 (AMP O2),
+`multi_precision` could be set to True when creating optimizer, which can
+avoid poor accuracy or slow convergence in a way, and inputs of dtype float
+should be cast to float16 by users. `paddle.static.amp.fp16_guard` API
+should be also used to limit the range of pure float16 training, otherwise,
+'use_fp16_guard' should be set to False by users. However, limiting the
+range of is not supported during training using AMP.
+
+Args:
+    network (paddle.nn.Layer): The network is an instance of
+        paddle.nn.Layer.
+    inputs (InputSpec|list|tuple|dict|None, optional): `inputs`, entry points of network,
+        could be a InputSpec instance, or list/tuple of InputSpec instances,
+        or dict ({name: InputSpec}), and it couldn't be None in static
+        graph. Default: None.
+    labels (InputSpec|list|tuple|None, optional): `labels`, entry points of network,
+        could be a InputSpec instance or list/tuple of InputSpec instances,
+        or None. For static graph, if labels is required in loss,
+        labels must be set. Otherwise, it could be None. Default: None.
+
+
+Examples:
+    1. A common example
+
+    .. code-block:: pycon
+        :name: code-example1
+
+        >>> # doctest: +TIMEOUT(30)
+        >>> import paddle
+        >>> import paddle.nn as nn
+        >>> import paddle.vision.transforms as T
+        >>> from paddle.static import InputSpec
+
+        >>> device = paddle.set_device('cpu')  # or 'gpu'
+
+        >>> net = nn.Sequential(
+        ...     nn.Flatten(1),
+        ...     nn.Linear(784, 200),
+        ...     nn.Tanh(),
+        ...     nn.Linear(200, 10),
+        ... )
+        >>> # inputs and labels are not required for dynamic graph.
+        >>> input = InputSpec([None, 784], 'float32', 'x')
+        >>> label = InputSpec([None, 1], 'int64', 'label')
+
+        >>> model = paddle.Model(net, input, label)
+        >>> optim = paddle.optimizer.SGD(
+        ...     learning_rate=1e-3,
+        ...     parameters=model.parameters(),
+        ... )
+        >>> model.prepare(
+        ...     optim,
+        ...     paddle.nn.CrossEntropyLoss(),
+        ...     paddle.metric.Accuracy(),
+        ... )
+        >>> transform = T.Compose([
+        ...     T.Transpose(),
+        ...     T.Normalize([127.5], [127.5])
+        >>> ])
+        >>> data = paddle.vision.datasets.MNIST(mode='train', transform=transform)
+        >>> model.fit(data, epochs=2, batch_size=32, verbose=1)
+
+
+    2. An example using mixed precision training.
+
+    .. code-block:: pycon
+        :name: code-example2
+
+        >>> # doctest: +TIMEOUT(30)
+        >>> # doctest: +REQUIRES(env:GPU)
+        >>> import paddle
+        >>> paddle.device.set_device('gpu')
+        >>> import paddle.nn as nn
+        >>> import paddle.vision.transforms as T
+
+        >>> def run_example_code():
+        ...     device = paddle.set_device('gpu')
+        ...
+        ...     net = nn.Sequential(
+        ...         nn.Flatten(1),
+        ...         nn.Linear(784, 200),
+        ...         nn.Tanh(),
+        ...         nn.Linear(200, 10),
+        ...     )
+        ...
+        ...     model = paddle.Model(net)
+        ...     optim = paddle.optimizer.SGD(
+        ...         learning_rate=1e-3,
+        ...         parameters=model.parameters(),
+        ...     )
+        ...
+        ...     amp_configs = {
+        ...         "level": "O1",
+        ...         "custom_white_list": {'conv2d'},
+        ...         "use_dynamic_loss_scaling": True,
+        ...     }
+        ...     model.prepare(
+        ...         optim,
+        ...         paddle.nn.CrossEntropyLoss(),
+        ...         paddle.metric.Accuracy(),
+        ...         amp_configs=amp_configs,
+        ...     )
+        ...
+        ...     transform = T.Compose([T.Transpose(), T.Normalize([127.5], [127.5])])
+        ...     data = paddle.vision.datasets.MNIST(mode='train', transform=transform)
+        ...     model.fit(data, epochs=2, batch_size=32, verbose=1)
+        >>> # mixed precision training is only supported on GPU now.
+        >>> if paddle.is_compiled_with_cuda():
+        ...     run_example_code()
+
+Response:
+```json
+{
+    "函数名": "_load_state_from_path",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载数据并使用 `pickle.load` 反序列化，这可能导致RCE漏洞。根据分类标准，它属于 **local_path** 类型，因为用户可能通过不可信的本地路径加载数据，从而触发反序列化漏洞。"
+}
+```
+dataset/paddle/hapi/callbacks.pyFunction: VisualDL.on_train_batch_end
+Docstring:
+VisualDL callback class. After storing the loss values and evaluation metrics in a log file during the training time , the panel is launched to view the visual results.
+
+Args:
+    log_dir (str): The directory to save visualdl log file.
+
+Examples:
+    .. code-block:: python
+
+        >>> import paddle
+        >>> import paddle.vision.transforms as T
+        >>> from paddle.static import InputSpec
+
+        >>> inputs = [InputSpec([-1, 1, 28, 28], 'float32', 'image')]
+        >>> labels = [InputSpec([None, 1], 'int64', 'label')]
+
+        >>> transform = T.Compose([
+        ...     T.Transpose(),
+        ...     T.Normalize([127.5], [127.5])
+        ... ])
+        >>> train_dataset = paddle.vision.datasets.MNIST(mode='train', transform=transform)
+        >>> eval_dataset = paddle.vision.datasets.MNIST(mode='test', transform=transform)
+
+        >>> net = paddle.vision.models.LeNet()
+        >>> model = paddle.Model(net, inputs, labels)
+
+        >>> optim = paddle.optimizer.Adam(0.001, parameters=net.parameters())
+        >>> model.prepare(optimizer=optim,
+        ...             loss=paddle.nn.CrossEntropyLoss(),
+        ...             metrics=paddle.metric.Accuracy())
+
+        >>> ## uncomment following lines to fit model with visualdl callback function
+        >>> # callback = paddle.callbacks.VisualDL(log_dir='visualdl_log_dir')
+        >>> # model.fit(train_dataset, eval_dataset, batch_size=64, callbacks=callback)
+
+Response:
+```json
+{
+    "函数名": "on_train_batch_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于在训练过程中记录损失值和评估指标，并将结果保存到本地日志文件中。它不涉及从本地路径或远程加载外部数据（如模型权重、数据集或配置文件），也不与任何远程服务器或模型仓库交互。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/paddle/hapi/callbacks.pyFunction: VisualDL._updates
+Docstring:
+VisualDL callback class. After storing the loss values and evaluation metrics in a log file during the training time , the panel is launched to view the visual results.
+
+Args:
+    log_dir (str): The directory to save visualdl log file.
+
+Examples:
+    .. code-block:: python
+
+        >>> import paddle
+        >>> import paddle.vision.transforms as T
+        >>> from paddle.static import InputSpec
+
+        >>> inputs = [InputSpec([-1, 1, 28, 28], 'float32', 'image')]
+        >>> labels = [InputSpec([None, 1], 'int64', 'label')]
+
+        >>> transform = T.Compose([
+        ...     T.Transpose(),
+        ...     T.Normalize([127.5], [127.5])
+        ... ])
+        >>> train_dataset = paddle.vision.datasets.MNIST(mode='train', transform=transform)
+        >>> eval_dataset = paddle.vision.datasets.MNIST(mode='test', transform=transform)
+
+        >>> net = paddle.vision.models.LeNet()
+        >>> model = paddle.Model(net, inputs, labels)
+
+        >>> optim = paddle.optimizer.Adam(0.001, parameters=net.parameters())
+        >>> model.prepare(optimizer=optim,
+        ...             loss=paddle.nn.CrossEntropyLoss(),
+        ...             metrics=paddle.metric.Accuracy())
+
+        >>> ## uncomment following lines to fit model with visualdl callback function
+        >>> # callback = paddle.callbacks.VisualDL(log_dir='visualdl_log_dir')
+        >>> # model.fit(train_dataset, eval_dataset, batch_size=64, callbacks=callback)
+
+Response:
+```json
+{
+    "函数名": "_updates",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是记录训练过程中的损失值和评估指标，并将其保存到日志文件中。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也不涉及任何可能导致RCE的操作。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+dataset/paddle/hapi/callbacks.pyFunction: VisualDL.on_eval_end
+Docstring:
+VisualDL callback class. After storing the loss values and evaluation metrics in a log file during the training time , the panel is launched to view the visual results.
+
+Args:
+    log_dir (str): The directory to save visualdl log file.
+
+Examples:
+    .. code-block:: python
+
+        >>> import paddle
+        >>> import paddle.vision.transforms as T
+        >>> from paddle.static import InputSpec
+
+        >>> inputs = [InputSpec([-1, 1, 28, 28], 'float32', 'image')]
+        >>> labels = [InputSpec([None, 1], 'int64', 'label')]
+
+        >>> transform = T.Compose([
+        ...     T.Transpose(),
+        ...     T.Normalize([127.5], [127.5])
+        ... ])
+        >>> train_dataset = paddle.vision.datasets.MNIST(mode='train', transform=transform)
+        >>> eval_dataset = paddle.vision.datasets.MNIST(mode='test', transform=transform)
+
+        >>> net = paddle.vision.models.LeNet()
+        >>> model = paddle.Model(net, inputs, labels)
+
+        >>> optim = paddle.optimizer.Adam(0.001, parameters=net.parameters())
+        >>> model.prepare(optimizer=optim,
+        ...             loss=paddle.nn.CrossEntropyLoss(),
+        ...             metrics=paddle.metric.Accuracy())
+
+        >>> ## uncomment following lines to fit model with visualdl callback function
+        >>> # callback = paddle.callbacks.VisualDL(log_dir='visualdl_log_dir')
+        >>> # model.fit(train_dataset, eval_dataset, batch_size=64, callbacks=callback)
+
+Response:
+```json
+{
+    "函数名": "on_eval_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于在训练结束时处理日志文件并关闭写入器，不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/paddle/hapi/callbacks.pyFunction: WandbCallback.__init__
+Docstring:
+Track your training and system metrics using `Weights and Biases <https://docs.wandb.ai>`_.
+
+**Installation and set-up**
+
+Install with pip and log in to your W&B account:
+
+.. code-block:: bash
+
+    pip install wandb
+    wandb login
+
+Args:
+    project(str|None, optional): Name of the project. Default: uncategorized
+    entity(str|None, optional): Name of the team/user creating the run. Default: Logged in user
+    name(str|None, optional): Name of the run. Default: randomly generated by wandb
+    dir(str|None, optional): Directory in which all the metadata is stored. Default: `wandb`
+    mode(str|None, optional): Can be "online", "offline" or "disabled". Default: "online".
+    job_type(str|None, optional): the type of run, for grouping runs together. Default: None
+
+Examples:
+    .. code-block:: python
+
+        >>> import paddle
+        >>> import paddle.vision.transforms as T
+        >>> from paddle.static import InputSpec
+
+        >>> inputs = [InputSpec([-1, 1, 28, 28], 'float32', 'image')]
+        >>> labels = [InputSpec([None, 1], 'int64', 'label')]
+
+        >>> transform = T.Compose([
+        ...     T.Transpose(),
+        ...     T.Normalize([127.5], [127.5])
+        ... ])
+        >>> train_dataset = paddle.vision.datasets.MNIST(mode='train', transform=transform)
+        >>> eval_dataset = paddle.vision.datasets.MNIST(mode='test', transform=transform)
+
+        >>> net = paddle.vision.models.LeNet()
+        >>> model = paddle.Model(net, inputs, labels)
+
+        >>> optim = paddle.optimizer.Adam(0.001, parameters=net.parameters())
+        >>> model.prepare(optimizer=optim,
+        ...             loss=paddle.nn.CrossEntropyLoss(),
+        ...             metrics=paddle.metric.Accuracy())
+
+        >>> ## uncomment following lines to fit model with wandb callback function
+        >>> # callback = paddle.callbacks.WandbCallback(project='paddle_mnist')
+        >>> # model.fit(train_dataset, eval_dataset, batch_size=64, callbacks=callback)
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化WandbCallback，用于跟踪训练和系统指标。它接受一些配置参数（如项目名称、实体、运行名称等），但并未涉及从本地路径或远程加载模型、数据集或其他外部数据的行为。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```

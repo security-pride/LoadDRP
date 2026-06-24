@@ -1,0 +1,9 @@
+File Path,Taint Chain Step
+dataset/llm-reasoners/reasoners/lm/llama_3_model.py,Llama3Model.__init__ -> Llama3Model.build -> torch.load
+dataset/llm-reasoners/reasoners/lm/hf_model.py,HFModel.__init__ -> torch.load
+dataset/llm-reasoners/reasoners/lm/llama_2_model.py,Llama2Model.__init__ -> Llama2Model.build -> torch.load
+dataset/llm-reasoners/reasoners/lm/llama_model.py,LlamaModel.__init__ -> LlamaModel.load -> torch.load
+
+There are 4 taint file out of 51 files in total
+Taint Chain Found in 7.84% of Files.
+Run-time: 0.5314 s

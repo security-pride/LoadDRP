@@ -1,0 +1,109 @@
+File Path,Taint Chain Step
+vllm/setup.py,cmake_build_ext.build_extensions -> cmake_build_ext.configure -> cmake_build_ext.compute_num_jobs -> _is_cuda -> _is_hpu -> subprocess.run
+vllm/setup.py,cmake_build_ext.build_extensions -> cmake_build_ext.compute_num_jobs -> _is_cuda -> _is_hpu -> subprocess.run
+vllm/setup.py,cmake_build_ext.build_extensions -> cmake_build_ext.configure -> _is_cuda -> _is_hpu -> subprocess.run
+vllm/setup.py,repackage_wheel.run -> _is_cuda -> _is_hpu -> subprocess.run
+vllm/setup.py,_build_custom_ops -> _is_cuda -> _is_hpu -> subprocess.run
+vllm/setup.py,get_vllm_version -> get_gaudi_sw_version -> subprocess.run
+vllm/setup.py,get_vllm_version -> _is_cuda -> _is_hpu -> subprocess.run
+vllm/setup.py,get_requirements -> _is_cuda -> _is_hpu -> subprocess.run
+vllm/setup.py,get_vllm_version -> _is_hpu -> subprocess.run
+vllm/setup.py,get_requirements -> _is_hpu -> subprocess.run
+vllm/tools/enforce_regex_import.py,main -> get_staged_python_files -> subprocess.run
+vllm/csrc/moe/marlin_moe_wna16/generate_kernels.py,generate_new_kernels -> jinja2.Template
+vllm/csrc/moe/marlin_moe_wna16/generate_kernels.py,remove_old_kernels -> subprocess.call
+vllm/csrc/quantization/machete/generate.py,create_template -> jinja2.Template
+vllm/csrc/quantization/gptq_marlin/generate_kernels.py,generate_new_kernels -> jinja2.Template
+vllm/csrc/quantization/gptq_marlin/generate_kernels.py,remove_old_kernels -> subprocess.call
+vllm/vllm/__init__.py,__getattr__ -> importlib.import_module
+vllm/vllm/config.py,CompilationConfig.init_backend -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/config.py,CompilationConfig.__post_init__ -> __import__
+vllm/vllm/model_executor/model_loader/neuron.py,NeuronCausalLM.load_weights -> importlib.import_module
+vllm/vllm/model_executor/model_loader/neuronx_distributed.py,NeuronSpeculationCausalLM.load_weights -> importlib.import_module
+vllm/vllm/model_executor/model_loader/neuronx_distributed.py,NeuronMllamaForCausalLM.load_weights -> importlib.import_module
+vllm/vllm/model_executor/model_loader/neuronx_distributed.py,NeuronCausalLM.load_weights -> importlib.import_module
+vllm/vllm/model_executor/layers/pooler.py,ClassifierPooler.__init__ -> (ex)vllm.transformers_utils.config.get_cross_encoder_activation_function -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/model_executor/models/adapters.py,load_weights_using_from_2_way_softmax -> (ex)vllm.transformers_utils.tokenizer.get_tokenizer -> (ex)vllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+vllm/vllm/model_executor/models/adapters.py,load_weights_no_post_processing -> (ex)vllm.transformers_utils.tokenizer.get_tokenizer -> (ex)vllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+vllm/vllm/model_executor/models/registry.py,_LazyRegisteredModel.inspect_model_cls -> _LazyRegisteredModel.load_model_cls -> importlib.import_module
+vllm/vllm/model_executor/models/registry.py,_LazyRegisteredModel.inspect_model_cls -> _run_in_subprocess -> subprocess.run
+vllm/vllm/model_executor/models/registry.py,_LazyRegisteredModel.inspect_model_cls -> _run_in_subprocess -> pickle.load
+vllm/vllm/model_executor/models/registry.py,_run -> pickle.loads
+vllm/vllm/entrypoints/openai/api_server.py,build_app -> importlib.import_module
+vllm/vllm/entrypoints/openai/protocol.py,ChatCompletionRequest.to_sampling_params -> get_logits_processors -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/engine/llm_engine.py,LLMEngine.from_vllm_config -> LLMEngine.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/engine/multiprocessing/engine.py,MQLLMEngine.start -> MQLLMEngine.run_engine_loop -> MQLLMEngine.handle_new_input -> cloudpickle.loads
+vllm/vllm/engine/multiprocessing/engine.py,MQLLMEngine.start -> MQLLMEngine.run_engine_loop -> MQLLMEngine.handle_new_input -> pickle.loads
+vllm/vllm/engine/multiprocessing/engine.py,MQLLMEngine._async_socket_engine_callback -> MQLLMEngine.handle_new_input -> cloudpickle.loads
+vllm/vllm/engine/multiprocessing/engine.py,MQLLMEngine._async_socket_engine_callback -> MQLLMEngine.handle_new_input -> pickle.loads
+vllm/vllm/engine/multiprocessing/engine.py,MQLLMEngine.start -> MQLLMEngine.run_startup_loop -> pickle.loads
+vllm/vllm/spec_decode/smaller_tp_proposer_worker.py,SmallerTpProposerWorker.init_device -> (ex)vllm.distributed.parallel_state.init_model_parallel_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/spec_decode/multi_step_worker.py,MultiStepWorker.__init__ -> (ex)vllm.worker.worker_base.DelegateWorkerBase.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/spec_decode/medusa_worker.py,MedusaWorker.__init__ -> (ex)vllm.worker.worker_base.DelegateWorkerBase.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/v1/serial_utils.py,MsgpackDecoder.ext_hook -> cloudpickle.loads
+vllm/vllm/v1/serial_utils.py,MsgpackDecoder.ext_hook -> pickle.loads
+vllm/vllm/v1/engine/core.py,EngineCore.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/v1/worker/gpu_model_runner.py,GPUModelRunner.initialize_kv_cache -> GPUModelRunner.initialize_attn_backend -> (ex)vllm.attention.get_attn_backend -> _cached_get_attn_backend -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/v1/worker/gpu_worker.py,Worker.init_device -> init_worker_distributed_environment -> (ex)vllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/v1/worker/gpu_worker.py,Worker.init_device -> init_worker_distributed_environment -> (ex)vllm.distributed.kv_transfer.ensure_kv_transfer_initialized -> (ex)vllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+vllm/vllm/v1/worker/gpu_worker.py,Worker.init_device -> init_worker_distributed_environment -> (ex)vllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/v1/worker/tpu_worker.py,TPUWorker.init_device -> TPUWorker._init_tpu_worker_distributed_environment -> (ex)vllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/v1/worker/tpu_worker.py,TPUWorker.init_device -> TPUWorker._init_tpu_worker_distributed_environment -> (ex)vllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/v1/core/sched/scheduler.py,Scheduler.__init__ -> (ex)vllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+vllm/vllm/v1/executor/multiproc_executor.py,WorkerProc.worker_busy_loop -> cloudpickle.loads
+vllm/vllm/transformers_utils/tokenizer.py,get_lora_tokenizer -> get_tokenizer -> (ex)vllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+vllm/vllm/transformers_utils/tokenizer_base.py,TokenizerRegistry.get_tokenizer -> importlib.import_module
+vllm/vllm/transformers_utils/tokenizer_group.py,TokenizerGroup.encode -> TokenizerGroup.get_lora_tokenizer -> (ex)vllm.transformers_utils.tokenizer.get_lora_tokenizer -> get_tokenizer -> (ex)vllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+vllm/vllm/transformers_utils/tokenizer_group.py,init_tokenizer_from_configs -> TokenizerGroup.__init__ -> (ex)vllm.transformers_utils.tokenizer.get_tokenizer -> (ex)vllm.transformers_utils.tokenizer_base.TokenizerRegistry.get_tokenizer -> importlib.import_module
+vllm/vllm/transformers_utils/config.py,get_cross_encoder_activation_function -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/platforms/cuda.py,CudaPlatformBase.get_attn_backend_cls -> (ex)vllm.attention.selector.supports_head_size -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/platforms/__init__.py,__getattr__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/utils/__init__.py,LazyLoader.__getattr__ -> LazyLoader._load -> importlib.import_module
+vllm/vllm/utils/__init__.py,LazyLoader.__dir__ -> LazyLoader._load -> importlib.import_module
+vllm/vllm/utils/__init__.py,PlaceholderModule.__getattr__ -> importlib.import_module
+vllm/vllm/utils/__init__.py,resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/utils/__init__.py,run_method -> cloudpickle.loads
+vllm/vllm/worker/hpu_worker.py,HPUWorker.init_device -> init_worker_distributed_environment -> (ex)vllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/hpu_worker.py,HPUWorker.init_device -> init_worker_distributed_environment -> (ex)vllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/worker.py,Worker.init_device -> init_worker_distributed_environment -> (ex)vllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/worker.py,Worker.init_device -> init_worker_distributed_environment -> (ex)vllm.distributed.kv_transfer.ensure_kv_transfer_initialized -> (ex)vllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+vllm/vllm/worker/worker.py,Worker.init_device -> init_worker_distributed_environment -> (ex)vllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/hpu_model_runner.py,HPUModelRunnerBase.__init__ -> (ex)vllm.attention.get_attn_backend -> _cached_get_attn_backend -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/model_runner.py,GPUModelRunnerBase.__init__ -> (ex)vllm.attention.get_attn_backend -> _cached_get_attn_backend -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/neuron_worker.py,NeuronWorker.init_device -> NeuronWorker.init_distributed_environment -> (ex)vllm.distributed.ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/neuron_worker.py,NeuronWorker.init_device -> NeuronWorker.init_distributed_environment -> (ex)vllm.distributed.init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/cache_engine.py,CacheEngine.__init__ -> (ex)vllm.attention.get_attn_backend -> _cached_get_attn_backend -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/worker_base.py,WorkerWrapperBase.init_worker -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/worker_base.py,DelegateWorkerBase.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/worker/worker_base.py,WorkerWrapperBase.execute_method -> (ex)vllm.utils.run_method -> cloudpickle.loads
+vllm/vllm/worker/worker_base.py,WorkerWrapperBase.init_worker -> cloudpickle.loads
+vllm/vllm/executor/uniproc_executor.py,UniProcExecutor._init_executor -> UniProcExecutor.collective_rpc -> (ex)vllm.utils.run_method -> cloudpickle.loads
+vllm/vllm/executor/mp_distributed_executor.py,MultiprocessingDistributedExecutor._init_executor -> MultiprocessingDistributedExecutor._run_workers -> (ex)vllm.utils.run_method -> cloudpickle.loads
+vllm/vllm/executor/multiproc_worker_utils.py,_run_worker_process -> (ex)vllm.utils.run_method -> cloudpickle.loads
+vllm/vllm/compilation/backends.py,PiecewiseCompileInterpreter.call_module -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/attention/layer.py,MultiHeadAttention.__init__ -> (ex)vllm.attention.selector.get_attn_backend -> _cached_get_attn_backend -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/attention/selector.py,get_attn_backend -> _cached_get_attn_backend -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/attention/selector.py,supports_head_size -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/distributed/utils.py,StatelessProcessGroup.all_gather_obj -> StatelessProcessGroup.broadcast_obj -> pickle.loads
+vllm/vllm/distributed/utils.py,StatelessProcessGroup.barrier -> StatelessProcessGroup.broadcast_obj -> pickle.loads
+vllm/vllm/distributed/utils.py,StatelessProcessGroup.recv_obj -> pickle.loads
+vllm/vllm/distributed/parallel_state.py,ensure_model_parallel_initialized -> initialize_model_parallel -> init_model_parallel_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/distributed/parallel_state.py,init_distributed_environment -> init_world_group -> GroupCoordinator.__init__ -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/distributed/parallel_state.py,GroupCoordinator.recv_tensor_dict -> GroupCoordinator.recv_object -> pickle.loads
+vllm/vllm/distributed/kv_transfer/kv_transfer_state.py,ensure_kv_transfer_initialized -> (ex)vllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+vllm/vllm/distributed/kv_transfer/kv_connector/factory.py,KVConnectorFactory.create_connector_v1 -> importlib.import_module
+vllm/vllm/distributed/kv_transfer/kv_connector/factory.py,KVConnectorFactory.loader -> importlib.import_module
+vllm/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py,MultiConnector.__init__ -> (ex)vllm.distributed.kv_transfer.kv_connector.factory.KVConnectorFactory.create_connector_v1 -> importlib.import_module
+vllm/vllm/distributed/kv_transfer/kv_connector/v1/nixl_connector.py,NixlConnector.__init__ -> NixlConnectorWorker.__init__ -> (ex)vllm.attention.selector.get_attn_backend -> _cached_get_attn_backend -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/distributed/device_communicators/custom_all_reduce.py,CustomAllreduce.__init__ -> _can_p2p -> (ex)vllm.distributed.device_communicators.custom_all_reduce_utils.gpu_p2p_access_check -> subprocess.run
+vllm/vllm/distributed/device_communicators/custom_all_reduce.py,CustomAllreduce.__init__ -> _can_p2p -> (ex)vllm.distributed.device_communicators.custom_all_reduce_utils.gpu_p2p_access_check -> pickle.load
+vllm/vllm/distributed/device_communicators/custom_all_reduce_utils.py,gpu_p2p_access_check -> subprocess.run
+vllm/vllm/distributed/device_communicators/custom_all_reduce_utils.py,gpu_p2p_access_check -> pickle.load
+vllm/vllm/distributed/device_communicators/shm_broadcast.py,MessageQueue.broadcast_object -> MessageQueue.dequeue -> MessageQueue.recv -> pickle.loads
+vllm/vllm/distributed/device_communicators/shm_broadcast.py,MessageQueue.broadcast_object -> MessageQueue.dequeue -> pickle.loads
+vllm/vllm/lora/models.py,LoRAModelManager.__init__ -> (ex)vllm.lora.punica_wrapper.get_punica_wrapper -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+vllm/vllm/lora/punica_wrapper/punica_selector.py,get_punica_wrapper -> (ex)vllm.utils.resolve_obj_by_qualname -> importlib.import_module
+
+There are 57 taint file out of 861 files in total
+Taint Chain Found in 6.62% of Files.
+Run-time: 50.2343 s

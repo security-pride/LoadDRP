@@ -1,0 +1,42 @@
+
+File Path: dataset/PARL/parl/core/torch/agent.py
+---Agent.restore -> torch.load
+
+File Path: dataset/PARL/parl/utils/utils.py
+---kill_process -> subprocess.call
+---kill_process -> os.popen
+
+File Path: dataset/PARL/parl/remote/remote_class_serialization.py
+---load_remote_class -> cloudpickle.loads
+---load_remote_class -> __import__
+
+File Path: dataset/PARL/parl/remote/monitor.py
+---ClusterMonitor.run -> pickle.loads
+
+File Path: dataset/PARL/parl/remote/job.py
+---Job.__init__ -> Job.run -> Job.wait_for_connection -> (ex)parl.remote.remote_class_serialization.load_remote_class -> cloudpickle.loads
+---Job.__init__ -> Job.run -> Job.wait_for_connection -> (ex)parl.remote.remote_class_serialization.load_remote_class -> __import__
+---Job.__init__ -> Job.run -> Job.wait_for_connection -> cloudpickle.loads
+---Job.__init__ -> Job.run -> Job.wait_for_files -> pickle.loads
+
+File Path: dataset/PARL/parl/remote/scripts.py
+---stop -> (ex)parl.utils.kill_process -> subprocess.call
+---stop -> (ex)parl.utils.kill_process -> os.popen
+---start_master -> os.popen
+---status -> os.popen
+
+File Path: dataset/PARL/parl/remote/utils.py
+---get_version -> __import__
+
+File Path: dataset/PARL/parl/remote/master.py
+---Master.run -> Master._receive_message -> cloudpickle.loads
+
+File Path: dataset/PARL/parl/remote/client.py
+---Client.submit_job -> cloudpickle.loads
+
+File Path: dataset/PARL/parl/remote/worker.py
+---Worker.__init__ -> Worker._create_jobs -> Worker._init_jobs -> cloudpickle.loads
+---Worker._fill_job_buffer -> Worker._init_jobs -> cloudpickle.loads
+There are 10 taint file out of 144 files in total
+Taint Chain Found in 6.94% of Files.
+run-time : 1.1717 s

@@ -1,0 +1,2953 @@
+nohup: ignoring input
+[31mError analyzing langchain/libs/core/langchain_core/utils/pydantic.py: list index out of range[0m
+[31mError analyzing langchain/libs/core/langchain_core/utils/pydantic.py: list index out of range[0m
+Taint Chain for langchain/docs/api_reference/create_api_rst.py:
+---main -> _build_rst_file -> _load_package_modules -> _load_module_members -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/tools/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/tools/gmail/utils.py:
+---build_resource_service -> get_gmail_credentials -> import_installed_app_flow -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---build_resource_service -> import_googleapiclient_resource_builder -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---build_resource_service -> get_gmail_credentials -> import_google -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/tools/playwright/base.py:
+---BaseBrowserTool.validate_browser_provided -> lazy_import_playwright_browsers -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---BaseBrowserTool.from_browser -> lazy_import_playwright_browsers -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/llms/databricks.py:
+---Databricks.__init__ -> _load_pickled_fn_from_hex_string -> cloudpickle.loads
+Taint Chain for langchain/libs/community/langchain_community/llms/beam.py:
+---Beam._deploy -> subprocess.run
+Taint Chain for langchain/libs/community/langchain_community/llms/self_hosted.py:
+---_send_pipeline_to_device -> pickle.load
+Taint Chain for langchain/libs/community/langchain_community/adapters/openai.py:
+---ChatCompletion.create -> importlib.import_module
+---Completions.create -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/utilities/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/chat_message_histories/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/document_compressors/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/annoy.py:
+---Annoy.from_embeddings -> Annoy.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---Annoy.from_texts -> Annoy.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---dependable_annoy_import -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---Annoy.load_local -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---Annoy.load_local -> pickle.load
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/usearch.py:
+---dependable_usearch_import -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---USearch.from_texts -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/lancedb.py:
+---LanceDB.from_texts -> LanceDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---import_lancedb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/baiduvectordb.py:
+---BaiduVectorDB.from_texts -> BaiduVectorDB.__init__ -> BaiduVectorDB._create_table -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---BaiduVectorDB.from_texts -> BaiduVectorDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/tencentvectordb.py:
+---TencentVectorDB.from_texts -> TencentVectorDB.__init__ -> TencentVectorDB._create_collection -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TencentVectorDB.from_texts -> TencentVectorDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TencentVectorDB.from_texts -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---MetaField.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/tiledb.py:
+---TileDB.max_marginal_relevance_search -> TileDB.max_marginal_relevance_search_by_vector -> TileDB.max_marginal_relevance_search_with_score_by_vector -> TileDB.process_index_results -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.similarity_search -> TileDB.similarity_search_with_score -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.max_marginal_relevance_search -> TileDB.max_marginal_relevance_search_by_vector -> TileDB.max_marginal_relevance_search_with_score_by_vector -> TileDB.process_index_results -> pickle.loads
+---TileDB.similarity_search_by_vector -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.similarity_search -> TileDB.similarity_search_with_score -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> pickle.loads
+---TileDB.from_embeddings -> TileDB.__from -> TileDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.from_embeddings -> TileDB.__from -> TileDB.create -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.similarity_search_by_vector -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> pickle.loads
+---TileDB.from_texts -> TileDB.__from -> TileDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.from_texts -> TileDB.__from -> TileDB.create -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.from_embeddings -> TileDB.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.from_texts -> TileDB.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.load -> TileDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---dependable_tiledb_import -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---TileDB.add_texts -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/sklearn.py:
+---SKLearnVectorStore.from_texts -> SKLearnVectorStore.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ParquetSerializer.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---BsonSerializer.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/scann.py:
+---ScaNN.from_embeddings -> ScaNN.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ScaNN.from_texts -> ScaNN.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---dependable_scann_import -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ScaNN.load_local -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ScaNN.load_local -> pickle.load
+Taint Chain for langchain/libs/community/langchain_community/vectorstores/faiss.py:
+---FAISS.deserialize_from_bytes -> pickle.loads
+---FAISS.load_local -> pickle.load
+Taint Chain for langchain/libs/community/langchain_community/graphs/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/retrievers/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/retrievers/tfidf.py:
+---TFIDFRetriever.load_local -> pickle.load
+Taint Chain for langchain/libs/community/langchain_community/docstore/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/agent_toolkits/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/agent_toolkits/playwright/toolkit.py:
+---PlayWrightBrowserToolkit.validate_imports_and_browser_provided -> [36m(ex)[0mlangchain_community.tools.playwright.base.lazy_import_playwright_browsers -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---PlayWrightBrowserToolkit.from_browser -> [36m(ex)[0mlangchain_community.tools.playwright.base.lazy_import_playwright_browsers -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/document_transformers/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/chains/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/storage/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/cross_encoders/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/utils.py:
+---import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/arize_callback.py:
+---ArizeCallbackHandler.on_llm_end -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/clearml_callback.py:
+---ClearMLCallbackHandler.flush_tracker -> ClearMLCallbackHandler._create_session_analysis_df -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ClearMLCallbackHandler.on_llm_end -> ClearMLCallbackHandler.analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ClearMLCallbackHandler.on_llm_end -> ClearMLCallbackHandler.analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ClearMLCallbackHandler.flush_tracker -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ClearMLCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ClearMLCallbackHandler.flush_tracker -> import_clearml -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---ClearMLCallbackHandler.__init__ -> import_clearml -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/context_callback.py:
+---ContextCallbackHandler.__init__ -> import_context -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/aim_callback.py:
+---AimCallbackHandler.on_agent_finish -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.on_agent_action -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.on_chain_start -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.on_tool_start -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.flush_tracker -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.on_llm_start -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.on_chain_end -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.on_tool_end -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.on_llm_end -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.__init__ -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---AimCallbackHandler.setup -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/whylabs_callback.py:
+---WhyLabsCallbackHandler.from_params -> import_langkit -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WhyLabsCallbackHandler.from_params -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/flyte_callback.py:
+---FlyteCallbackHandler.on_llm_end -> analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---FlyteCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---FlyteCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---FlyteCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---FlyteCallbackHandler.__init__ -> import_flytekit -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/mlflow_callback.py:
+---MlflowCallbackHandler.flush_tracker -> MlflowCallbackHandler._create_session_analysis_df -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---MlflowCallbackHandler.on_llm_end -> analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---MlflowCallbackHandler.flush_tracker -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---MlflowCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---MlflowCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---MlflowCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---MlflowCallbackHandler.__init__ -> MlflowLogger.__init__ -> import_mlflow -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---MlflowCallbackHandler.__init__ -> import_mlflow -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/fiddler_callback.py:
+---FiddlerCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---FiddlerCallbackHandler.__init__ -> import_fiddler -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/infino_callback.py:
+---InfinoCallbackHandler.on_chat_model_start -> get_num_tokens -> import_tiktoken -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---InfinoCallbackHandler.on_llm_end -> get_num_tokens -> import_tiktoken -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---InfinoCallbackHandler.__init__ -> import_infino -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/uptrain_callback.py:
+---UpTrainCallbackHandler.on_retriever_end -> import_uptrain -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---UpTrainCallbackHandler.on_llm_end -> import_uptrain -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---UpTrainCallbackHandler.__init__ -> import_uptrain -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/wandb_callback.py:
+---WandbCallbackHandler.flush_tracker -> WandbCallbackHandler._create_session_analysis_df -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.flush_tracker -> WandbCallbackHandler._create_session_analysis_df -> construct_html_from_prompt_and_generation -> import_wandb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.on_llm_end -> analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.on_llm_end -> analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.flush_tracker -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> import_wandb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.on_llm_end -> analyze_text -> import_wandb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---WandbCallbackHandler.flush_tracker -> import_wandb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py:
+---CometCallbackHandler.flush_tracker -> CometCallbackHandler._log_session -> CometCallbackHandler._create_session_analysis_dataframe -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---CometCallbackHandler.on_llm_end -> CometCallbackHandler._log_text_metrics -> _summarize_metrics_for_generated_outputs -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---CometCallbackHandler.on_llm_end -> CometCallbackHandler._get_complexity_metrics -> _fetch_text_complexity_metrics -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---CometCallbackHandler.flush_tracker -> CometCallbackHandler._log_session -> CometCallbackHandler._log_visualizations -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---CometCallbackHandler.flush_tracker -> CometCallbackHandler._reset -> CometCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---CometCallbackHandler.flush_tracker -> CometCallbackHandler._reset -> CometCallbackHandler.__init__ -> _get_experiment -> import_comet_ml -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+---CometCallbackHandler.flush_tracker -> CometCallbackHandler._reset -> CometCallbackHandler.__init__ -> import_comet_ml -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/callbacks/tracers/comet.py:
+---CometTracer.__init__ -> CometTracer._initialize_comet_modules -> import_comet_llm_api -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/chat_loaders/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/document_loaders/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/document_loaders/airbyte.py:
+---AirbyteZendeskSupportLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+---AirbyteSalesforceLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+---AirbyteTypeformLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+---AirbyteHubspotLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+---AirbyteShopifyLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+---AirbyteStripeLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+---AirbyteGongLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/document_loaders/blob_loaders/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/document_loaders/parsers/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/embeddings/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/embeddings/fastembed.py:
+---FastEmbedEmbeddings.validate_environment -> importlib.import_module
+Taint Chain for langchain/libs/community/langchain_community/chat_models/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/langchain/langchain/retrievers/document_compressors/__init__.py:
+---__getattr__ -> importlib.import_module
+Taint Chain for langchain/libs/langchain/langchain/_api/module_import.py:
+---import_by_name -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/_import_utils.py:
+---import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/tools/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/runnables/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/documents/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/messages/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/output_parsers/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/indexing/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/vectorstores/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/utils/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/utils/utils.py:
+---guard_import -> importlib.import_module
+[31mError analyzing langchain/libs/core/langchain_core/utils/pydantic.py: list index out of range[0m
+Taint Chain for langchain/libs/core/langchain_core/_api/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/load/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/load/load.py:
+---Reviver.__call__ -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/prompts/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/callbacks/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/outputs/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/document_loaders/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/example_selectors/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/embeddings/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/language_models/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/core/langchain_core/tracers/__init__.py:
+---__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Taint Chain for langchain/libs/cli/langchain_cli/dev_scripts.py:
+---create_demo_server_configurable -> create_demo_server -> __import__
+---create_demo_server_chat -> create_demo_server -> __import__
+Taint Chain for langchain/libs/cli/langchain_cli/namespaces/app.py:
+---new -> add -> subprocess.run
+Taint Chain for langchain/libs/cli/langchain_cli/namespaces/template.py:
+---new -> subprocess.run
+Taint Chain for langchain/libs/cli/langchain_cli/namespaces/integration.py:
+---create_doc -> new -> subprocess.run
+Taint Chain for langchain/libs/cli/langchain_cli/namespaces/migrate/generate/generic.py:
+---generate_simplified_migrations -> generate_top_level_imports -> importlib.import_module
+---generate_simplified_migrations -> generate_raw_migrations -> importlib.import_module
+Taint Chain for langchain/libs/cli/langchain_cli/namespaces/migrate/generate/partner.py:
+---get_migrations_for_partner_package -> importlib.import_module
+There are 83 taint file out of 2886 files in total
+Taint Chain Found in 2.88% of Files.
+run-time : 46.7006 s
+Updated .pyre_configuration with source_directories: langchain
+--------------------------------------------------------------
+langchain/docs/api_reference/create_api_rst.py
+main -> _build_rst_file -> _load_package_modules -> _load_module_members -> importlib.import_module
+Analyzing function: main
+Generate the api_reference.rst file for each package.
+Function parameters: ['dirs']
+```json
+{
+    "函数名": "main",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是生成API参考文件，不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。它仅遍历本地目录并生成文档，没有与远程服务器或不可信数据的交互行为。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+Create a rst file for building of documentation.
+
+Args:
+    package_name: Can be either "langchain" or "core" or "experimental".
+Function parameters: ['package_name']
+```json
+{
+    "函数名": "_build_rst_file",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建用于文档构建的rst文件，其操作仅限于本地文件系统的读写和模块加载，不涉及从远程或不可信源加载数据或模型。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+Recursively load modules of a package based on the file system.
+
+Traversal based on the file system makes it easy to determine which
+of the modules/packages are part of the package vs. 3rd party or built-in.
+
+Parameters:
+    package_directory (Union[str, Path]): Path to the package directory.
+    submodule (Optional[str]): Optional name of submodule to load.
+
+Returns:
+    Dict[str, ModuleMembers]: A dictionary where keys are module names and values are ModuleMembers objects.
+Function parameters: ['package_directory', 'submodule']
+```json
+{
+    "函数名": "_load_package_modules",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是基于文件系统递归加载包中的模块，仅涉及本地文件路径的操作，并未涉及从远程服务器或模型仓库下载数据或模型。函数的输入参数是本地路径，且没有调用任何第三方库进行远程数据交互。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+Load all members of a module.
+
+Args:
+    module_path: Path to the module.
+    namespace: the namespace of the module.
+
+Returns:
+    list: A list of loaded module objects.
+Function parameters: ['module_path', 'namespace']
+```json
+{
+    "函数名": "_load_module_members",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是通过 `importlib.import_module` 加载模块成员，并检查模块中的类和函数。它接受一个本地模块路径作为输入，但并未涉及从远程加载数据或模型的行为。此外，函数内部没有调用任何可能从远程服务器下载数据的第三方库函数（如 Hugging Face Hub 的相关函数）。因此，它不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/tools/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/tools/gmail/utils.py
+build_resource_service -> get_gmail_credentials -> import_installed_app_flow -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: build_resource_service
+Build a Gmail service.
+Function parameters: ['credentials', 'service_name', 'service_version']
+```json
+{
+    "函数名": "build_resource_service",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是构建一个Gmail服务，通过Google API客户端库实现。它接受凭据、服务名称和版本作为输入，并未涉及从本地或远程加载模型、数据集或配置文件的行为。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+Get credentials.
+Function parameters: ['token_file', 'client_secrets_file', 'scopes']
+```json
+{
+    "函数名": "get_gmail_credentials",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于获取Gmail的认证凭据，涉及的操作包括从本地文件读取或刷新凭据，以及通过OAuth流程获取新的凭据。虽然函数会从本地文件读取数据（如token_file和client_secrets_file），但这些操作并不涉及加载外部模型、数据集或远程配置，也不涉及反序列化或其他可能导致RCE的行为。因此，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+Import InstalledAppFlow class.
+
+Returns:
+    InstalledAppFlow: InstalledAppFlow class.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/tools/gmail/utils.py
+build_resource_service -> import_googleapiclient_resource_builder -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: build_resource_service
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/tools/gmail/utils.py
+build_resource_service -> get_gmail_credentials -> import_google -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: build_resource_service
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/tools/playwright/base.py
+BaseBrowserTool.validate_browser_provided -> lazy_import_playwright_browsers -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: BaseBrowserTool.validate_browser_provided
+Check that the arguments are valid.
+Function parameters: ['cls', 'values']
+```json
+{
+    "函数名": "validate_browser_provided",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是验证输入参数的有效性，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。它只是检查输入字典中是否包含必要的键（async_browser或sync_browser），并调用了一个延迟导入函数（lazy_import_playwright_browsers），但并未直接或间接触发任何与外部数据交互的行为。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+Lazy import playwright browsers.
+
+Returns:
+    Tuple[Type[AsyncBrowser], Type[SyncBrowser]]:
+        AsyncBrowser and SyncBrowser classes.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/tools/playwright/base.py
+BaseBrowserTool.from_browser -> lazy_import_playwright_browsers -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: BaseBrowserTool.from_browser
+Instantiate the tool.
+Function parameters: ['cls', 'sync_browser', 'async_browser']
+```json
+{
+    "函数名": "from_browser",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是实例化一个浏览器工具，仅涉及本地浏览器的同步或异步操作，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+Lazy import playwright browsers.
+
+Returns:
+    Tuple[Type[AsyncBrowser], Type[SyncBrowser]]:
+        AsyncBrowser and SyncBrowser classes.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/llms/databricks.py
+Databricks.__init__ -> _load_pickled_fn_from_hex_string -> cloudpickle.loads
+Analyzing function: Databricks.__init__
+Databricks serving endpoint or a cluster driver proxy app for LLM.
+
+It supports two endpoint types:
+
+* **Serving endpoint** (recommended for both production and development).
+  We assume that an LLM was deployed to a serving endpoint.
+  To wrap it as an LLM you must have "Can Query" permission to the endpoint.
+  Set ``endpoint_name`` accordingly and do not set ``cluster_id`` and
+  ``cluster_driver_port``.
+
+  If the underlying model is a model registered by MLflow, the expected model
+  signature is:
+
+  * inputs::
+
+      [{"name": "prompt", "type": "string"},
+       {"name": "stop", "type": "list[string]"}]
+
+  * outputs: ``[{"type": "string"}]``
+
+  If the underlying model is an external or foundation model, the response from the
+  endpoint is automatically transformed to the expected format unless
+  ``transform_output_fn`` is provided.
+
+* **Cluster driver proxy app** (recommended for interactive development).
+  One can load an LLM on a Databricks interactive cluster and start a local HTTP
+  server on the driver node to serve the model at ``/`` using HTTP POST method
+  with JSON input/output.
+  Please use a port number between ``[3000, 8000]`` and let the server listen to
+  the driver IP address or simply ``0.0.0.0`` instead of localhost only.
+  To wrap it as an LLM you must have "Can Attach To" permission to the cluster.
+  Set ``cluster_id`` and ``cluster_driver_port`` and do not set ``endpoint_name``.
+  The expected server schema (using JSON schema) is:
+
+  * inputs::
+
+      {"type": "object",
+       "properties": {
+          "prompt": {"type": "string"},
+          "stop": {"type": "array", "items": {"type": "string"}}},
+       "required": ["prompt"]}`
+
+  * outputs: ``{"type": "string"}``
+
+If the endpoint model signature is different or you want to set extra params,
+you can use `transform_input_fn` and `transform_output_fn` to apply necessary
+transformations before and after the query.
+Function parameters: ['self', '**data']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `_load_pickled_fn_from_hex_string` 加载了十六进制字符串形式的序列化函数，这可能导致反序列化漏洞（RCE）。虽然函数本身不直接加载远程模型或数据，但它处理了可能来自不可信源的序列化数据，符合防御性设计原则中的潜在Source标准。"
+}
+```
+def libs.community.langchain_community.llms.databricks.Databricks.__init__(self: TaintSource[UserControlled], **data: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/llms/beam.py
+Beam._deploy -> subprocess.run
+Analyzing function: Beam._deploy
+Call to Beam.
+Function parameters: ['self']
+```json
+{
+    "函数名": "_deploy",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于调用Beam进行部署操作，涉及的是本地或远程的部署流程，并未直接加载外部数据（如模型、数据集或配置文件）。虽然使用了subprocess.run执行shell命令，但命令内容是固定的（'beam deploy app.py'），并未涉及不可信的远程数据交互或动态加载行为。因此不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/llms/self_hosted.py
+_send_pipeline_to_device -> pickle.load
+Analyzing function: _send_pipeline_to_device
+Send a pipeline to a device on the cluster.
+Function parameters: ['pipeline', 'device']
+```json
+{
+    "函数名": "_send_pipeline_to_device",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个字符串类型的 `pipeline` 参数，并通过 `pickle.load` 从文件中加载数据。`pickle.load` 是一个已知的反序列化操作，可能导致远程代码执行（RCE）。虽然函数的主要目的是将管道发送到设备，但其加载外部数据的操作符合 LoadRCE 漏洞的 Source 定义（local_path）。"
+}
+```
+def libs.community.langchain_community.llms.self_hosted._send_pipeline_to_device(pipeline: TaintSource[UserControlled], device: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/adapters/openai.py
+ChatCompletion.create -> importlib.import_module
+Analyzing function: ChatCompletion.create
+Chat completion.
+Function parameters: ['messages', 'provider', 'stream', '**kwargs']
+```json
+{
+    "函数名": "create",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于聊天完成，通过指定的提供者（如ChatOpenAI）处理消息。虽然它涉及加载模型配置和调用模型，但并未直接涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。函数的行为依赖于传入的配置参数和消息，而不是从不可信的远程源获取数据。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/adapters/openai.py
+Completions.create -> importlib.import_module
+Analyzing function: Completions.create
+Completions.
+Function parameters: ['messages', 'provider', 'stream', '**kwargs']
+```json
+{
+    "函数名": "create",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据提供的消息和配置调用指定的聊天模型（如ChatOpenAI）生成补全结果。它并未直接涉及从本地或远程加载模型权重、数据集或配置文件的行为。虽然它可能间接依赖外部数据（如模型配置），但函数本身不直接处理这些数据的加载或下载，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/utilities/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/chat_message_histories/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_compressors/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/annoy.py
+Annoy.from_embeddings -> Annoy.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: Annoy.from_embeddings
+Construct Annoy wrapper from embeddings.
+
+Args:
+    text_embeddings: List of tuples of (text, embedding)
+    embedding: Embedding function to use.
+    metadatas: List of metadata dictionaries to associate with documents.
+    metric: Metric to use for indexing. Defaults to "angular".
+    trees: Number of trees to use for indexing. Defaults to 100.
+    n_jobs: Number of jobs to use for indexing. Defaults to -1
+
+This is a user friendly interface that:
+    1. Creates an in memory docstore with provided embeddings
+    2. Initializes the Annoy database
+
+This is intended to be a quick way to get started.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community.vectorstores import Annoy
+        from langchain_community.embeddings import OpenAIEmbeddings
+        embeddings = OpenAIEmbeddings()
+        text_embeddings = embeddings.embed_documents(texts)
+        text_embedding_pairs = list(zip(texts, text_embeddings))
+        db = Annoy.from_embeddings(text_embedding_pairs, embeddings)
+Function parameters: ['cls', 'text_embeddings', 'embedding', 'metadatas', 'metric', 'trees', 'n_jobs', '**kwargs']
+```json
+{
+    "函数名": "from_embeddings",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅接受已经处理好的嵌入向量（text_embeddings）和元数据（metadatas），并不涉及从本地或远程加载外部数据。它只是将提供的嵌入向量和文本用于初始化Annoy数据库，没有与外部数据交互的行为。"
+}
+```
+`Annoy` vector store.
+
+To use, you should have the ``annoy`` python package installed.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community.vectorstores import Annoy
+        db = Annoy(embedding_function, index, docstore, index_to_docstore_id)
+Function parameters: ['cls', 'texts', 'embeddings', 'embedding', 'metadatas', 'metric', 'trees', 'n_jobs', '**kwargs']
+```json
+{
+    "函数名": "__from",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于从给定的文本和嵌入向量构建Annoy索引，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。所有输入数据（texts、embeddings、metadatas）都是通过参数直接传入，不涉及不可信的远程数据交互。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/annoy.py
+Annoy.from_texts -> Annoy.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: Annoy.from_texts
+Construct Annoy wrapper from raw documents.
+
+Args:
+    texts: List of documents to index.
+    embedding: Embedding function to use.
+    metadatas: List of metadata dictionaries to associate with documents.
+    metric: Metric to use for indexing. Defaults to "angular".
+    trees: Number of trees to use for indexing. Defaults to 100.
+    n_jobs: Number of jobs to use for indexing. Defaults to -1.
+
+This is a user friendly interface that:
+    1. Embeds documents.
+    2. Creates an in memory docstore
+    3. Initializes the Annoy database
+
+This is intended to be a quick way to get started.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community.vectorstores import Annoy
+        from langchain_community.embeddings import OpenAIEmbeddings
+        embeddings = OpenAIEmbeddings()
+        index = Annoy.from_texts(texts, embeddings)
+Function parameters: ['cls', 'texts', 'embedding', 'metadatas', 'metric', 'trees', 'n_jobs', '**kwargs']
+```json
+{
+    "函数名": "from_texts",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅接受文本列表和嵌入函数作为输入，并在本地进行嵌入和索引操作。它不涉及从远程或本地加载外部数据（如模型权重、数据集或配置文件），也不涉及与远程服务器或数据库的交互。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/annoy.py
+dependable_annoy_import -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: dependable_annoy_import
+Import annoy if available, otherwise raise error.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/annoy.py
+Annoy.load_local -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: Annoy.load_local
+Load Annoy index, docstore, and index_to_docstore_id to disk.
+
+Args:
+    folder_path: folder path to load index, docstore,
+        and index_to_docstore_id from.
+    embeddings: Embeddings to use when generating queries.
+    allow_dangerous_deserialization: whether to allow deserialization
+        of the data which involves loading a pickle file.
+        Pickle files can be modified by malicious actors to deliver a
+        malicious payload that results in execution of
+        arbitrary code on your machine.
+Function parameters: ['cls', 'folder_path', 'embeddings', 'allow_dangerous_deserialization']
+```json
+{
+    "函数名": "load_local",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载数据，并涉及反序列化操作（通过 `pickle.load` 加载 `.pkl` 文件）。虽然它不直接从远程获取数据，但 `pickle` 文件可以被恶意修改以执行任意代码（RCE）。此外，函数明确警告了反序列化的危险性，并要求用户显式确认（`allow_dangerous_deserialization`），这表明它符合 LoadRCE 漏洞的潜在 Source 特征（本地路径加载并触发危险操作）。"
+}
+```
+def libs.community.langchain_community.vectorstores.annoy.Annoy.load_local(cls: TaintSource[UserControlled], folder_path: TaintSource[UserControlled], embeddings: TaintSource[UserControlled], allow_dangerous_deserialization: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/annoy.py
+Annoy.load_local -> pickle.load
+Analyzing function: Annoy.load_local
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/usearch.py
+dependable_usearch_import -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: dependable_usearch_import
+Import usearch if available, otherwise raise error.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/usearch.py
+USearch.from_texts -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: USearch.from_texts
+Construct USearch wrapper from raw documents.
+This is a user friendly interface that:
+    1. Embeds documents.
+    2. Creates an in memory docstore
+    3. Initializes the USearch database
+This is intended to be a quick way to get started.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community.vectorstores import USearch
+        from langchain_community.embeddings import OpenAIEmbeddings
+
+        embeddings = OpenAIEmbeddings()
+        usearch = USearch.from_texts(texts, embeddings)
+Function parameters: ['cls', 'texts', 'embedding', 'metadatas', 'ids', 'metric', '**kwargs']
+```json
+{
+    "函数名": "from_texts",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是从输入的文本列表中生成嵌入向量并初始化USearch数据库。它不涉及从本地或远程加载模型权重、数据集或配置文件，也不涉及与不可信的远程数据交互。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/lancedb.py
+LanceDB.from_texts -> LanceDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: LanceDB.from_texts
+`LanceDB` vector store.
+
+To use, you should have ``lancedb`` python package installed.
+You can install it with ``pip install lancedb``.
+
+Args:
+    connection: LanceDB connection to use. If not provided, a new connection
+                will be created.
+    embedding: Embedding to use for the vectorstore.
+    vector_key: Key to use for the vector in the database. Defaults to ``vector``.
+    id_key: Key to use for the id in the database. Defaults to ``id``.
+    text_key: Key to use for the text in the database. Defaults to ``text``.
+    table_name: Name of the table to use. Defaults to ``vectorstore``.
+    api_key: API key to use for LanceDB cloud database.
+    region: Region to use for LanceDB cloud database.
+    mode: Mode to use for adding data to the table. Valid values are
+          ``append`` and ``overwrite``. Defaults to ``overwrite``.
+
+
+
+Example:
+    .. code-block:: python
+        vectorstore = LanceDB(uri='/lancedb', embedding_function)
+        vectorstore.add_texts(['text1', 'text2'])
+        result = vectorstore.similarity_search('text1')
+Function parameters: ['cls', 'texts', 'embedding', 'metadatas', 'connection', 'vector_key', 'id_key', 'text_key', 'table_name', 'api_key', 'region', 'mode', 'distance', 'reranker', 'relevance_score_fn', '**kwargs']
+```json
+{
+    "函数名": "from_texts",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于从文本列表中创建并初始化一个LanceDB向量存储实例，并未涉及从本地或远程加载模型、数据集或配置文件的行为。虽然函数接受`api_key`和`region`参数用于连接LanceDB云数据库，但并未直接触发远程数据下载或加载操作。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+Initialize with Lance DB vectorstore
+Function parameters: ['self', 'connection', 'embedding', 'uri', 'vector_key', 'id_key', 'text_key', 'table_name', 'api_key', 'region', 'mode', 'table', 'distance', 'reranker', 'relevance_score_fn', 'limit']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化 Lance DB 向量存储，虽然涉及远程连接（如 `db://` 开头的 URI）和 API 密钥的使用，但并未直接加载外部数据（如模型权重、数据集或配置文件）。远程连接行为仅限于数据库操作，不涉及模型或数据的动态加载或反序列化。因此，不符合 LoadRCE 漏洞的 Source 分类标准。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/lancedb.py
+import_lancedb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: import_lancedb
+Import lancedb package.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/baiduvectordb.py
+BaiduVectorDB.from_texts -> BaiduVectorDB.__init__ -> BaiduVectorDB._create_table -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: BaiduVectorDB.from_texts
+Create a table, indexes it with HNSW, and insert data.
+Function parameters: ['cls', 'texts', 'embedding', 'metadatas', 'connection_params', 'table_params', 'database_name', 'table_name', 'drop_old', '**kwargs']
+```json
+{
+    "函数名": "from_texts",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建表、索引并插入数据，虽然涉及文本和嵌入向量的处理，但并未直接涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。函数的输入是文本列表和嵌入对象，没有明显的远程数据交互行为。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+Baidu VectorDB as a vector store.
+
+In order to use this you need to have a database instance.
+See the following documentation for details:
+https://cloud.baidu.com/doc/VDB/index.html
+Function parameters: ['self', 'embedding', 'connection_params', 'table_params', 'database_name', 'table_name', 'drop_old']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化 Baidu VectorDB 的连接和表操作，并未涉及从本地或远程加载模型、数据集或配置文件。虽然函数通过 API 与远程数据库交互，但其行为仅限于数据库的管理操作（如创建、描述、删除表），并未直接加载外部数据或触发后续危险操作（如反序列化）。因此，不符合 LoadRCE 漏洞的 Source 分类标准。"
+}
+```
+Baidu VectorDB as a vector store.
+
+In order to use this you need to have a database instance.
+See the following documentation for details:
+https://cloud.baidu.com/doc/VDB/index.html
+Function parameters: ['self', 'table_name']
+```json
+{
+    "函数名": "_create_table",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是在Baidu VectorDB中创建表，并设置表的字段和索引。它没有涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也没有与远程服务器交互的行为。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/baiduvectordb.py
+BaiduVectorDB.from_texts -> BaiduVectorDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: BaiduVectorDB.from_texts
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tencentvectordb.py
+TencentVectorDB.from_texts -> TencentVectorDB.__init__ -> TencentVectorDB._create_collection -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TencentVectorDB.from_texts
+Create a collection, indexes it with HNSW, and insert data.
+Function parameters: ['cls', 'texts', 'embedding', 'metadatas', 'connection_params', 'index_params', 'database_name', 'collection_name', 'drop_old', 'collection_description', 'meta_fields', 't_vdb_embedding', '**kwargs']
+```json
+{
+    "函数名": "from_texts",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建集合、索引并插入数据，虽然涉及嵌入模型（embedding）的加载，但并未直接或间接从远程或本地加载外部数据（如模型权重、数据集或配置文件）。嵌入模型的维度是通过参数或枚举类型确定的，没有涉及远程下载或文件加载操作。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+Tencent VectorDB as a vector store.
+
+In order to use this you need to have a database instance.
+See the following documentation for details:
+https://cloud.tencent.com/document/product/1709/104489
+Function parameters: ['self', 'embedding', 'connection_params', 'index_params', 'database_name', 'collection_name', 'drop_old', 'collection_description', 'meta_fields', 't_vdb_embedding']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化Tencent VectorDB的连接和集合操作，并未涉及从本地或远程加载模型权重、数据集或配置文件。虽然函数使用了远程数据库连接参数，但这些参数主要用于数据库操作，而非直接加载可能触发RCE的外部数据。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+Tencent VectorDB as a vector store.
+
+In order to use this you need to have a database instance.
+See the following documentation for details:
+https://cloud.tencent.com/document/product/1709/104489
+Function parameters: ['self', 'collection_name']
+```json
+{
+    "函数名": "_create_collection",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于在腾讯向量数据库中创建集合（collection），并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。其操作集中在数据库索引的创建和配置上，不满足LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tencentvectordb.py
+TencentVectorDB.from_texts -> TencentVectorDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TencentVectorDB.from_texts
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tencentvectordb.py
+TencentVectorDB.from_texts -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TencentVectorDB.from_texts
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tencentvectordb.py
+MetaField.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: MetaField.__init__
+MetaData Field for Tencent vector DB.
+Function parameters: ['self', '**data']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化MetaData Field，并验证输入的数据类型是否符合预期。它没有涉及从本地或远程加载外部数据（如模型、数据集或配置文件），也没有调用任何可能触发远程数据交互的第三方库函数。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.max_marginal_relevance_search -> TileDB.max_marginal_relevance_search_by_vector -> TileDB.max_marginal_relevance_search_with_score_by_vector -> TileDB.process_index_results -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.max_marginal_relevance_search
+Return docs selected using the maximal marginal relevance.
+
+Maximal marginal relevance optimizes for similarity to query AND diversity
+among selected documents.
+
+Args:
+    query: Text to look up documents similar to.
+    k: Number of Documents to return. Defaults to 4.
+    fetch_k: Number of Documents to fetch before filtering (if needed) to
+             pass to MMR algorithm.
+    lambda_mult: Number between 0 and 1 that determines the degree
+                of diversity among the results with 0 corresponding
+                to maximum diversity and 1 to minimum diversity.
+                Defaults to 0.5.
+Returns:
+    List of Documents selected by maximal marginal relevance.
+Function parameters: ['self', 'query', 'k', 'fetch_k', 'lambda_mult', 'filter', '**kwargs']
+```json
+{
+    "函数名": "max_marginal_relevance_search",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据查询文本返回一组文档，通过最大边际相关性算法优化相似性和多样性。它不涉及从本地或远程加载模型、数据集或配置文件，也不涉及反序列化或其他可能导致RCE的操作。函数的输入参数和内部逻辑均未表现出与外部数据交互的行为，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+Return docs selected using the maximal marginal relevance.
+
+Maximal marginal relevance optimizes for similarity to query AND diversity
+among selected documents.
+
+Args:
+    embedding: Embedding to look up documents similar to.
+    k: Number of Documents to return. Defaults to 4.
+    fetch_k: Number of Documents to fetch before filtering to
+             pass to MMR algorithm.
+    lambda_mult: Number between 0 and 1 that determines the degree
+                of diversity among the results with 0 corresponding
+                to maximum diversity and 1 to minimum diversity.
+                Defaults to 0.5.
+Returns:
+    List of Documents selected by maximal marginal relevance.
+Function parameters: ['self', 'embedding', 'k', 'fetch_k', 'lambda_mult', 'filter', '**kwargs']
+```json
+{
+    "函数名": "max_marginal_relevance_search_by_vector",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是根据输入的嵌入向量返回一组文档，通过最大边际相关性算法优化相似性和多样性。函数的输入参数主要是嵌入向量和一些算法参数，没有涉及从本地或远程加载外部数据（如模型、数据集或配置文件）的行为。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Return docs and their similarity scores selected using the maximal marginal
+    relevance.
+
+Maximal marginal relevance optimizes for similarity to query AND diversity
+among selected documents.
+
+Args:
+    embedding: Embedding to look up documents similar to.
+    k: Number of Documents to return. Defaults to 4.
+    fetch_k: Number of Documents to fetch before filtering to
+             pass to MMR algorithm.
+    lambda_mult: Number between 0 and 1 that determines the degree
+                of diversity among the results with 0 corresponding
+                to maximum diversity and 1 to minimum diversity.
+                Defaults to 0.5.
+Returns:
+    List of Documents and similarity scores selected by maximal marginal
+        relevance and score for each.
+Function parameters: ['self', 'embedding', 'k', 'fetch_k', 'lambda_mult', 'filter', '**kwargs']
+```json
+{
+    "函数名": "max_marginal_relevance_search_with_score_by_vector",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据输入的嵌入向量从索引中检索文档，并通过最大边际相关性算法对结果进行排序。它不涉及从本地或远程加载模型、数据集或配置文件，也没有直接与外部数据源（如模型Hub或远程API）交互的行为。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Turns TileDB results into a list of documents and scores.
+
+Args:
+    ids: List of indices of the documents in the index.
+    scores: List of distances of the documents in the index.
+    k: Number of Documents to return. Defaults to 4.
+    filter (Optional[Dict[str, Any]]): Filter by metadata. Defaults to None.
+    score_threshold: Optional, a floating point value to filter the
+        resulting set of retrieved docs
+Returns:
+    List of Documents and scores.
+Function parameters: ['self', 'ids', 'scores', 'k', 'filter', 'score_threshold']
+```json
+{
+    "函数名": "process_index_results",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从TileDB数组中加载文档数据，并通过pickle.loads反序列化元数据。pickle反序列化可能引入RCE漏洞，尤其是在处理不可信数据时。虽然函数本身不直接涉及远程数据下载，但元数据的来源可能是不可信的远程或本地数据，因此根据防御性设计原则，应视为潜在Source。"
+}
+```
+def libs.community.langchain_community.vectorstores.tiledb.TileDB.process_index_results(self: TaintSource[UserControlled], ids: TaintSource[UserControlled], scores: TaintSource[UserControlled], k: TaintSource[UserControlled], filter: TaintSource[UserControlled], score_threshold: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.similarity_search -> TileDB.similarity_search_with_score -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.similarity_search
+Return docs most similar to query.
+
+Args:
+    query: Text to look up documents similar to.
+    k: Number of Documents to return. Defaults to 4.
+    filter: (Optional[Dict[str, str]]): Filter by metadata. Defaults to None.
+    fetch_k: (Optional[int]) Number of Documents to fetch before filtering.
+              Defaults to 20.
+
+Returns:
+    List of Documents most similar to the query.
+Function parameters: ['self', 'query', 'k', 'filter', 'fetch_k', '**kwargs']
+```json
+{
+    "函数名": "similarity_search",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据输入的查询文本返回与之相似的文档列表，并未涉及从本地或远程加载模型、数据集或配置文件的操作。函数的参数和实现逻辑也未显示任何与外部数据交互或加载的行为，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+Return docs most similar to query.
+
+Args:
+    query: Text to look up documents similar to.
+    k: Number of Documents to return. Defaults to 4.
+    filter (Optional[Dict[str, str]]): Filter by metadata. Defaults to None.
+    fetch_k: (Optional[int]) Number of Documents to fetch before filtering.
+              Defaults to 20.
+
+Returns:
+    List of documents most similar to the query text with
+    Distance as float. Lower score represents more similarity.
+Function parameters: ['self', 'query', 'k', 'filter', 'fetch_k', '**kwargs']
+```json
+{
+    "函数名": "similarity_search_with_score",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是根据输入的查询文本返回最相似的文档，并未涉及从本地或远程加载模型、数据集或配置文件的行为。函数的输入仅为查询文本和一些过滤参数，输出为文档列表及其相似度分数，不涉及任何外部数据的加载或远程交互。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+Return docs most similar to query.
+
+Args:
+    embedding: Embedding vector to look up documents similar to.
+    k: Number of Documents to return. Defaults to 4.
+    filter (Optional[Dict[str, Any]]): Filter by metadata. Defaults to None.
+    fetch_k: (Optional[int]) Number of Documents to fetch before filtering.
+              Defaults to 20.
+    **kwargs: kwargs to be passed to similarity search. Can include:
+        nprobe: Optional, number of partitions to check if using IVF_FLAT index
+        score_threshold: Optional, a floating point value to filter the
+            resulting set of retrieved docs
+
+Returns:
+    List of documents most similar to the query text and distance
+    in float for each. Lower score represents more similarity.
+Function parameters: ['self', 'embedding', 'k', 'filter', 'fetch_k', '**kwargs']
+```json
+{
+    "函数名": "similarity_search_with_score_by_vector",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据输入的嵌入向量在本地索引中查找相似的文档，并未涉及从远程或本地加载外部数据（如模型、数据集或配置文件）。函数的参数和实现逻辑表明它仅依赖于本地索引查询和处理，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.max_marginal_relevance_search -> TileDB.max_marginal_relevance_search_by_vector -> TileDB.max_marginal_relevance_search_with_score_by_vector -> TileDB.process_index_results -> pickle.loads
+Analyzing function: TileDB.max_marginal_relevance_search
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.similarity_search_by_vector -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.similarity_search_by_vector
+Return docs most similar to embedding vector.
+
+Args:
+    embedding: Embedding to look up documents similar to.
+    k: Number of Documents to return. Defaults to 4.
+    filter (Optional[Dict[str, str]]): Filter by metadata. Defaults to None.
+    fetch_k: (Optional[int]) Number of Documents to fetch before filtering.
+              Defaults to 20.
+
+Returns:
+    List of Documents most similar to the embedding.
+Function parameters: ['self', 'embedding', 'k', 'filter', 'fetch_k', '**kwargs']
+```json
+{
+    "函数名": "similarity_search_by_vector",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是根据输入的嵌入向量返回最相似的文档列表，不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。函数的参数和实现逻辑均未显示任何与数据加载相关的操作，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.similarity_search -> TileDB.similarity_search_with_score -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> pickle.loads
+Analyzing function: TileDB.similarity_search
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.from_embeddings -> TileDB.__from -> TileDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.from_embeddings
+Construct TileDB index from embeddings.
+
+Args:
+    text_embeddings: List of tuples of (text, embedding)
+    embedding: Embedding function to use.
+    index_uri: The URI to write the TileDB arrays
+    metadatas: List of metadata dictionaries to associate with documents.
+    metric: Optional, Metric to use for indexing. Defaults to "euclidean".
+    index_type: Optional, Vector index type ("FLAT", IVF_FLAT")
+    config: Optional, TileDB config
+    index_timestamp: Optional, timestamp to write new texts with.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community import TileDB
+        from langchain_community.embeddings import OpenAIEmbeddings
+        embeddings = OpenAIEmbeddings()
+        text_embeddings = embeddings.embed_documents(texts)
+        text_embedding_pairs = list(zip(texts, text_embeddings))
+        db = TileDB.from_embeddings(text_embedding_pairs, embeddings)
+Function parameters: ['cls', 'text_embeddings', 'embedding', 'index_uri', 'metadatas', 'ids', 'metric', 'index_type', 'config', 'index_timestamp', '**kwargs']
+```json
+{
+    "函数名": "from_embeddings",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是从给定的文本嵌入对构建TileDB索引，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。所有输入参数（如text_embeddings、embedding、index_uri等）都是直接传递给内部方法处理的，没有与远程服务器或不可信数据源的交互行为。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+TileDB vector store.
+
+To use, you should have the ``tiledb-vector-search`` python package installed.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community import TileDB
+        embeddings = OpenAIEmbeddings()
+        db = TileDB(embeddings, index_uri, metric)
+Function parameters: ['cls', 'texts', 'embeddings', 'embedding', 'index_uri', 'metadatas', 'ids', 'metric', 'index_type', 'config', 'index_timestamp', '**kwargs']
+```json
+{
+    "函数名": "__from",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于从给定的文本和嵌入向量构建TileDB索引，并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。虽然函数使用了pickle.dumps来处理元数据，但这属于内部数据处理行为，而非从不可信源加载数据。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+Initialize with necessary components.
+
+Args:
+    allow_dangerous_deserialization: whether to allow deserialization
+        of the data which involves loading data using pickle.
+        data can be modified by malicious actors to deliver a
+        malicious payload that results in execution of
+        arbitrary code on your machine.
+Function parameters: ['self', 'embedding', 'index_uri', 'metric', 'vector_index_uri', 'docs_array_uri', 'config', 'timestamp', 'allow_dangerous_deserialization', '**kwargs']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `index_uri` 和 `vector_index_uri` 从外部加载数据，并且明确提到了使用 `pickle` 进行反序列化，这可能导致远程代码执行（RCE）。虽然函数提供了 `allow_dangerous_deserialization` 参数来警告用户潜在风险，但如果用户启用此选项并加载恶意数据，仍然可能触发 RCE。因此，根据防御性设计原则，应将其视为潜在的 LoadRCE Source。"
+}
+```
+def libs.community.langchain_community.vectorstores.tiledb.TileDB.__init__(self: TaintSource[UserControlled], embedding: TaintSource[UserControlled], index_uri: TaintSource[UserControlled], metric: TaintSource[UserControlled], vector_index_uri: TaintSource[UserControlled], docs_array_uri: TaintSource[UserControlled], config: TaintSource[UserControlled], timestamp: TaintSource[UserControlled], allow_dangerous_deserialization: TaintSource[UserControlled], **kwargs: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.from_embeddings -> TileDB.__from -> TileDB.create -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.from_embeddings
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.similarity_search_by_vector -> TileDB.similarity_search_with_score_by_vector -> TileDB.process_index_results -> pickle.loads
+Analyzing function: TileDB.similarity_search_by_vector
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.from_texts -> TileDB.__from -> TileDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.from_texts
+Construct a TileDB index from raw documents.
+
+Args:
+    texts: List of documents to index.
+    embedding: Embedding function to use.
+    metadatas: List of metadata dictionaries to associate with documents.
+    ids: Optional ids of each text object.
+    metric: Metric to use for indexing. Defaults to "euclidean".
+    index_uri: The URI to write the TileDB arrays
+    index_type: Optional,  Vector index type ("FLAT", IVF_FLAT")
+    config: Optional, TileDB config
+    index_timestamp: Optional, timestamp to write new texts with.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community import TileDB
+        from langchain_community.embeddings import OpenAIEmbeddings
+        embeddings = OpenAIEmbeddings()
+        index = TileDB.from_texts(texts, embeddings)
+Function parameters: ['cls', 'texts', 'embedding', 'metadatas', 'ids', 'metric', 'index_uri', 'index_type', 'config', 'index_timestamp', '**kwargs']
+```json
+{
+    "函数名": "from_texts",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是从输入的文本列表和嵌入函数中构建TileDB索引，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。所有输入参数（如文本、嵌入函数、元数据等）都是直接提供的，没有通过外部不可信源获取数据的迹象。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.from_texts -> TileDB.__from -> TileDB.create -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.from_texts
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.from_embeddings -> TileDB.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.from_embeddings
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.from_texts -> TileDB.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.from_texts
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.load -> TileDB.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.load
+Load a TileDB index from a URI.
+
+Args:
+    index_uri: The URI of the TileDB vector index.
+    embedding: Embeddings to use when generating queries.
+    metric: Optional, Metric to use for indexing. Defaults to "euclidean".
+    config: Optional, TileDB config
+    timestamp: Optional, timestamp to use for opening the arrays.
+Function parameters: ['cls', 'index_uri', 'embedding', 'metric', 'config', 'timestamp', '**kwargs']
+```json
+{
+    "函数名": "load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个URI参数（index_uri），用于加载TileDB索引。URI可以指向本地或远程资源，如果URI指向远程资源（如通过HTTP/HTTPS或其他协议），则可能从不可信的远程服务器加载数据。根据防御性设计原则，这种远程数据交互行为可能触发后续危险操作（如反序列化），因此应视为潜在Source。"
+}
+```
+def libs.community.langchain_community.vectorstores.tiledb.TileDB.load(cls: TaintSource[UserControlled], index_uri: TaintSource[UserControlled], embedding: TaintSource[UserControlled], metric: TaintSource[UserControlled], config: TaintSource[UserControlled], timestamp: TaintSource[UserControlled], **kwargs: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+dependable_tiledb_import -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: dependable_tiledb_import
+Import tiledb-vector-search if available, otherwise raise error.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/tiledb.py
+TileDB.add_texts -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: TileDB.add_texts
+Run more texts through the embeddings and add to the vectorstore.
+
+Args:
+    texts: Iterable of strings to add to the vectorstore.
+    metadatas: Optional list of metadatas associated with the texts.
+    ids: Optional ids of each text object.
+    timestamp: Optional timestamp to write new texts with.
+    kwargs: vectorstore specific parameters
+
+Returns:
+    List of ids from adding the texts into the vectorstore.
+Function parameters: ['self', 'texts', 'metadatas', 'ids', 'timestamp', '**kwargs']
+```json
+{
+    "函数名": "add_texts",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是将文本通过嵌入模型处理后存储到向量数据库中，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。虽然函数中使用了`pickle.dumps`对元数据进行序列化，但这属于内部数据处理行为，而非从外部不可信源加载数据。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/sklearn.py
+SKLearnVectorStore.from_texts -> SKLearnVectorStore.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: SKLearnVectorStore.from_texts
+Simple in-memory vector store based on the `scikit-learn` library
+`NearestNeighbors`.
+Function parameters: ['cls', 'texts', 'embedding', 'metadatas', 'ids', 'persist_path', '**kwargs']
+```json
+{
+    "函数名": "from_texts",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于从文本列表创建内存中的向量存储，并调用`add_texts`方法将文本添加到存储中。虽然它接受一个`persist_path`参数用于持久化存储，但并未涉及从远程或本地加载模型权重、数据集或配置文件的操作。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+Simple in-memory vector store based on the `scikit-learn` library
+`NearestNeighbors`.
+Function parameters: ['self', 'embedding', 'persist_path', 'serializer', 'metric', '**kwargs']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化一个基于 `scikit-learn` 的向量存储，其参数 `persist_path` 是可选的本地路径，用于加载持久化的数据。虽然函数可能从本地文件加载数据（通过 `self._load()`），但并未涉及从远程模型仓库或服务器下载数据的行为。因此，不符合 LoadRCE 漏洞的 Source 分类标准。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/sklearn.py
+ParquetSerializer.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ParquetSerializer.__init__
+Serialize data in `Apache Parquet` format using the `pyarrow` package.
+Function parameters: ['self', 'persist_path']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅初始化了一些库（如pandas和pyarrow），并未涉及从本地或远程加载外部数据。它只是为后续操作做准备，没有直接或间接触发数据加载行为。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/sklearn.py
+BsonSerializer.__init__ -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: BsonSerializer.__init__
+Serialize data in Binary JSON using the `bson` python package.
+Function parameters: ['self', 'persist_path']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅初始化了一个 `bson` 模块的导入，并未涉及从本地或远程加载数据的行为。它只是为后续可能的序列化操作做准备，不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/scann.py
+ScaNN.from_embeddings -> ScaNN.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ScaNN.from_embeddings
+Construct ScaNN wrapper from raw documents.
+
+This is a user friendly interface that:
+    1. Embeds documents.
+    2. Creates an in memory docstore
+    3. Initializes the ScaNN database
+
+This is intended to be a quick way to get started.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community.vectorstores import ScaNN
+        from langchain_community.embeddings import OpenAIEmbeddings
+        embeddings = OpenAIEmbeddings()
+        text_embeddings = embeddings.embed_documents(texts)
+        text_embedding_pairs = list(zip(texts, text_embeddings))
+        scann = ScaNN.from_embeddings(text_embedding_pairs, embeddings)
+Function parameters: ['cls', 'text_embeddings', 'embedding', 'metadatas', 'ids', '**kwargs']
+```json
+{
+    "函数名": "from_embeddings",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是从输入的文本和嵌入向量对中构建ScaNN包装器，并未涉及从本地或远程加载模型、数据集或配置文件的行为。所有输入数据（文本和嵌入向量）都是通过参数直接传入的，没有与外部不可信数据的交互。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+`ScaNN` vector store.
+
+To use, you should have the ``scann`` python package installed.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community.embeddings import HuggingFaceEmbeddings
+        from langchain_community.vectorstores import ScaNN
+
+        model_name = "sentence-transformers/all-mpnet-base-v2"
+        db = ScaNN.from_texts(
+            ['foo', 'bar', 'barz', 'qux'],
+            HuggingFaceEmbeddings(model_name=model_name))
+        db.similarity_search('foo?', k=1)
+Function parameters: ['cls', 'texts', 'embeddings', 'embedding', 'metadatas', 'ids', 'normalize_L2', '**kwargs']
+```json
+{
+    "函数名": "__from",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于处理本地数据（如文本和嵌入向量）并构建ScaNN索引，未涉及从远程或不可信源加载数据的行为。函数的所有输入参数（如文本、嵌入向量、元数据等）均来自调用方，未直接调用任何远程下载或加载模型/数据的操作。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/scann.py
+ScaNN.from_texts -> ScaNN.__from -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ScaNN.from_texts
+Construct ScaNN wrapper from raw documents.
+
+This is a user friendly interface that:
+    1. Embeds documents.
+    2. Creates an in memory docstore
+    3. Initializes the ScaNN database
+
+This is intended to be a quick way to get started.
+
+Example:
+    .. code-block:: python
+
+        from langchain_community.vectorstores import ScaNN
+        from langchain_community.embeddings import OpenAIEmbeddings
+        embeddings = OpenAIEmbeddings()
+        scann = ScaNN.from_texts(texts, embeddings)
+Function parameters: ['cls', 'texts', 'embedding', 'metadatas', 'ids', '**kwargs']
+```json
+{
+    "函数名": "from_texts",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是嵌入文档并初始化ScaNN数据库，其输入为文本列表和嵌入对象，并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/scann.py
+dependable_scann_import -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: dependable_scann_import
+Import `scann` if available, otherwise raise error.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/scann.py
+ScaNN.load_local -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ScaNN.load_local
+Load ScaNN index, docstore, and index_to_docstore_id from disk.
+
+Args:
+    folder_path: folder path to load index, docstore,
+        and index_to_docstore_id from.
+    embedding: Embeddings to use when generating queries
+    index_name: for saving with a specific index file name
+    allow_dangerous_deserialization: whether to allow deserialization
+        of the data which involves loading a pickle file.
+        Pickle files can be modified by malicious actors to deliver a
+        malicious payload that results in execution of
+        arbitrary code on your machine.
+Function parameters: ['cls', 'folder_path', 'embedding', 'index_name', 'allow_dangerous_deserialization', '**kwargs']
+```json
+{
+    "函数名": "load_local",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载数据，并涉及反序列化操作（通过pickle.load），这可能导致RCE漏洞。虽然函数提供了allow_dangerous_deserialization参数来警告用户潜在风险，但如果用户启用了此选项并加载了不可信的数据，仍然可能触发恶意代码执行。"
+}
+```
+def libs.community.langchain_community.vectorstores.scann.ScaNN.load_local(cls: TaintSource[UserControlled], folder_path: TaintSource[UserControlled], embedding: TaintSource[UserControlled], index_name: TaintSource[UserControlled], allow_dangerous_deserialization: TaintSource[UserControlled], **kwargs: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/scann.py
+ScaNN.load_local -> pickle.load
+Analyzing function: ScaNN.load_local
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/faiss.py
+FAISS.deserialize_from_bytes -> pickle.loads
+Analyzing function: FAISS.deserialize_from_bytes
+Deserialize FAISS index, docstore, and index_to_docstore_id from bytes.
+Function parameters: ['cls', 'serialized', 'embeddings', 'allow_dangerous_deserialization', '**kwargs']
+```json
+{
+    "函数名": "deserialize_from_bytes",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过反序列化从外部传入的字节数据（`serialized: bytes`）来加载FAISS索引、文档存储和索引到文档ID的映射。尽管函数提供了`allow_dangerous_deserialization`参数以警告用户反序列化可能带来的风险（如执行任意代码），但用户仍然可以通过设置此参数为`True`来启用反序列化操作。如果传入的数据来自不可信的远程或本地源（如模型Hub、API或数据库），则可能触发RCE漏洞。因此，根据防御性设计原则，此函数应被视为潜在的LoadRCE漏洞的Source。"
+}
+```
+def libs.community.langchain_community.vectorstores.faiss.FAISS.deserialize_from_bytes(cls: TaintSource[UserControlled], serialized: TaintSource[UserControlled], embeddings: TaintSource[UserControlled], allow_dangerous_deserialization: TaintSource[UserControlled], **kwargs: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/vectorstores/faiss.py
+FAISS.load_local -> pickle.load
+Analyzing function: FAISS.load_local
+Load FAISS index, docstore, and index_to_docstore_id from disk.
+
+Args:
+    folder_path: folder path to load index, docstore,
+        and index_to_docstore_id from.
+    embeddings: Embeddings to use when generating queries
+    index_name: for saving with a specific index file name
+    allow_dangerous_deserialization: whether to allow deserialization
+        of the data which involves loading a pickle file.
+        Pickle files can be modified by malicious actors to deliver a
+        malicious payload that results in execution of
+        arbitrary code on your machine.
+Function parameters: ['cls', 'folder_path', 'embeddings', 'index_name', 'allow_dangerous_deserialization', '**kwargs']
+```json
+{
+    "函数名": "load_local",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载FAISS索引和pickle文件，并明确警告了pickle文件可能被恶意修改以执行任意代码的风险。虽然它不直接从远程加载数据，但加载的本地数据可能来自不可信源（如用户提供的路径），且涉及反序列化操作（pickle.load），因此符合LoadRCE漏洞的潜在Source条件。"
+}
+```
+def libs.community.langchain_community.vectorstores.faiss.FAISS.load_local(cls: TaintSource[UserControlled], folder_path: TaintSource[UserControlled], embeddings: TaintSource[UserControlled], index_name: TaintSource[UserControlled], allow_dangerous_deserialization: TaintSource[UserControlled], **kwargs: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/graphs/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/retrievers/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/retrievers/tfidf.py
+TFIDFRetriever.load_local -> pickle.load
+Analyzing function: TFIDFRetriever.load_local
+Load the retriever from local storage.
+
+Args:
+    folder_path: Folder path to load from.
+    allow_dangerous_deserialization: Whether to allow dangerous deserialization.
+        Defaults to False.
+        The deserialization relies on .joblib and .pkl files, which can be
+        modified to deliver a malicious payload that results in execution of
+        arbitrary code on your machine. You will need to set this to `True` to
+        use deserialization. If you do this, make sure you trust the source of
+        the file.
+    file_name: File name to load from. Defaults to "tfidf_vectorizer".
+
+Returns:
+    TFIDFRetriever: Loaded retriever.
+Function parameters: ['cls', 'folder_path', 'allow_dangerous_deserialization', 'file_name']
+```json
+{
+    "函数名": "load_local",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载 `.joblib` 和 `.pkl` 文件，这些文件可能被恶意修改以执行任意代码。尽管函数提供了 `allow_dangerous_deserialization` 参数来警告用户潜在风险，但根据防御性设计原则，它仍应被视为潜在的 LoadRCE 漏洞的 Source。"
+}
+```
+def libs.community.langchain_community.retrievers.tfidf.TFIDFRetriever.load_local(cls: TaintSource[UserControlled], folder_path: TaintSource[UserControlled], allow_dangerous_deserialization: TaintSource[UserControlled], file_name: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/docstore/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/agent_toolkits/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/agent_toolkits/playwright/toolkit.py
+PlayWrightBrowserToolkit.validate_imports_and_browser_provided -> [36m(ex)[0mlangchain_community.tools.playwright.base.lazy_import_playwright_browsers -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: PlayWrightBrowserToolkit.validate_imports_and_browser_provided
+Check that the arguments are valid.
+Function parameters: ['cls', 'values']
+```json
+{
+    "函数名": "validate_imports_and_browser_provided",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是验证输入参数的有效性，并确保提供了浏览器实例（async_browser或sync_browser）。它不涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也没有调用任何可能触发远程数据交互的第三方库函数。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/agent_toolkits/playwright/toolkit.py
+PlayWrightBrowserToolkit.from_browser -> [36m(ex)[0mlangchain_community.tools.playwright.base.lazy_import_playwright_browsers -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: PlayWrightBrowserToolkit.from_browser
+Instantiate the toolkit.
+
+Args:
+    sync_browser: Optional. The sync browser. Default is None.
+    async_browser: Optional. The async browser. Default is None.
+
+Returns:
+    The toolkit.
+Function parameters: ['cls', 'sync_browser', 'async_browser']
+```json
+{
+    "函数名": "from_browser",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅用于实例化一个工具包，并通过参数传递同步和异步浏览器对象。它没有涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也没有调用任何第三方库函数进行下载操作或远程数据交互。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_transformers/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/chains/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/storage/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/cross_encoders/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/utils.py
+import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: import_textstat
+Import the textstat python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/utils.py
+import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: import_pandas
+Import the pandas python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/utils.py
+import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: import_spacy
+Import the spacy python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/arize_callback.py
+ArizeCallbackHandler.on_llm_end -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ArizeCallbackHandler.on_llm_end
+Callback Handler that logs to Arize.
+Function parameters: ['self', 'response', '**kwargs']
+```json
+{
+    "函数名": "on_llm_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于处理LLM的输出结果，并将日志数据发送到Arize平台。它不涉及从本地或远程加载外部数据（如模型、数据集或配置文件），也不调用任何第三方库函数进行下载操作。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py
+ClearMLCallbackHandler.flush_tracker -> ClearMLCallbackHandler._create_session_analysis_df -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ClearMLCallbackHandler.flush_tracker
+Flush the tracker and setup the session.
+
+Everything after this will be a new table.
+
+Args:
+    name: Name of the performed session so far so it is identifiable
+    langchain_asset: The langchain asset to save.
+    finish: Whether to finish the run.
+
+    Returns:
+        None
+Function parameters: ['self', 'name', 'langchain_asset', 'finish']
+```json
+{
+    "函数名": "flush_tracker",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是刷新跟踪器并设置会话，包括保存LangChain资产到本地临时文件并上传到ClearML任务中。虽然函数涉及本地文件的保存和加载，但它并未直接从远程或不可信源加载数据，也未调用任何可能导致远程数据交互的第三方库函数。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+Create a dataframe with all the information from the session.
+Function parameters: ['self']
+```json
+{
+    "函数名": "_create_session_analysis_df",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建一个包含会话信息的DataFrame，所有数据来源都是内部的（如self.on_llm_end_records），并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py
+ClearMLCallbackHandler.on_llm_end -> ClearMLCallbackHandler.analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ClearMLCallbackHandler.on_llm_end
+Run when LLM ends running.
+Function parameters: ['self', 'response', '**kwargs']
+```json
+{
+    "函数名": "on_llm_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是在LLM运行结束时进行一些记录和更新操作，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。函数的输入参数和内部逻辑均未显示任何与外部数据交互的行为，因此不符合LoadRCE漏洞的source定义。"
+}
+```
+Analyze text using textstat and spacy.
+
+Parameters:
+    text (str): The text to analyze.
+
+Returns:
+    (dict): A dictionary containing the complexity metrics.
+Function parameters: ['self', 'text']
+```json
+{
+    "函数名": "analyze_text",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是分析文本的复杂度指标，并未涉及从本地或远程加载模型、数据集或配置文件。它仅使用 `textstat` 和 `spacy` 库对输入的文本进行分析，且输入参数为纯文本字符串，不涉及任何外部数据加载或反序列化操作。因此，不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py
+ClearMLCallbackHandler.on_llm_end -> ClearMLCallbackHandler.analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ClearMLCallbackHandler.on_llm_end
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py
+ClearMLCallbackHandler.flush_tracker -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ClearMLCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py
+ClearMLCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ClearMLCallbackHandler.__init__
+Initialize callback handler.
+Function parameters: ['self', 'task_type', 'project_name', 'tags', 'task_name', 'visualize', 'complexity_metrics', 'stream_logs']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是一个初始化回调处理器的函数，主要用于设置任务类型、项目名称、标签等参数，并初始化一些日志和临时目录。虽然它加载了`spacy`模型（`en_core_web_sm`），但这是从本地加载的预训练模型，并未涉及从远程仓库或不可信源加载数据。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py
+ClearMLCallbackHandler.flush_tracker -> import_clearml -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ClearMLCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/clearml_callback.py
+ClearMLCallbackHandler.__init__ -> import_clearml -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ClearMLCallbackHandler.__init__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/context_callback.py
+ContextCallbackHandler.__init__ -> import_context -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: ContextCallbackHandler.__init__
+Callback Handler that records transcripts to the Context service.
+
+ (https://context.ai).
+
+Keyword Args:
+    token (optional): The token with which to authenticate requests to Context.
+        Visit https://with.context.ai/settings to generate a token.
+        If not provided, the value of the `CONTEXT_TOKEN` environment
+        variable will be used.
+
+Raises:
+    ImportError: if the `context-python` package is not installed.
+
+Chat Example:
+    >>> from langchain_community.llms import ChatOpenAI
+    >>> from langchain_community.callbacks import ContextCallbackHandler
+    >>> context_callback = ContextCallbackHandler(
+    ...     token="<CONTEXT_TOKEN_HERE>",
+    ... )
+    >>> chat = ChatOpenAI(
+    ...     temperature=0,
+    ...     headers={"user_id": "123"},
+    ...     callbacks=[context_callback],
+    ...     openai_api_key="API_KEY_HERE",
+    ... )
+    >>> messages = [
+    ...     SystemMessage(content="You translate English to French."),
+    ...     HumanMessage(content="I love programming with LangChain."),
+    ... ]
+    >>> chat.invoke(messages)
+
+Chain Example:
+    >>> from langchain.chains import LLMChain
+    >>> from langchain_community.chat_models import ChatOpenAI
+    >>> from langchain_community.callbacks import ContextCallbackHandler
+    >>> context_callback = ContextCallbackHandler(
+    ...     token="<CONTEXT_TOKEN_HERE>",
+    ... )
+    >>> human_message_prompt = HumanMessagePromptTemplate(
+    ...     prompt=PromptTemplate(
+    ...         template="What is a good name for a company that makes {product}?",
+    ...         input_variables=["product"],
+    ...    ),
+    ... )
+    >>> chat_prompt_template = ChatPromptTemplate.from_messages(
+    ...   [human_message_prompt]
+    ... )
+    >>> callback = ContextCallbackHandler(token)
+    >>> # Note: the same callback object must be shared between the
+    ...   LLM and the chain.
+    >>> chat = ChatOpenAI(temperature=0.9, callbacks=[callback])
+    >>> chain = LLMChain(
+    ...   llm=chat,
+    ...   prompt=chat_prompt_template,
+    ...   callbacks=[callback]
+    ... )
+    >>> chain.run("colorful socks")
+Function parameters: ['self', 'token', 'verbose', '**kwargs']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化一个回调处理器，用于记录与Context服务的交互。虽然它涉及从环境变量或参数中获取token并与远程服务进行认证，但并未直接加载外部模型、数据集或配置文件。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+Import the `getcontext` package.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.on_agent_finish -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.on_agent_finish
+Run when agent ends running.
+Function parameters: ['self', 'finish', '**kwargs']
+```json
+{
+    "函数名": "on_agent_finish",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于在代理运行结束时进行日志记录和跟踪，不涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。函数的行为仅限于处理代理的结束状态和生成日志文本，没有与不可信的外部数据交互的逻辑。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.on_agent_action -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.on_agent_action
+Run on agent action.
+Function parameters: ['self', 'action', '**kwargs']
+```json
+{
+    "函数名": "on_agent_action",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于跟踪代理动作（agent action）的日志信息，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。其操作仅限于记录和跟踪工具输入和日志，不涉及任何可能触发RCE的数据加载行为。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.on_chain_start -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.on_chain_start
+Run when chain starts running.
+Function parameters: ['self', 'serialized', 'inputs', '**kwargs']
+```json
+{
+    "函数名": "on_chain_start",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于在链式操作开始时进行跟踪和记录，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。函数的输入是序列化的字典和输入字典，没有直接或间接调用任何可能从外部源加载数据的操作。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.on_tool_start -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.on_tool_start
+Run when tool starts running.
+Function parameters: ['self', 'serialized', 'input_str', '**kwargs']
+```json
+{
+    "函数名": "on_tool_start",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是在工具启动时运行，主要用于跟踪和记录工具启动的相关信息。它不涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也没有调用任何可能触发远程数据交互的第三方库函数。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.flush_tracker -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.flush_tracker
+Flush the tracker and reset the session.
+
+Args:
+    repo (:obj:`str`, optional): Aim repository path or Repo object to which
+        Run object is bound. If skipped, default Repo is used.
+    experiment_name (:obj:`str`, optional): Sets Run's `experiment` property.
+        'default' if not specified. Can be used later to query runs/sequences.
+    system_tracking_interval (:obj:`int`, optional): Sets the tracking interval
+        in seconds for system usage metrics (CPU, Memory, etc.). Set to `None`
+         to disable system metrics tracking.
+    log_system_params (:obj:`bool`, optional): Enable/Disable logging of system
+        params such as installed packages, git info, environment variables, etc.
+    langchain_asset: The langchain asset to save.
+    reset: Whether to reset the session.
+    finish: Whether to finish the run.
+
+    Returns:
+        None
+Function parameters: ['self', 'repo', 'experiment_name', 'system_tracking_interval', 'log_system_params', 'langchain_asset', 'reset', 'finish']
+```json
+{
+    "函数名": "flush_tracker",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是刷新跟踪器并重置会话，虽然它接受一些参数（如repo、experiment_name等），但这些参数并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。函数内部的逻辑主要是对运行状态的设置和管理，没有调用任何可能触发远程数据下载或加载的第三方库函数。因此，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.on_llm_start -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.on_llm_start
+Run when LLM starts.
+Function parameters: ['self', 'serialized', 'prompts', '**kwargs']
+```json
+{
+    "函数名": "on_llm_start",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是在LLM启动时运行，主要用于跟踪和记录LLM的启动行为。它接收的参数包括序列化的字典和提示词列表，但并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。因此，根据LoadRCE漏洞的定义和分类标准，该函数不具备作为Source的条件。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.on_chain_end -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.on_chain_end
+Run when chain ends running.
+Function parameters: ['self', 'outputs', '**kwargs']
+```json
+{
+    "函数名": "on_chain_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于在链式操作结束时进行一些跟踪和记录操作，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。函数的行为仅限于处理内部状态和记录输出，不满足LoadRCE漏洞的source定义。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.on_tool_end -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.on_tool_end
+Run when tool ends running.
+Function parameters: ['self', 'output', '**kwargs']
+```json
+{
+    "函数名": "on_tool_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是在工具运行结束时进行一些记录和跟踪操作，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也没有调用任何可能触发远程数据交互的第三方库函数。因此，根据定义和分类标准，它不符合LoadRCE漏洞的Source条件。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.on_llm_end -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.on_llm_end
+Run when LLM ends running.
+Function parameters: ['self', 'response', '**kwargs']
+```json
+{
+    "函数名": "on_llm_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是在LLM运行结束时进行一些跟踪和记录操作，不涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也不涉及与不可信的远程数据交互。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.__init__ -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.__init__
+Initialize callback handler.
+Function parameters: ['self', 'repo', 'experiment_name', 'system_tracking_interval', 'log_system_params']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化回调处理器，虽然它接受一个 `repo` 参数，但并未直接涉及从远程或本地加载模型、数据集或配置文件的行为。函数内部调用了 `aim.Run`，但未发现与加载外部数据相关的操作。因此，不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/aim_callback.py
+AimCallbackHandler.setup -> import_aim -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: AimCallbackHandler.setup
+Callback Handler that logs to Aim.
+
+Parameters:
+    repo (:obj:`str`, optional): Aim repository path or Repo object to which
+        Run object is bound. If skipped, default Repo is used.
+    experiment_name (:obj:`str`, optional): Sets Run's `experiment` property.
+        'default' if not specified. Can be used later to query runs/sequences.
+    system_tracking_interval (:obj:`int`, optional): Sets the tracking interval
+        in seconds for system usage metrics (CPU, Memory, etc.). Set to `None`
+         to disable system metrics tracking.
+    log_system_params (:obj:`bool`, optional): Enable/Disable logging of system
+        params such as installed packages, git info, environment variables, etc.
+
+This handler will utilize the associated callback method called and formats
+the input of each callback function with metadata regarding the state of LLM run
+and then logs the response to Aim.
+Function parameters: ['self', '**kwargs']
+```json
+{
+    "函数名": "setup",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化Aim的运行环境，并设置相关参数（如仓库路径、实验名称等）。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也没有调用任何可能触发远程数据下载的第三方库函数。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Import the aim python package and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/whylabs_callback.py
+WhyLabsCallbackHandler.from_params -> import_langkit -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WhyLabsCallbackHandler.from_params
+Instantiate whylogs Logger from params.
+
+Args:
+    api_key (Optional[str]): WhyLabs API key. Optional because the preferred
+        way to specify the API key is with environment variable
+        WHYLABS_API_KEY.
+    org_id (Optional[str]): WhyLabs organization id to write profiles to.
+        If not set must be specified in environment variable
+        WHYLABS_DEFAULT_ORG_ID.
+    dataset_id (Optional[str]): The model or dataset this callback is gathering
+        telemetry for. If not set must be specified in environment variable
+        WHYLABS_DEFAULT_DATASET_ID.
+    sentiment (bool): If True will initialize a model to perform
+        sentiment analysis compound score. Defaults to False and will not gather
+        this metric.
+    toxicity (bool): If True will initialize a model to score
+        toxicity. Defaults to False and will not gather this metric.
+    themes (bool): If True will initialize a model to calculate
+        distance to configured themes. Defaults to None and will not gather this
+        metric.
+    logger (Optional[Logger]): If specified will bind the configured logger as
+        the telemetry gathering agent. Defaults to LangKit schema with periodic
+        WhyLabs writer.
+Function parameters: ['cls', 'api_key', 'org_id', 'dataset_id', 'sentiment', 'toxicity', 'themes', 'logger']
+```json
+{
+    "函数名": "from_params",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于配置和初始化whylogs Logger，并通过WhyLabs API写入数据。虽然它涉及远程API调用（WhyLabsWriter），但这些操作是用于数据上传而非加载外部模型或数据集。函数内部没有从远程或本地加载模型权重、数据集、模板或配置文件的逻辑，因此不符合LoadRCE漏洞的source定义。"
+}
+```
+Import the langkit python package and raise an error if it is not installed.
+
+Args:
+    sentiment: Whether to import the langkit.sentiment module. Defaults to False.
+    toxicity: Whether to import the langkit.toxicity module. Defaults to False.
+    themes: Whether to import the langkit.themes module. Defaults to False.
+
+Returns:
+    The imported langkit module.
+Function parameters: ['sentiment', 'toxicity', 'themes']
+```json
+{
+    "函数名": "import_langkit",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅用于导入Python模块（langkit及其子模块），并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。它只是检查模块是否已安装并导入，不涉及任何数据交互或加载行为。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/whylabs_callback.py
+WhyLabsCallbackHandler.from_params -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WhyLabsCallbackHandler.from_params
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py
+FlyteCallbackHandler.on_llm_end -> analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: FlyteCallbackHandler.on_llm_end
+Run when LLM ends running.
+Function parameters: ['self', 'response', '**kwargs']
+```json
+{
+    "函数名": "on_llm_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于处理LLM运行结束后的回调逻辑，包括更新计数器、生成响应数据和渲染结果。函数内部没有涉及从本地或远程加载外部数据（如模型、数据集或配置文件）的行为，也没有调用任何可能触发远程数据交互的第三方库函数。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Analyze text using textstat and spacy.
+
+Parameters:
+    text (str): The text to analyze.
+    nlp (spacy.lang): The spacy language model to use for visualization.
+
+Returns:
+    (dict): A dictionary containing the complexity metrics and visualization
+        files serialized to HTML string.
+Function parameters: ['text', 'nlp', 'textstat']
+```json
+{
+    "函数名": "analyze_text",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅接受文本字符串和可选的本地语言模型（spacy.lang）作为输入，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。其功能仅限于文本分析和可视化，不涉及任何可能导致RCE的远程数据交互或反序列化操作。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py
+FlyteCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: FlyteCallbackHandler.__init__
+Initialize callback handler.
+Function parameters: ['self']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化回调处理器，并尝试加载一些本地库（如pandas、textstat、spacy）。虽然它尝试加载spacy的模型'en_core_web_sm'，但这是通过本地加载的方式，且未涉及从远程服务器或不可信源获取数据。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py
+FlyteCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: FlyteCallbackHandler.__init__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py
+FlyteCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: FlyteCallbackHandler.__init__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/flyte_callback.py
+FlyteCallbackHandler.__init__ -> import_flytekit -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: FlyteCallbackHandler.__init__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py
+MlflowCallbackHandler.flush_tracker -> MlflowCallbackHandler._create_session_analysis_df -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: MlflowCallbackHandler.flush_tracker
+Callback Handler that logs metrics and artifacts to mlflow server.
+
+Parameters:
+    name (str): Name of the run.
+    experiment (str): Name of the experiment.
+    tags (dict): Tags to be attached for the run.
+    tracking_uri (str): MLflow tracking server uri.
+
+This handler will utilize the associated callback method called and formats
+the input of each callback function with metadata regarding the state of LLM run,
+and adds the response to the list of records for both the {method}_records and
+action. It then logs the response to mlflow server.
+Function parameters: ['self', 'langchain_asset', 'finish']
+```json
+{
+    "函数名": "flush_tracker",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是将日志和记录发送到MLflow服务器，并处理LangChain资产的保存。它不涉及从本地或远程加载外部数据（如模型、数据集或配置文件），也没有调用任何可能从Hub或远程服务器下载数据的第三方库函数。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Create a dataframe with all the information from the session.
+Function parameters: ['self']
+```json
+{
+    "函数名": "_create_session_analysis_df",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是从会话记录中提取数据并生成一个数据帧，不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。所有操作都是基于内部记录的转换和处理，没有调用任何可能触发远程下载或加载外部数据的第三方库函数。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py
+MlflowCallbackHandler.on_llm_end -> analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: MlflowCallbackHandler.on_llm_end
+Run when LLM ends running.
+Function parameters: ['self', 'response', '**kwargs']
+```json
+{
+    "函数名": "on_llm_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是在LLM运行结束时更新指标和记录结果，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。函数的操作集中在数据处理和日志记录上，没有与外部数据交互的行为，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+Analyze text using textstat and spacy.
+
+Parameters:
+    text (str): The text to analyze.
+    nlp (spacy.lang): The spacy language model to use for visualization.
+    textstat: The textstat library to use for complexity metrics calculation.
+
+Returns:
+    (dict): A dictionary containing the complexity metrics and visualization
+        files serialized to  HTML string.
+Function parameters: ['text', 'nlp', 'textstat']
+```json
+{
+    "函数名": "analyze_text",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅接受文本输入并使用本地库（textstat和spacy）进行分析和可视化，不涉及从远程或本地加载外部数据（如模型、数据集或配置文件）。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py
+MlflowCallbackHandler.flush_tracker -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: MlflowCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py
+MlflowCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: MlflowCallbackHandler.__init__
+Initialize callback handler.
+Function parameters: ['self', 'name', 'experiment', 'tags', 'tracking_uri', 'run_id', 'artifacts_dir']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化回调处理器，涉及的操作包括设置日志记录、加载本地模型（如Spacy的'en_core_web_sm'模型）和导入相关库。虽然函数中加载了本地模型，但并未涉及从远程仓库或不可信源加载数据或模型的行为，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py
+MlflowCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: MlflowCallbackHandler.__init__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py
+MlflowCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: MlflowCallbackHandler.__init__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py
+MlflowCallbackHandler.__init__ -> MlflowLogger.__init__ -> import_mlflow -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: MlflowCallbackHandler.__init__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/mlflow_callback.py
+MlflowCallbackHandler.__init__ -> import_mlflow -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: MlflowCallbackHandler.__init__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/fiddler_callback.py
+FiddlerCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: FiddlerCallbackHandler.__init__
+Initialize Fiddler callback handler.
+
+Args:
+    url: Fiddler URL (e.g. https://demo.fiddler.ai).
+        Make sure to include the protocol (http/https).
+    org: Fiddler organization id
+    project: Fiddler project name to publish events to
+    model: Fiddler model name to publish events to
+    api_key: Fiddler authentication token
+Function parameters: ['self', 'url', 'org', 'project', 'model', 'api_key']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化Fiddler回调处理器，其功能包括设置URL、组织ID、项目名称、模型名称和API密钥，并通过Fiddler API进行项目、数据集和模型的配置。虽然函数涉及与远程服务器的交互（如上传数据集或添加模型），但这些操作是基于用户提供的参数和本地数据（self._df），并未直接加载外部模型或数据集。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/fiddler_callback.py
+FiddlerCallbackHandler.__init__ -> import_fiddler -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: FiddlerCallbackHandler.__init__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/infino_callback.py
+InfinoCallbackHandler.on_chat_model_start -> get_num_tokens -> import_tiktoken -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: InfinoCallbackHandler.on_chat_model_start
+Run when LLM starts running.
+Function parameters: ['self', 'serialized', 'messages', '**kwargs']
+```json
+{
+    "函数名": "on_chat_model_start",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于处理聊天模型的启动逻辑，包括检查模型类型、计算提示令牌数量以及发送日志信息。它并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也未调用任何可能触发远程数据交互的第三方库函数。因此，根据提供的分类标准，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+Calculate num tokens for OpenAI with tiktoken package.
+
+Official documentation: https://github.com/openai/openai-cookbook/blob/main
+                        /examples/How_to_count_tokens_with_tiktoken.ipynb
+Function parameters: ['string', 'openai_model_name']
+```json
+{
+    "函数名": "get_num_tokens",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅用于计算给定字符串的令牌数量，不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。它依赖于 `tiktoken` 包来编码字符串，但并未直接或间接触发任何可能导致 RCE 的外部数据加载行为。"
+}
+```
+Import tiktoken for counting tokens for OpenAI models.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/infino_callback.py
+InfinoCallbackHandler.on_llm_end -> get_num_tokens -> import_tiktoken -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: InfinoCallbackHandler.on_llm_end
+Log the latency, error, token usage, and response to Infino.
+Function parameters: ['self', 'response', '**kwargs']
+```json
+{
+    "函数名": "on_llm_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是记录LLM（大语言模型）的延迟、错误、令牌使用情况和响应，并将其发送到Infino。它不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件），也不调用任何第三方库函数进行下载操作。因此，根据LoadRCE漏洞的定义和可疑Source分类标准，此函数不具备作为LoadRCE漏洞的Source的条件。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/infino_callback.py
+InfinoCallbackHandler.__init__ -> import_infino -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: InfinoCallbackHandler.__init__
+Callback Handler that logs to Infino.
+Function parameters: ['self', 'model_id', 'model_version', 'verbose']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是一个初始化函数，主要用于设置类的属性（如model_id、model_version等），并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Import the infino client.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/uptrain_callback.py
+UpTrainCallbackHandler.on_retriever_end -> import_uptrain -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: UpTrainCallbackHandler.on_retriever_end
+Run when Retriever ends running.
+Function parameters: ['self', 'documents', 'run_id', 'parent_run_id', '**kwargs']
+```json
+{
+    "函数名": "on_retriever_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于处理检索器运行结束后的逻辑，包括数据收集和评估。它不涉及从本地或远程加载模型、数据集或配置文件，也不涉及与不可信的远程数据交互。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+Import the `uptrain` package.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/uptrain_callback.py
+UpTrainCallbackHandler.on_llm_end -> import_uptrain -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: UpTrainCallbackHandler.on_llm_end
+Log records to uptrain when an LLM ends.
+Function parameters: ['self', 'response', 'run_id', 'parent_run_id', '**kwargs']
+```json
+{
+    "函数名": "on_llm_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是记录LLM的响应结果并进行评估，不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。函数内部的操作仅依赖于传入的响应数据（`response`）和已有的模式（`self.schema`），没有调用任何可能从外部获取数据的第三方库函数。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Import the `uptrain` package.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/uptrain_callback.py
+UpTrainCallbackHandler.__init__ -> import_uptrain -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: UpTrainCallbackHandler.__init__
+Initializes the `UpTrainCallbackHandler`.
+Function parameters: ['self', 'project_name', 'key_type', 'api_key', 'model', 'log_results']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化 `UpTrainCallbackHandler`，接受参数如项目名称、密钥类型、API密钥和模型名称，但并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。虽然函数使用了 `uptrain` 库的 `Settings` 和 `APIClient`/`EvalLLM`，但这些操作是基于传入的配置参数，不涉及动态加载不可信的外部数据。因此，不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+Import the `uptrain` package.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.flush_tracker -> WandbCallbackHandler._create_session_analysis_df -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.flush_tracker
+Flush the tracker and reset the session.
+
+Args:
+    langchain_asset: The langchain asset to save.
+    reset: Whether to reset the session.
+    finish: Whether to finish the run.
+    job_type: The job type.
+    project: The project.
+    entity: The entity.
+    tags: The tags.
+    group: The group.
+    name: The name.
+    notes: The notes.
+    visualize: Whether to visualize.
+    complexity_metrics: Whether to compute complexity metrics.
+
+    Returns:
+        None
+Function parameters: ['self', 'langchain_asset', 'reset', 'finish', 'job_type', 'project', 'entity', 'tags', 'group', 'name', 'notes', 'visualize', 'complexity_metrics']
+```json
+{
+    "函数名": "flush_tracker",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是刷新跟踪器并重置会话，涉及的操作包括记录日志、保存模型数据到本地文件以及清理临时目录。虽然函数中涉及对 `langchain_asset` 的保存操作，但并未直接或间接从远程加载外部数据（如模型、数据集或配置文件）。因此，根据提供的分类标准，该函数不符合任何可疑 Source 的分类条件。"
+}
+```
+Create a dataframe with all the information from the session.
+Function parameters: ['self']
+```json
+{
+    "函数名": "_create_session_analysis_df",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是从会话记录中创建数据框，仅涉及本地数据的处理和转换，没有从远程或外部不可信源加载数据的操作。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.flush_tracker -> WandbCallbackHandler._create_session_analysis_df -> construct_html_from_prompt_and_generation -> import_wandb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.on_llm_end -> analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.on_llm_end
+Run when LLM ends running.
+Function parameters: ['self', 'response', '**kwargs']
+```json
+{
+    "函数名": "on_llm_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是在LLM运行结束时进行一些记录和更新操作，并不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。它仅处理LLM的输出结果，并更新内部状态或日志，因此不符合LoadRCE漏洞的source定义。"
+}
+```
+Analyze text using textstat and spacy.
+
+Parameters:
+    text (str): The text to analyze.
+    complexity_metrics (bool): Whether to compute complexity metrics.
+    visualize (bool): Whether to visualize the text.
+    nlp (spacy.lang): The spacy language model to use for visualization.
+    output_dir (str): The directory to save the visualization files to.
+
+Returns:
+    (dict): A dictionary containing the complexity metrics and visualization
+        files serialized in a wandb.Html element.
+Function parameters: ['text', 'complexity_metrics', 'visualize', 'nlp', 'output_dir']
+```json
+{
+    "函数名": "analyze_text",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是分析文本并计算复杂度指标或生成可视化文件，不涉及从本地或远程加载模型、数据集或配置文件。所有输入参数（如文本、输出目录）都是直接处理的，没有调用任何可能触发远程数据下载或加载外部模型的第三方库函数。因此，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.on_llm_end -> analyze_text -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.on_llm_end
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.flush_tracker -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.flush_tracker -> WandbCallbackHandler.__init__ -> import_wandb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.on_llm_end -> analyze_text -> import_wandb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.on_llm_end
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/wandb_callback.py
+WandbCallbackHandler.flush_tracker -> import_wandb -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: WandbCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py
+CometCallbackHandler.flush_tracker -> CometCallbackHandler._log_session -> CometCallbackHandler._create_session_analysis_dataframe -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: CometCallbackHandler.flush_tracker
+Flush the tracker and setup the session.
+
+Everything after this will be a new table.
+
+Args:
+    name: Name of the performed session so far so it is identifiable
+    langchain_asset: The langchain asset to save.
+    finish: Whether to finish the run.
+
+    Returns:
+        None
+Function parameters: ['self', 'langchain_asset', 'task_type', 'workspace', 'project_name', 'tags', 'name', 'visualizations', 'complexity_metrics', 'custom_metrics', 'finish', 'reset']
+```json
+{
+    "函数名": "flush_tracker",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是刷新跟踪器并设置会话，涉及的操作包括日志记录、模型导出和实验结束等。函数并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也没有调用任何可能触发远程数据交互的第三方库函数。因此，根据提供的分类标准，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+Callback Handler that logs to Comet.
+
+Parameters:
+    job_type (str): The type of comet_ml task such as "inference",
+        "testing" or "qc"
+    project_name (str): The comet_ml project name
+    tags (list): Tags to add to the task
+    task_name (str): Name of the comet_ml task
+    visualize (bool): Whether to visualize the run.
+    complexity_metrics (bool): Whether to log complexity metrics
+    stream_logs (bool): Whether to stream callback actions to Comet
+
+This handler will utilize the associated callback method and formats
+the input of each callback function with metadata regarding the state of LLM run,
+and adds the response to the list of records for both the {method}_records and
+action. It then logs the response to Comet.
+Function parameters: ['self', 'langchain_asset']
+```json
+{
+    "函数名": "_log_session",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是将本地生成的会话数据、动作记录和可视化信息记录到Comet平台，并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Callback Handler that logs to Comet.
+
+Parameters:
+    job_type (str): The type of comet_ml task such as "inference",
+        "testing" or "qc"
+    project_name (str): The comet_ml project name
+    tags (list): Tags to add to the task
+    task_name (str): Name of the comet_ml task
+    visualize (bool): Whether to visualize the run.
+    complexity_metrics (bool): Whether to log complexity metrics
+    stream_logs (bool): Whether to stream callback actions to Comet
+
+This handler will utilize the associated callback method and formats
+the input of each callback function with metadata regarding the state of LLM run,
+and adds the response to the list of records for both the {method}_records and
+action. It then logs the response to Comet.
+Function parameters: ['self', 'langchain_asset']
+```json
+{
+    "函数名": "_create_session_analysis_dataframe",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于处理和分析本地数据（如LLM运行记录），并未涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。它只是对已有的记录进行数据框操作，没有与不可信的远程数据交互或触发后续危险操作的行为。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py
+CometCallbackHandler.on_llm_end -> CometCallbackHandler._log_text_metrics -> _summarize_metrics_for_generated_outputs -> [36m(ex)[0mlangchain_community.callbacks.utils.import_pandas -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: CometCallbackHandler.on_llm_end
+Run when LLM ends running.
+Function parameters: ['self', 'response', '**kwargs']
+```json
+{
+    "函数名": "on_llm_end",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于处理LLM运行结束后的回调逻辑，包括更新元数据、记录日志和生成复杂度指标等。函数本身不涉及从本地或远程加载外部数据（如模型、数据集或配置文件），也不包含任何与远程服务器交互的逻辑。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Callback Handler that logs to Comet.
+
+Parameters:
+    job_type (str): The type of comet_ml task such as "inference",
+        "testing" or "qc"
+    project_name (str): The comet_ml project name
+    tags (list): Tags to add to the task
+    task_name (str): Name of the comet_ml task
+    visualize (bool): Whether to visualize the run.
+    complexity_metrics (bool): Whether to log complexity metrics
+    stream_logs (bool): Whether to stream callback actions to Comet
+
+This handler will utilize the associated callback method and formats
+the input of each callback function with metadata regarding the state of LLM run,
+and adds the response to the list of records for both the {method}_records and
+action. It then logs the response to Comet.
+Function parameters: ['self', 'metrics', 'step']
+```json
+{
+    "函数名": "_log_text_metrics",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是记录文本指标并将其发送到Comet平台，不涉及从本地或远程加载数据、模型或配置文件，也不涉及任何可能触发后续危险操作的数据交互。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py
+CometCallbackHandler.on_llm_end -> CometCallbackHandler._get_complexity_metrics -> _fetch_text_complexity_metrics -> [36m(ex)[0mlangchain_community.callbacks.utils.import_textstat -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: CometCallbackHandler.on_llm_end
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py
+CometCallbackHandler.flush_tracker -> CometCallbackHandler._log_session -> CometCallbackHandler._log_visualizations -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: CometCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py
+CometCallbackHandler.flush_tracker -> CometCallbackHandler._reset -> CometCallbackHandler.__init__ -> [36m(ex)[0mlangchain_community.callbacks.utils.import_spacy -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: CometCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py
+CometCallbackHandler.flush_tracker -> CometCallbackHandler._reset -> CometCallbackHandler.__init__ -> _get_experiment -> import_comet_ml -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: CometCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/comet_ml_callback.py
+CometCallbackHandler.flush_tracker -> CometCallbackHandler._reset -> CometCallbackHandler.__init__ -> import_comet_ml -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: CometCallbackHandler.flush_tracker
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/callbacks/tracers/comet.py
+CometTracer.__init__ -> CometTracer._initialize_comet_modules -> import_comet_llm_api -> [36m(ex)[0mlangchain_core.utils.guard_import -> importlib.import_module
+Analyzing function: CometTracer.__init__
+Initialize the Comet Tracer.
+Function parameters: ['self', '**kwargs']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数是Comet Tracer的初始化函数，主要用于内部数据结构的初始化和模块的初始化。它没有涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也没有与不可信的远程数据交互的行为。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+Comet Tracer.
+Function parameters: ['self']
+```json
+{
+    "函数名": "_initialize_comet_modules",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是初始化Comet模块，通过调用`import_comet_llm_api()`导入模块并赋值给内部变量。它并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等），也没有与不可信的远程数据交互的行为。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+Import comet_llm api and raise an error if it is not installed.
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/chat_loaders/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/airbyte.py
+AirbyteZendeskSupportLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+Analyzing function: AirbyteZendeskSupportLoader.__init__
+Initializes the loader.
+
+Args:
+    config: The config to pass to the source connector.
+    stream_name: The name of the stream to load.
+    record_handler: A function that takes in a record and an optional id and
+        returns a Document. If None, the record will be used as the document.
+        Defaults to None.
+    state: The state to pass to the source connector. Defaults to None.
+Function parameters: ['self', 'config', 'stream_name', 'record_handler', 'state']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化加载器，并通过 `guard_import` 导入一个名为 `source_zendesk_support` 的模块。虽然它涉及配置 (`config`) 和流名称 (`stream_name`)，但并未直接或间接从本地或远程加载模型、数据集或其他可能触发反序列化等危险操作的数据。因此，根据提供的分类标准，它不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/airbyte.py
+AirbyteSalesforceLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+Analyzing function: AirbyteSalesforceLoader.__init__
+Initializes the loader.
+
+Args:
+    config: The config to pass to the source connector.
+    stream_name: The name of the stream to load.
+    record_handler: A function that takes in a record and an optional id and
+        returns a Document. If None, the record will be used as the document.
+        Defaults to None.
+    state: The state to pass to the source connector. Defaults to None.
+Function parameters: ['self', 'config', 'stream_name', 'record_handler', 'state']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化加载器，并传递配置、流名称等信息给源连接器。虽然它可能涉及从远程数据源（如Salesforce）获取数据，但函数本身并未直接加载模型、数据集或配置文件，也未涉及远程模板渲染或动态下载行为。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/airbyte.py
+AirbyteTypeformLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+Analyzing function: AirbyteTypeformLoader.__init__
+Initializes the loader.
+
+Args:
+    config: The config to pass to the source connector.
+    stream_name: The name of the stream to load.
+    record_handler: A function that takes in a record and an optional id and
+        returns a Document. If None, the record will be used as the document.
+        Defaults to None.
+    state: The state to pass to the source connector. Defaults to None.
+Function parameters: ['self', 'config', 'stream_name', 'record_handler', 'state']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化加载器，并通过配置和流名称传递给源连接器。虽然它使用了外部模块（如`source_typeform`），但并未直接涉及从本地或远程加载模型、数据集或配置文件的行为。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/airbyte.py
+AirbyteHubspotLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+Analyzing function: AirbyteHubspotLoader.__init__
+Initializes the loader.
+
+Args:
+    config: The config to pass to the source connector.
+    stream_name: The name of the stream to load.
+    record_handler: A function that takes in a record and an optional id and
+        returns a Document. If None, the record will be used as the document.
+        Defaults to None.
+    state: The state to pass to the source connector. Defaults to None.
+Function parameters: ['self', 'config', 'stream_name', 'record_handler', 'state']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过 `config` 参数传递配置信息给 `source_connector`，并使用了 `guard_import` 动态加载 `source_hubspot` 模块。如果 `config` 包含不可信的远程数据（如远程模型、数据集或配置文件），或者 `source_hubspot` 模块内部涉及远程数据交互（如从 HubSpot API 获取数据），则可能触发后续危险操作（如反序列化或动态加载）。根据防御性设计原则，应视为潜在 Source。"
+}
+```
+def libs.community.langchain_community.document_loaders.airbyte.AirbyteHubspotLoader.__init__(self: TaintSource[UserControlled], config: TaintSource[UserControlled], stream_name: TaintSource[UserControlled], record_handler: TaintSource[UserControlled], state: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/airbyte.py
+AirbyteShopifyLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+Analyzing function: AirbyteShopifyLoader.__init__
+Initializes the loader.
+
+Args:
+    config: The config to pass to the source connector.
+    stream_name: The name of the stream to load.
+    record_handler: A function that takes in a record and an optional id and
+        returns a Document. If None, the record will be used as the document.
+        Defaults to None.
+    state: The state to pass to the source connector. Defaults to None.
+Function parameters: ['self', 'config', 'stream_name', 'record_handler', 'state']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化加载器，其参数包括配置、流名称、记录处理函数和状态。虽然它通过`guard_import`动态导入了一个模块（`source_shopify`），但并未直接涉及从本地或远程加载模型、数据集或配置文件的行为。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/airbyte.py
+AirbyteStripeLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+Analyzing function: AirbyteStripeLoader.__init__
+Initializes the loader.
+
+Args:
+    config: The config to pass to the source connector.
+    stream_name: The name of the stream to load.
+    record_handler: A function that takes in a record and an optional id and
+        returns a Document. If None, the record will be used as the document.
+        Defaults to None.
+    state: The state to pass to the source connector. Defaults to None.
+Function parameters: ['self', 'config', 'stream_name', 'record_handler', 'state']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于初始化加载器，并通过 `source_class` 和 `config` 参数配置数据源。虽然它涉及外部数据源的配置，但并未直接加载模型、数据集或远程模板，也未明确涉及从不可信的远程服务器获取数据。因此，根据提供的分类标准，它不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/airbyte.py
+AirbyteGongLoader.__init__ -> [36m(ex)[0mlangchain_core.utils.utils.guard_import -> importlib.import_module
+Analyzing function: AirbyteGongLoader.__init__
+Initializes the loader.
+
+Args:
+    config: The config to pass to the source connector.
+    stream_name: The name of the stream to load.
+    record_handler: A function that takes in a record and an optional id and
+        returns a Document. If None, the record will be used as the document.
+        Defaults to None.
+    state: The state to pass to the source connector. Defaults to None.
+Function parameters: ['self', 'config', 'stream_name', 'record_handler', 'state']
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是初始化加载器，并通过配置和流名称来设置源连接器。虽然它可能涉及从远程源（如数据库或API）获取数据，但函数本身并未直接加载外部模型、数据集或配置文件，也没有明确调用第三方库函数从Hub下载数据。因此，根据提供的分类标准，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/blob_loaders/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/document_loaders/parsers/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/embeddings/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/embeddings/fastembed.py
+FastEmbedEmbeddings.validate_environment -> importlib.import_module
+Analyzing function: FastEmbedEmbeddings.validate_environment
+Validate that FastEmbed has been installed.
+Function parameters: ['cls', 'values']
+```json
+{
+    "函数名": "validate_environment",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是验证FastEmbed是否已安装，并检查其版本是否符合要求。虽然函数中涉及从本地或远程加载模型（通过`fastembed.TextEmbedding`），但并未直接处理外部数据加载（如从Hub下载模型或数据集）。此外，函数的行为是基于传入的参数（如`model_name`、`cache_dir`等），但这些参数并未直接暴露给不可信的远程数据交互。因此，根据提供的分类标准，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/community/langchain_community/chat_models/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/langchain/langchain/retrievers/document_compressors/__init__.py
+__getattr__ -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/langchain/langchain/_api/module_import.py
+import_by_name -> importlib.import_module
+Analyzing function: import_by_name
+Import stores from langchain_community.
+Function parameters: ['name']
+```json
+{
+    "函数名": "import_by_name",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是通过模块名称动态导入模块，并未涉及从本地或远程加载模型、数据集或配置文件。它只是根据给定的模块名称进行导入操作，且对导入的模块进行了严格的包名检查（ALLOWED_TOP_LEVEL_PKGS）。因此，该函数不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/_import_utils.py
+import_attr -> importlib.import_module
+Analyzing function: import_attr
+Import an attribute from a module located in a package.
+
+This utility function is used in custom __getattr__ methods within __init__.py
+files to dynamically import attributes.
+
+Args:
+    attr_name: The name of the attribute to import.
+    module_name: The name of the module to import from. If None, the attribute
+        is imported from the package itself.
+    package: The name of the package where the module is located.
+Function parameters: ['attr_name', 'module_name', 'package']
+```json
+{
+    "函数名": "import_attr",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是动态导入模块中的属性，不涉及从本地或远程加载模型、数据集或其他外部数据。它仅用于模块内部的属性导入，没有与外部数据交互的行为，因此不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/tools/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/runnables/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/documents/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/messages/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/output_parsers/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/indexing/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/vectorstores/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/utils/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/utils/utils.py
+guard_import -> importlib.import_module
+Analyzing function: guard_import
+Dynamically import a module.
+
+Raise an exception if the module is not installed.
+
+Args:
+    module_name (str): The name of the module to import.
+    pip_name (str, optional): The name of the module to install with pip.
+        Defaults to None.
+    package (str, optional): The package to import the module from.
+        Defaults to None.
+
+Returns:
+    Any: The imported module.
+
+Raises:
+    ImportError: If the module is not installed.
+Function parameters: ['module_name', 'pip_name', 'package']
+```json
+{
+    "函数名": "guard_import",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是动态导入一个Python模块，并在模块未安装时抛出异常。它不涉及从本地或远程加载外部数据（如模型、数据集或配置文件），也不涉及与远程服务器交互或处理不可信数据。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/_api/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/load/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/load/load.py
+Reviver.__call__ -> importlib.import_module
+Analyzing function: Reviver.__call__
+Revive the value.
+Function parameters: ['self', 'value']
+```json
+{
+    "函数名": "__call__",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于处理字典类型的输入，并根据输入的内容执行不同的逻辑。它没有直接涉及从本地或远程加载模型、数据集或配置文件的行为，也没有调用任何第三方库函数进行远程数据交互。虽然函数内部使用了 `importlib.import_module` 动态导入模块，但这仅限于根据输入中的命名空间和名称加载已存在的模块，并不涉及不可信的远程数据加载或反序列化操作。因此，不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/prompts/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/callbacks/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/outputs/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/document_loaders/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/example_selectors/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/embeddings/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/language_models/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/core/langchain_core/tracers/__init__.py
+__getattr__ -> [36m(ex)[0mlangchain_core._import_utils.import_attr -> importlib.import_module
+Analyzing function: __getattr__
+--------------------------------------------------------------
+langchain/libs/cli/langchain_cli/dev_scripts.py
+create_demo_server_configurable -> create_demo_server -> __import__
+Analyzing function: create_demo_server_configurable
+Creates a demo server for the current template.
+Function parameters: ['config_keys', 'playground_type']
+```json
+{
+    "函数名": "create_demo_server",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建一个演示服务器，并从本地文件（pyproject.toml）中读取配置信息。虽然它涉及加载模块和属性，但这些操作是基于本地配置文件，并未直接涉及从远程或不可信源加载数据或模型。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/cli/langchain_cli/dev_scripts.py
+create_demo_server_chat -> create_demo_server -> __import__
+Analyzing function: create_demo_server_chat
+--------------------------------------------------------------
+langchain/libs/cli/langchain_cli/namespaces/app.py
+new -> add -> subprocess.run
+Analyzing function: new
+Create a new LangServe application.
+Function parameters: ['name', 'package', 'pip', 'noninteractive']
+```json
+{
+    "函数名": "new",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建一个新的LangServe应用程序，包括创建文件夹、复制模板文件、修改文件内容等操作。虽然它支持通过`package`参数添加包，但这些包是通过本地路径或Git仓库指定的，并未涉及从远程模型仓库或服务器加载数据。因此，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+Adds the specified template to the current LangServe app.
+
+e.g.:
+langchain app add extraction-openai-functions
+langchain app add git+ssh://git@github.com/efriis/simple-pirate.git
+Function parameters: ['dependencies', 'api_path', 'project_dir', 'repo', 'branch', 'pip']
+```json
+{
+    "函数名": "add",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数支持从远程Git仓库（如GitHub）下载模板或依赖项，并通过`update_repo`函数获取远程数据。虽然它不直接加载模型或数据集，但下载的模板可能包含恶意代码或影响后续行为的数据，从而触发潜在的危险操作（如反序列化）。根据防御性设计原则，涉及不可信远程数据交互的函数应视为潜在Source。此外，该函数还支持通过`pip install`安装依赖项，进一步增加了潜在的安全风险。"
+}
+```
+def libs.cli.langchain_cli.namespaces.app.add(dependencies: TaintSource[UserControlled], api_path: TaintSource[UserControlled], project_dir: TaintSource[UserControlled], repo: TaintSource[UserControlled], branch: TaintSource[UserControlled], pip: TaintSource[UserControlled]): ...
+--------------------------------------------------------------
+langchain/libs/cli/langchain_cli/namespaces/template.py
+new -> subprocess.run
+Analyzing function: new
+Creates a new template package.
+Function parameters: ['name', 'with_poetry']
+```json
+{
+    "函数名": "new",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建一个新的模板包，涉及本地文件操作（如复制文件夹、读写文件等），并未涉及从远程或本地加载外部数据（如模型、数据集、配置文件等）。函数的行为完全基于本地输入和操作，不满足LoadRCE漏洞的source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/cli/langchain_cli/namespaces/integration.py
+create_doc -> new -> subprocess.run
+Analyzing function: create_doc
+Creates a new integration doc.
+Function parameters: ['name', 'name_class', 'component_type', 'destination_dir']
+```json
+{
+    "函数名": "create_doc",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建一个新的集成文档，其操作不涉及从本地或远程加载外部数据（如模型、数据集或配置文件）。它仅根据用户提供的参数生成文档，并未调用任何可能触发远程数据下载或加载的第三方库函数。因此，不符合LoadRCE漏洞的source定义。"
+}
+```
+Creates a new integration package.
+Function parameters: ['name', 'name_class', 'src', 'dst']
+```json
+{
+    "函数名": "new",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是创建一个新的集成包，涉及的操作包括复制模板文件、替换占位符和运行子进程安装依赖。它不涉及从本地或远程加载模型、数据集或其他外部数据，也没有调用任何可能触发远程数据交互的第三方库函数。因此，它不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/cli/langchain_cli/namespaces/migrate/generate/generic.py
+generate_simplified_migrations -> generate_top_level_imports -> importlib.import_module
+Analyzing function: generate_simplified_migrations
+Get all the raw migrations, then simplify them if possible.
+Function parameters: ['from_package', 'to_package', 'filter_by_all']
+```json
+{
+    "函数名": "generate_simplified_migrations",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是生成和简化迁移数据，主要操作是对输入的包名进行处理，并未涉及从本地或远程加载外部数据（如模型、数据集、配置文件等）。函数内部调用的 `generate_raw_migrations` 和 `generate_top_level_imports` 也未在提供的代码中显示与外部数据交互的行为。因此，根据定义和分类标准，此函数不符合 LoadRCE 漏洞的 Source 条件。"
+}
+```
+This code will look at all the top level modules in langchain_community.
+
+It'll attempt to import everything from each __init__ file
+
+for example,
+
+langchain_community/
+    chat_models/
+        __init__.py # <-- import everything from here
+    llm/
+        __init__.py # <-- import everything from here
+
+
+It'll collect all the imports, import the classes / functions it can find
+there. It'll return a list of 2-tuples
+
+Each tuple will contain the fully qualified path of the class / function to where
+its logic is defined
+(e.g., langchain_community.chat_models.xyz_implementation.ver2.XYZ)
+and the second tuple will contain the path
+to importing it from the top level namespaces
+(e.g., langchain_community.chat_models.XYZ)
+Function parameters: ['pkg']
+```json
+{
+    "函数名": "generate_top_level_imports",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是通过动态导入模块来收集模块中的类和函数信息，并不涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。它仅处理Python模块的导入和反射操作，没有与不可信的远程数据交互的行为。因此，不符合LoadRCE漏洞的Source定义。"
+}
+```
+--------------------------------------------------------------
+langchain/libs/cli/langchain_cli/namespaces/migrate/generate/generic.py
+generate_simplified_migrations -> generate_raw_migrations -> importlib.import_module
+Analyzing function: generate_simplified_migrations
+--------------------------------------------------------------
+langchain/libs/cli/langchain_cli/namespaces/migrate/generate/partner.py
+get_migrations_for_partner_package -> importlib.import_module
+Analyzing function: get_migrations_for_partner_package
+Generate migrations from community package to partner package.
+
+This code works
+
+Args:
+    pkg_name (str): The name of the partner package.
+
+Returns:
+    List of 2-tuples containing old and new import paths.
+Function parameters: ['pkg_name']
+```json
+{
+    "函数名": "get_migrations_for_partner_package",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据输入的包名生成从社区包到合作伙伴包的迁移路径。它通过导入模块和查找子类来完成这一任务，但并未涉及从本地或远程加载外部数据（如模型权重、数据集或配置文件）。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```
+内容已成功插入到 ./sources_sinks.pysa 第 214 行后。
+

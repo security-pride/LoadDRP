@@ -1,0 +1,7 @@
+File Path,Taint Chain Step
+dataset/Kronos/finetune/dataset.py,QlibDataset.__init__ -> pickle.load
+dataset/Kronos/finetune/qlib_test.py,main -> pickle.load
+
+There are 2 taint file out of 17 files in total
+Taint Chain Found in 11.76% of Files.
+Run-time: 0.4120 s

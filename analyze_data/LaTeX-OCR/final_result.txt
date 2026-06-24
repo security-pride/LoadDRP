@@ -1,0 +1,5 @@
+---pix2tex.dataset.arxiv.parse_arxiv -> pix2tex.dataset.arxiv.read_paper -> pix2tex.dataset.arxiv.read_tex_files -> subprocess.run
+---pix2tex.cli.LatexOCR.__init__ -> torch.load
+---pix2tex.train.train -> torch.load
+---pix2tex.train.train -> pix2tex.dataset.dataset.Im2LatexDataset.load -> pickle.load
+---pix2tex.dataset.dataset.Im2LatexDataset.load -> pickle.load

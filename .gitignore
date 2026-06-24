@@ -1,0 +1,14 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local analysis outputs
+rce_data_result/
+.pyre_configuration
+.pyre/
+Load4Shell_dataset.zip

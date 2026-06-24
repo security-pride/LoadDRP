@@ -1,0 +1,21 @@
+{
+  "cve": "Patch#29628",
+  "records": [
+    {
+      "type": "T04: Loading External Configuration Files",
+      "loaded_file_type": "config",
+      "repository": "huggingface/transformers",
+      "version": "v4.38.1",
+      "source": {
+        "func": "load_tool",
+        "param": "task_or_repo_id"
+      },
+      "sink": {
+        "func": "importlib.import_module"
+      },
+      "location": [
+        "transformers-4.38.1/transformers-4.38.1/src/transformers/tools/base.py"
+      ]
+    }
+  ]
+}

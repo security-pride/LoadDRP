@@ -1,0 +1,2 @@
+---openmind_hub.plugins.openmind.repocard.RepoCard.from_template -> jinja2.Template.render
+---openmind.cli.run.Run._run_cmd_without_docker -> openmind.cli.run.Run._init_pipeline -> openmind.archived.pipelines.interface.pipeline -> openmind.archived.pipelines.builder.build_pipeline -> openmind.archived.pipelines.builder._load_pipeline_class -> importlib.import_module

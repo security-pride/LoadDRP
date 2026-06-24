@@ -1,0 +1,9 @@
+
+File Path: dataset/deepface/deepface/models/spoofing/FasNet.py
+---Fasnet.__init__ -> torch.load
+
+File Path: dataset/deepface/deepface/modules/recognition.py
+---find -> pickle.load
+There are 2 taint file out of 73 files in total
+Taint Chain Found in 2.74% of Files.
+run-time : 0.7865 s

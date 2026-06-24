@@ -1,0 +1,118 @@
+dataset/LaTeX-OCR/pix2tex/train_resizer.pyFunction: main
+Docstring:
+Train a image resizer model.
+
+Args:
+    args (Munch): Object with properties `data`, `batchsize`, `max_dimensions`, 
+    `valdata`, `channels`, `device`, `resume`, `lr`, `num_epochs`, `valbatches`, `sample_freq`, `out`
+
+Response:
+```json
+{
+    "函数名": "main",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于训练图像调整模型，其输入参数 `args` 包含的数据路径（`args.data` 和 `args.valdata`）虽然可能来自本地或远程，但函数本身并未直接涉及从远程加载模型或数据的行为。函数中的 `torch.load(args.resume)` 是从本地加载预训练模型的权重，属于 `local_path` 类别，但未涉及远程数据交互或动态加载配置。因此，根据提供的分类标准，该函数不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+dataset/LaTeX-OCR/pix2tex/cli.pyFunction: main
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "main",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于处理用户输入和文件路径，并通过 `LatexOCR` 类进行预测。虽然它涉及文件路径的处理（通过 `check_file_path`），但并未直接加载外部模型或数据集，也未从远程仓库或API获取数据。因此，不符合可疑 Source 分类标准中的任何一类。"
+}
+```
+dataset/LaTeX-OCR/pix2tex/cli.pyFunction: LatexOCR.__init__
+Docstring:
+Initialize a LatexOCR model
+
+Args:
+    arguments (Union[Namespace, Munch], optional): Special model parameters. Defaults to None.
+
+Response:
+```json
+{
+    "函数名": "__init__",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数从本地路径加载配置文件（`arguments.config`）和模型权重（`self.args.checkpoint`），并可能触发下载操作（`download_checkpoints()`）。此外，它还加载了预训练的分词器（`self.tokenizer`）。根据可疑 Source 分类标准，这些行为涉及本地路径和可能的远程下载，符合 **local_path** 和 **remote_model** 的定义。因此，该函数可能作为 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/LaTeX-OCR/pix2tex/train.pyFunction: train
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "train",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数涉及从本地路径加载模型权重（`torch.load(args.load_chkpt, map_location=device)`），并且可能通过配置文件（`yaml.dump(dict(args), open(os.path.join(out_path, 'config.yaml'), 'w+'))`）影响后续行为。根据可疑 Source 分类标准中的 'local_path' 和 'hub_config_dependent'，此函数可能作为 LoadRCE 漏洞的 Source。"
+}
+```
+dataset/LaTeX-OCR/pix2tex/dataset/arxiv.pyFunction: parse_arxiv
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "parse_arxiv",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过调用 `download_paper` 从 arXiv 下载论文，涉及远程数据交互（`remote_data`）。虽然函数本身不直接加载模型或数据集，但下载的论文内容可能影响后续行为（如解析数学公式），因此根据防御性设计原则，应视为潜在 Source。"
+}
+```
+dataset/LaTeX-OCR/pix2tex/dataset/dataset.pyFunction: Im2LatexDataset.load
+Docstring:
+returns a pickled version of a dataset
+
+Args:
+    filename (str): Path to dataset
+
+Response:
+```json
+{
+    "函数名": "load",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地路径参数并尝试加载pickle文件。根据可疑Source分类标准中的local_path，加载本地路径的数据可能触发反序列化漏洞（RCE），尤其是当数据来源不可信时。此外，pickle.load函数在加载不受信任的数据时存在安全风险，可能导致远程代码执行。"
+}
+```
+dataset/LaTeX-OCR/pix2tex/dataset/preprocessing/preprocess_formulas.pyFunction: main
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "main",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要功能是处理输入文件并生成输出文件，涉及的操作包括文件复制、正则表达式替换和调用外部命令（通过subprocess.call）。虽然函数使用了外部输入文件（input_file），但并未直接加载模型或数据集，也未从远程服务器获取数据。函数的操作集中在本地文件处理和简单的文本处理，不涉及远程数据交互或模型加载行为。因此，根据提供的分类标准，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/LaTeX-OCR/pix2tex/api/run.pyFunction: start_frontend
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "start_frontend",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的功能是通过调用 `subprocess.call` 来启动一个 Streamlit 前端应用，其参数是一个固定的脚本文件 `streamlit.py` 和一个可选的路径参数 `path`。该函数并未涉及从本地或远程加载模型、数据集、配置文件或其他外部数据的行为，也没有直接或间接触发任何可能导致 RCE 的操作。因此，根据提供的分类标准，它不符合 LoadRCE 漏洞的 Source 定义。"
+}
+```
+dataset/LaTeX-OCR/pix2tex/api/run.pyFunction: start_api
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "start_api",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是启动一个Uvicorn服务器，运行指定的应用程序。虽然它接受一个路径参数（path），但该路径仅用于设置工作目录（cwd），并未涉及加载外部数据（如模型、数据集或配置文件）。因此，它不符合LoadRCE漏洞的source定义。"
+}
+```

@@ -1,0 +1,6 @@
+Total analysis time: 801.74 seconds
+LLM Calls           : 113
+Prompt Tokens       : 176183
+Completion Tokens   : 12451
+Total Tokens        : 188634
+Estimated Cost (¥)  : 0.4520

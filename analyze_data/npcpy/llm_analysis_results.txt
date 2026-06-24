@@ -1,0 +1,313 @@
+dataset/npcpy/npcpy/npc_compiler.pyFunction: Jinx.execute
+Docstring:
+Jinx represents a workflow template with Jinja-rendered steps.
+
+Loads YAML definition containing:
+- jinx_name: identifier
+- inputs: list of input parameters
+- description: what the jinx does
+- npc: optional NPC to execute with
+- steps: list of step definitions with code. This section can now be a Jinja template itself.
+- file_context: optional list of file patterns to include as context
+
+Execution:
+- Renders Jinja templates in step code with input values
+- Executes resulting Python code
+- Returns context with outputs
+
+Response:
+```json
+{
+    "函数名": "execute",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数涉及对Jinja模板的渲染和执行，虽然文档中没有明确提到从远程加载数据，但根据防御性设计原则，Jinja模板可能包含用户提供的远程输入或动态生成的内容。此外，函数中的步骤代码（steps）可能包含Python代码的执行，如果这些代码来自不可信的来源（如远程模板或用户输入），可能导致RCE漏洞。因此，应视为潜在的Source。"
+}
+```
+dataset/npcpy/npcpy/npc_compiler.pyFunction: NPC.get_code_response
+Docstring:
+Generate and optionally execute code responses
+
+Response:
+```json
+{
+    "函数名": "get_code_response",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数通过调用 `exec` 执行生成的代码，而生成的代码来源于用户输入的 `prompt` 或远程模型（如通过 `get_llm_response` 获取）。如果用户能够控制输入或远程模型返回恶意代码，则可能导致RCE漏洞。此外，即使不直接加载模型或数据集，远程数据交互可能影响后续行为（如代码执行），因此根据防御性设计原则，应视为潜在Source。"
+}
+```
+dataset/npcpy/npcpy/llm_funcs.pyFunction: gen_image
+Docstring:
+This function generates an image using the specified provider and model.
+Args:
+    prompt (str): The prompt for generating the image.
+Keyword Args:
+    model (str): The model to use for generating the image.
+    provider (str): The provider to use for generating the image.
+    filename (str): The filename to save the image to.
+    npc (Any): The NPC object.
+    api_key (str): The API key for the image generation service.
+Returns:
+    str: The filename of the saved image.
+
+Response:
+```json
+{
+    "函数名": "gen_image",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数主要用于生成图像，并通过指定的提供者和模型来完成这一任务。虽然它可能涉及远程API调用（如通过`api_key`和`provider`），但函数本身并不直接加载外部模型或数据集，也不涉及从本地路径或远程仓库加载数据的行为。因此，根据提供的分类标准，它不符合任何可疑Source的定义。"
+}
+```
+dataset/npcpy/npcpy/serve.pyFunction: inpaint_gemini
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "inpaint_gemini",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据输入的图像、掩码和提示生成修复后的图像。它没有涉及从本地路径或远程加载外部数据（如模型权重、数据集或配置文件），也没有调用任何可能从远程Hub下载数据的第三方库函数。函数的输入参数（image、mask、prompt、model）都是直接传递给内部函数generate_image，没有直接处理不可信的远程数据交互。因此，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/npcpy/npcpy/ml_funcs.pyFunction: cross_validate
+Docstring:
+Cross-validate model.
+
+Args:
+    X: Features
+    y: Targets
+    model: Model name or instance
+    cv: Number of folds
+    metrics: Metrics to compute
+    parallel: Parallelize folds
+    **kwargs: Model hyperparameters
+
+Returns:
+    Dict with CV scores
+
+Response:
+```json
+{
+    "函数名": "cross_validate",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是对模型进行交叉验证，接受输入特征（X）、目标（y）和模型实例或名称（model）。虽然它可以通过字符串名称加载模型实例（通过`_get_model_instance`函数），但函数的文档和实现并未表明它会直接加载外部数据（如本地文件或远程模型/数据集）。此外，没有证据表明它涉及远程数据交互或配置文件加载。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/npcpy/npcpy/ml_funcs.pyFunction: _get_model_instance
+Docstring:
+Get model instance from name
+
+Response:
+```json
+{
+    "函数名": "_get_model_instance",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数仅根据输入的模型名称返回对应的模型实例，并未涉及从本地路径或远程加载外部数据（如模型权重、数据集等）。函数的行为完全依赖于传入的 `model_name` 和 `kwargs`，不涉及任何数据下载或加载操作。因此，不符合可疑 Source 分类标准中的任何一条。"
+}
+```
+dataset/npcpy/npcpy/ml_funcs.pyFunction: _import_model_class
+Docstring:
+Dynamically import a model class from path
+
+Response:
+```json
+{
+    "函数名": "_import_model_class",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个模型路径（model_path）作为输入，并动态导入模块和类。虽然它本身不直接加载模型权重或数据，但它支持从本地或远程路径动态加载代码模块。如果用户提供的路径指向不可信的远程代码（如通过模型Hub或其他来源），可能会导致动态加载恶意代码，从而引发RCE漏洞。根据防御性设计原则，这种动态导入行为应被视为潜在Source。"
+}
+```
+dataset/npcpy/npcpy/ml_funcs.pyFunction: fit_model
+Docstring:
+Fit ML model(s) to data.
+
+Similar interface to get_llm_response but for model fitting.
+
+Args:
+    X: Training features
+    y: Training targets (optional for unsupervised)
+    model: Model name, class, or instance
+    n_samples: Number of models to fit (with different random seeds)
+    matrix: Dict of param -> list for grid search
+    parallel: Whether to parallelize fitting
+    **kwargs: Model hyperparameters
+
+Returns:
+    Dict with:
+        - 'model': Fitted model(s)
+        - 'models': List of all fitted models (if multiple)
+        - 'scores': Training scores if available
+
+Response:
+```json
+{
+    "函数名": "fit_model",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是拟合机器学习模型到数据，其输入参数包括训练特征、目标值、模型名称或实例等，但并未涉及从本地路径或远程获取外部数据的操作。函数内部也没有调用任何第三方库函数从Hub下载模型或数据集，或者从远程网页获取信息。因此，根据提供的分类标准，该函数不符合任何可疑Source的定义。"
+}
+```
+dataset/npcpy/npcpy/ml_funcs.pyFunction: deserialize_model
+Docstring:
+Deserialize model from bytes or file path
+
+Response:
+```json
+{
+    "函数名": "deserialize_model",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受本地文件路径或字节数据，并通过`pickle.loads`反序列化数据。`pickle`模块的反序列化操作可能导致RCE（远程代码执行），尤其是当数据来源不可信时。根据分类标准，此函数符合**local_path**类型，因为它加载本地路径的数据并可能触发危险操作（反序列化）。即使不涉及远程数据交互，用户可能先下载不可信数据后再调用此函数加载，因此应视为潜在Source。"
+}
+```
+dataset/npcpy/npcpy/gen/image_gen.pyFunction: edit_image
+Docstring:
+Convenience function to edit an existing image.
+
+Args:
+    prompt (str): The editing instructions.
+    image_path (str): Path to the image to edit.
+    provider (str): The provider to use for editing.
+    model (str): The model to use.
+    height (int): The height of the output image.
+    width (int): The width of the output image.
+    save_path (str): Path to save the edited image.
+    api_key (str): API key for the provider.
+    
+Returns:
+    PIL.Image: The edited image.
+
+Response:
+```json
+{
+    "函数名": "edit_image",
+    "是不是LoadRCE的Source": "No",
+    "原因": "该函数的主要功能是根据输入的提示和本地图像路径生成编辑后的图像。虽然它接受本地路径（image_path），但并未涉及从远程模型仓库或服务器加载模型权重、数据集或配置文件的行为。此外，函数内部调用的generate_image函数也未显示有远程数据交互的迹象。因此，根据提供的分类标准，该函数不符合LoadRCE漏洞的Source定义。"
+}
+```
+dataset/npcpy/npcpy/gen/image_gen.pyFunction: generate_image
+Docstring:
+Unified function to generate or edit images using various providers.
+
+Args:
+    prompt (str): The prompt for generating/editing the image.
+    model (str): The model to use.
+    provider (str): The provider to use ('openai', 'diffusers', 'gemini').
+    height (int): The height of the output image.
+    width (int): The width of the output image.
+    n_images (int): Number of images to generate.
+    api_key (str): API key for the provider.
+    api_url (str): API URL for the provider.
+    attachments (list): List of images for editing. Can be file paths, bytes, or PIL Images.
+    save_path (str): Path to save the generated image.
+    custom_model_path (str): Path to a locally fine-tuned Diffusers model. <--- NEW
+    
+Returns:
+    List[PIL.Image.Image]: A list of generated PIL Image objects.
+
+Response:
+```json
+{
+    "函数名": "generate_image",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受 `custom_model_path` 参数，允许用户指定本地路径加载自定义的 Diffusers 模型。根据可疑 Source 分类标准中的 `local_path`，加载本地路径的数据可能涉及不可信数据，因此应视为潜在 Source。此外，函数还通过 `urlopen` 从远程 URL 获取数据（如生成的图像），这也可能引入不可信数据。"
+}
+```
+dataset/npcpy/npcpy/gen/world_gen.pyFunction: world_rollout
+Docstring:
+Roll out multiple steps given a sequence of actions.
+
+Args:
+    initial_frames: Starting frame(s)
+    actions: List of actions to execute in sequence
+    model_path: Path to local model checkpoint
+    model_type: One of "diamond", "gamengen", "dreamer"
+    device: "cuda" or "cpu"
+
+Returns:
+    Dict with:
+        - "frames": All predicted frames including initial
+        - "latents": Latent states at each step (if available)
+
+Response:
+```json
+{
+    "函数名": "world_rollout",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地模型路径参数 `model_path`，并可能通过 `world_step` 函数加载本地模型权重或数据。根据可疑 Source 分类标准中的 **local_path**，如果用户提供的 `model_path` 指向不可信的外部数据（如恶意构造的模型文件），则可能导致 RCE 漏洞。因此，该函数应被视为潜在的 LoadRCE Source。"
+}
+```
+dataset/npcpy/npcpy/gen/world_gen.pyFunction: diamond_step
+Docstring:
+High-level API: predict next frame(s) using DIAMOND.
+
+Automatically handles setup, checkpoint loading, and caching.
+
+Args:
+    frames: List of recent frames (at least 1, ideally 4). 64x64 uint8 RGB.
+    action: Atari action index (0-17)
+    game: One of Asterix, Boxing, Breakout, Pong, Seaquest, SpaceInvaders
+    num_steps: Number of frames to predict
+    device: "cuda" or "cpu"
+    auto_setup: If True, automatically clone repo and download checkpoints
+
+Returns:
+    Dict with "frames" (list of predicted np arrays) and "metadata"
+
+Example:
+    >>> from npcpy.gen.world_gen import diamond_step
+    >>> import numpy as np
+    >>> frame = np.random.randint(0, 255, (64, 64, 3), dtype=np.uint8)
+    >>> result = diamond_step([frame], action=1, game="Breakout")
+    >>> next_frame = result["frames"][0]
+
+Response:
+```json
+{
+    "函数名": "diamond_step",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数在`auto_setup`为True时，会自动下载并加载检查点（checkpoint），这涉及到从远程仓库获取数据。具体来说，`setup_diamond(games=[game])`可能会从远程仓库下载模型或数据，而`get_diamond_checkpoint(game)`则加载这些数据。根据可疑Source分类标准中的`remote_model`和`hub_config_dependent`，这种从远程加载模型或数据的行为可能触发后续危险操作（如反序列化），因此应视为潜在的LoadRCE漏洞的Source。"
+}
+```
+dataset/npcpy/npcpy/gen/world_gen.pyFunction: load_world_model
+Docstring:
+Pre-load a world model for faster repeated inference.
+
+Args:
+    model_path: Path to checkpoint
+    model_type: "diamond", "gamengen", or "dreamer"
+    device: "cuda" or "cpu"
+
+Returns:
+    Loaded model object (type depends on model_type)
+
+Response:
+```json
+{
+    "函数名": "load_world_model",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地路径 `model_path` 作为输入，并尝试加载模型权重或数据。根据可疑 Source 分类标准中的 `local_path`，函数涉及从本地路径加载数据，可能触发后续危险操作（如反序列化）。即使当前实现仅支持部分模型类型（如 'diamond'），但用户可能通过其他方式下载不可信数据后再调用此函数加载，因此应视为潜在 Source。"
+}
+```
+dataset/npcpy/npcpy/ft/diff.pyFunction: train_diffusion
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "train_diffusion",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受 `resume_from` 参数，该参数是一个本地路径，用于加载预训练的模型权重。根据可疑 Source 分类标准中的 `local_path` 类型，函数通过 `torch.load` 加载本地路径的文件（如 `.pt` 或 `.pth`），可能导致反序列化漏洞（RCE）。此外，如果用户从不可信的远程源下载文件后再调用此函数加载，也可能引入风险。"
+}
+```
+dataset/npcpy/npcpy/ft/diff.pyFunction: generate_image
+Docstring:
+无
+
+Response:
+```json
+{
+    "函数名": "generate_image",
+    "是不是LoadRCE的Source": "Yes",
+    "原因": "该函数接受一个本地路径参数 `model_path`，并通过 `torch.load` 加载模型权重文件。根据可疑 Source 分类标准中的 `local_path` 类型，即使加载的是本地路径的数据，也可能涉及不可信的数据来源（如用户下载的恶意模型文件），因此应视为潜在的 LoadRCE 漏洞 Source。此外，`torch.load` 的 `weights_only=False` 参数允许反序列化任意代码，进一步增加了风险。"
+}
+```

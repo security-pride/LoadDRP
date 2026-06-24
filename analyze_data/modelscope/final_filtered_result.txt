@@ -1,0 +1,52 @@
+---hub.file_download.dataset_file_download -> hub.file_download._repo_file_download -> hub.file_download.create_temporary_directory_and_cache -> hub.utils.caching.ModelFileSystemCache.__init__ -> hub.utils.caching.FileSystemCache.__init__ -> hub.utils.caching.FileSystemCache.load_cache -> pickle.load
+---hub.file_download.model_file_download -> hub.file_download._repo_file_download -> hub.file_download.create_temporary_directory_and_cache -> hub.utils.caching.ModelFileSystemCache.__init__ -> hub.utils.caching.FileSystemCache.__init__ -> hub.utils.caching.FileSystemCache.load_cache -> pickle.load
+---models.cv.image_view_transform.ldm.ddpm.LatentDiffusion.__init__ -> models.cv.image_view_transform.ldm.ddpm.DDPM.__init__ -> models.cv.image_view_transform.ldm.ddpm.DiffusionWrapper.__init__ -> models.cv.image_view_transform.util.instantiate_from_config -> models.cv.image_view_transform.util.get_obj_from_str -> importlib.import_module
+---models.cv.image_view_transform.image_view_transform_infer.ImageViewTransform.__init__ -> models.cv.image_view_transform.image_view_transform_infer.load_model_from_config -> models.cv.image_view_transform.util.instantiate_from_config -> models.cv.image_view_transform.util.get_obj_from_str -> importlib.import_module
+---pipelines.multi_modal.videocomposer_pipeline.VideoComposerPipeline.preprocess -> pipelines.multi_modal.videocomposer_pipeline.VideoComposerPipeline.video_data_preprocess -> pipelines.multi_modal.videocomposer_pipeline.VideoComposerPipeline.extract_motion_vectors -> subprocess.run
+---models.cv.image_view_transform.ldm.ddpm.LatentDiffusion.instantiate_first_stage -> models.cv.image_view_transform.util.instantiate_from_config -> models.cv.image_view_transform.util.get_obj_from_str -> importlib.import_module
+---models.cv.image_view_transform.ldm.ddpm.LatentDiffusion.configure_optimizers -> models.cv.image_view_transform.util.instantiate_from_config -> models.cv.image_view_transform.util.get_obj_from_str -> importlib.import_module
+---models.nlp.mglm.mglm_for_text_summarization.MGLMForTextSummarization.__init__ -> models.nlp.mglm.configure_data.prepare_tokenizer -> models.nlp.mglm.data_utils.tokenization.make_tokenizer -> eval
+---utils.plugins.import_all_plugins -> utils.plugins.import_plugins -> utils.plugins.import_module_and_submodules -> importlib.import_module
+---pipelines.audio.linear_aec_pipeline.LinearAECPipeline.__init__ -> pipelines.audio.linear_aec_pipeline.LinearAECPipeline._init_model -> pipelines.audio.linear_aec_pipeline.initialize_config -> importlib.import_module
+---pipelines.cv.human3d_animation_pipeline.Human3DAnimationPipeline.forward -> pipelines.cv.human3d_animation_pipeline.Human3DAnimationPipeline.animate -> pipelines.cv.human3d_animation_pipeline.Human3DAnimationPipeline.gen_weights -> os.system
+---hub.git.GitCommandWrapper.get_repo_remote_url -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.get_remote_branches -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.git_lfs_install -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.is_lfs_installed -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.list_lfs_files -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.new_branch -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.pull -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.push -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.push_tag -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.tag -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.utils.caching.FileSystemCache.clear_cache -> hub.utils.caching.FileSystemCache.load_cache -> pickle.load
+---models.cv.video_depth_estimation.utils.load.load_class_args_create -> models.cv.video_depth_estimation.utils.load.load_class -> importlib.import_module
+---ops.image_control_3d_portrait.torch_utils.persistence._reconstruct_persistent_obj -> ops.image_control_3d_portrait.torch_utils.persistence._src_to_module -> exec
+---utils.plugins.register_modelhub_repo -> utils.plugins.import_module_from_model_dir -> importlib.import_module
+---hub.git.GitCommandWrapper.add -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.add_user_info -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.checkout -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.clone -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.config_auth_token -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---hub.git.GitCommandWrapper.commit -> hub.git.GitCommandWrapper._run_git_command -> subprocess.run
+---trainers.audio.kws_farfield_trainer.KWSFarfieldTrainer.gen_val -> pickle.load
+---utils.regress_test_utils.RegressTool.monitor_module_single_forward -> pickle.load
+---utils.regress_test_utils.RegressTool.monitor_module_train -> pickle.load
+---hub.repository.Repository.add_lfs_type -> os.system
+---models.cv.video_depth_estimation.models.model_checkpoint.save_code -> os.system
+---models.multi_modal.videocomposer.utils.distributed.all_gather_unaligned -> pickle.loads
+---models.cv.tinynas_detection.detector.SingleStageDetector.__init__ -> pickle.load
+---models.multi_modal.ofa.modeling_mmspeech.MMSpeechEncoder._get_feat_extract_output_lengths -> eval
+---models.nlp.mglm.tasks.eval_utils.multichoice_evaluate -> eval
+---models.nlp.mglm.data_utils.lazy_loader.LazyLoader.__init__ -> pickle.load
+---models.nlp.mglm.model.modeling_bert.PreTrainedBertModel.from_pretrained -> tarfile.open
+---utils.import_utils.import_modules -> importlib.import_module
+---utils.import_utils.import_modules_from_file -> importlib.import_module
+---models.nlp.mglm.tasks.data_utils.InputExample.load_examples -> pickle.load
+---models.nlp.space_T_cn.backbone.PreTrainedBertModel.from_pretrained -> tarfile.open
+---pipelines.cv.video_stabilization_pipeline.VideoStabilizationPipeline.postprocess -> subprocess.call
+---utils.torch_utils.all_gather -> pickle.loads
+---utils.torch_utils.broadcast -> pickle.loads
+---pipelines.cv.rife_video_frame_interpolation_pipeline.RIFEVideoFrameInterpolationPipeline.postprocess -> subprocess.call
+---pipelines.cv.video_frame_interpolation_pipeline.VideoFrameInterpolationPipeline.postprocess -> subprocess.call
+---pipelines.multi_modal.disco_guided_diffusion_pipeline.disco_guided_diffusion.DiscoDiffusionPipeline.__init__ -> importlib.import_module

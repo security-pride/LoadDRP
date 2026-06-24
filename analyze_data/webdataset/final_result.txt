@@ -1,0 +1,2 @@
+---src.webdataset.autodecode.torch_loads -> torch.load
+---src.webdataset.autodecode.unpickle_loads -> pickle.loads
